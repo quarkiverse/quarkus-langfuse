@@ -10,9 +10,9 @@ package io.quarkiverse.langfuse.api.deletion;
  * passed to a delete operation, and they are collected into a {@link DeletionResult}.
  *
  * <p>
- * The hierarchy is sealed and its three branches are exhaustive, so an application running on Java
- * 21 or later can switch over it without a {@code default} branch, and adding a branch here would
- * become a compile error at every such call site:
+ * The hierarchy is sealed and its three branches are exhaustive, so callers can switch over it
+ * without a {@code default} branch, and adding a branch here would become a compile error at every
+ * such call site:
  *
  * <pre>{@code
  * import io.quarkiverse.langfuse.api.deletion.DeletionOutcome.Deleted;
@@ -25,8 +25,6 @@ package io.quarkiverse.langfuse.api.deletion;
  *     case Failed f -> "failed %s: %s".formatted(f.identifier(), f.cause().getMessage());
  * };
  * }</pre>
- *
- * On Java 17 an {@code instanceof} chain achieves the same, without the exhaustiveness check.
  *
  * <p>
  * The branches are nested types, so they may equally be written {@code DeletionOutcome.Deleted} at

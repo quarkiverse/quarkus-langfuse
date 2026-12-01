@@ -5,7 +5,7 @@ import static org.assertj.core.api.Assertions.assertThat;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 
-import com.fasterxml.jackson.databind.ObjectMapper;
+import tools.jackson.databind.json.JsonMapper;
 
 /**
  * Guards the {@code nameMappings} openapi-generator configuration in {@code pom.xml}.
@@ -22,7 +22,7 @@ class ReservedWordPropertyNamesTests {
     private static final String JSON = """
             {"true":{"description":"when it holds"},"false":{"description":"when it does not"}}""";
 
-    private final ObjectMapper objectMapper = new ObjectMapper();
+    private final JsonMapper objectMapper = new JsonMapper();
 
     @Test
     @DisplayName("the mapped accessors serialize back to the original true and false wire keys")

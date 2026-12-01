@@ -18,9 +18,9 @@ import io.quarkus.test.junit.QuarkusIntegrationTest;
 
 /**
  * Verifies that the running application, packaged as a JVM jar or as a native executable, ships a span to the Langfuse
- * OTLP ingestion endpoint. This exercises the exporter factory that the build selected for the Quarkus version in use,
- * including its reflective instantiation in native mode. A factory built against the wrong OTel package would fail to
- * load, so a successful export shows that the right one was chosen.
+ * OTLP ingestion endpoint. This exercises the whole exporter chain the extension builds around the
+ * {@code quarkus-opentelemetry} Vert.x sender, which in native mode is the only place its OTel internals are proven
+ * reachable: a missing registration shows up as a failed export rather than a compile error.
  */
 @QuarkusIntegrationTest
 @WithTestResource(LangfuseStubResource.class)

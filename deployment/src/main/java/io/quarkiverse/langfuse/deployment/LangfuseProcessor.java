@@ -1,6 +1,5 @@
 package io.quarkiverse.langfuse.deployment;
 
-import java.util.List;
 import java.util.Optional;
 
 import jakarta.enterprise.context.ApplicationScoped;
@@ -21,25 +20,18 @@ import io.quarkiverse.langfuse.runtime.otel.LangfuseOtelConfigBuilder;
 import io.quarkus.arc.deployment.AdditionalBeanBuildItem;
 import io.quarkus.arc.deployment.OpenTelemetrySdkBuildItem;
 import io.quarkus.arc.deployment.SyntheticBeanBuildItem;
-import io.quarkus.bootstrap.classloading.QuarkusClassLoader;
 import io.quarkus.deployment.annotations.BuildProducer;
 import io.quarkus.deployment.annotations.BuildStep;
 import io.quarkus.deployment.annotations.ExecutionTime;
 import io.quarkus.deployment.annotations.Record;
 import io.quarkus.deployment.builditem.CombinedIndexBuildItem;
 import io.quarkus.deployment.builditem.FeatureBuildItem;
-import io.quarkus.deployment.builditem.IndexDependencyBuildItem;
 import io.quarkus.deployment.builditem.RunTimeConfigBuilderBuildItem;
-import io.quarkus.deployment.builditem.nativeimage.ReflectiveClassBuildItem;
 import io.quarkus.deployment.builditem.nativeimage.ServiceProviderBuildItem;
 import io.quarkus.vertx.core.deployment.CoreVertxBuildItem;
 
 class LangfuseProcessor {
     private static final String FEATURE = "langfuse";
-    private static final String QUARKUS_4_HTTP_EXPORTER = "io.opentelemetry.exporter.otlp.internal.HttpExporter";
-    private static final String QUARKUS_4_JSON_MAPPER_CUSTOMIZER = "io.quarkus.jackson.JsonMapperBuilderCustomizer";
-    private static final String EXPORTER_FACTORY_QUARKUS_3 = "io.quarkiverse.langfuse.runtime.otel.LangfuseSpanExporterFactoryQuarkus3";
-    private static final String EXPORTER_FACTORY_QUARKUS_4 = "io.quarkiverse.langfuse.runtime.otel.LangfuseSpanExporterFactoryQuarkus4";
 
     @BuildStep
     FeatureBuildItem feature() {
@@ -99,44 +91,6 @@ class LangfuseProcessor {
                 QuarkusLangfuseApiBuilderFactory.class.getName());
     }
 
-    /**
-     * Quarkus 3.x uses Jackson 2 ({@code com.fasterxml.jackson}) and Quarkus 4.x uses Jackson 3
-     * ({@code tools.jackson}). A class compiled against one cannot be loaded against the other, so the Jackson mixins
-     * exist in a Jackson 2 and a Jackson 3 variant and only the one matching the application's Quarkus line is indexed.
-     */
-    @BuildStep
-    void indexJacksonMixins(BuildProducer<IndexDependencyBuildItem> indexDependency) {
-        indexDependency.produce(new IndexDependencyBuildItem(
-                "io.quarkiverse.langfuse",
-                isJackson3() ? "quarkus-langfuse-compat-quarkus4" : "quarkus-langfuse-compat-quarkus3"));
-    }
-
-    private static boolean isJackson3() {
-        return QuarkusClassLoader.isClassPresentAtRuntime(QUARKUS_4_JSON_MAPPER_CUSTOMIZER);
-    }
-
-    @BuildStep
-    void registerOtelExporterFactory(
-            LangfuseBuildTimeConfig buildTimeConfig,
-            Optional<OpenTelemetrySdkBuildItem> openTelemetrySdkBuildItem,
-            BuildProducer<ReflectiveClassBuildItem> reflectiveClass) {
-
-        if (isOtelAvailableAndEnabled(buildTimeConfig, openTelemetrySdkBuildItem)) {
-            reflectiveClass.produce(ReflectiveClassBuildItem.builder(detectExporterFactoryClass()).constructors().build());
-        }
-    }
-
-    /**
-     * {@code HttpExporter} moved from {@code io.opentelemetry.exporter.internal.http} (Quarkus 3.x) to
-     * {@code io.opentelemetry.exporter.otlp.internal} (Quarkus 4.x), so the factory that references it has to match the
-     * OTel version on the application's classpath. Only the selected factory is ever loaded.
-     */
-    private static String detectExporterFactoryClass() {
-        return QuarkusClassLoader.isClassPresentAtRuntime(QUARKUS_4_HTTP_EXPORTER)
-                ? EXPORTER_FACTORY_QUARKUS_4
-                : EXPORTER_FACTORY_QUARKUS_3;
-    }
-
     @BuildStep
     void exportOtelToLangfuseOnly(
             LangfuseBuildTimeConfig buildTimeConfig,
@@ -167,7 +121,6 @@ class LangfuseProcessor {
                             .setRuntimeInit()
                             .scope(Singleton.class)
                             .createWith(recorder.langfuseSpanProcessor(
-                                    detectExporterFactoryClass(),
                                     OpenTelemetrySdkBuildItem.isOtelSdkEnabled(openTelemetrySdkBuildItem),
                                     vertxBuildItem.getVertx()))
                             .addInjectionPoint(ClassType.create(DotNames.TLS_CONFIGURATION_REGISTRY))
@@ -186,12 +139,6 @@ class LangfuseProcessor {
                 && isQuarkusLangchain4jAvailable(indexBuildItem)) {
             runTimeConfigBuilder.produce(new RunTimeConfigBuilderBuildItem(LangfuseLangchain4jConfigBuilder.class));
         }
-    }
-
-    @BuildStep
-    void indexLangfuseClasses(BuildProducer<IndexDependencyBuildItem> indexDependency) {
-        indexDependency.produce(List.of(
-                new IndexDependencyBuildItem("com.langfuse", "langfuse-java-api")));
     }
 
     private static boolean isQuarkusLangchain4jAvailable(CombinedIndexBuildItem indexBuildItem) {

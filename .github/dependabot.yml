@@ -5,7 +5,8 @@ updates:
     schedule:
       interval: weekly
     ignore:
-      # don't update Quarkus as we want the extension to depend on the LTS version, thus allowing for inclusion of the extension in tooling for older Quarkus versions
+      # don't update Quarkus automatically: the baseline is chosen deliberately so the extension stays usable with
+      # tooling on that Quarkus line. Bump quarkus.version by hand when moving the baseline.
       - dependency-name: io.quarkus:*
     cooldown:
       default-days: 3

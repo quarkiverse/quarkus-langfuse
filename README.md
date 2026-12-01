@@ -167,6 +167,16 @@ The `LangfuseApi` bean provides access to the full [Langfuse public API](https:/
 
 When the `quarkus-opentelemetry` extension is on the classpath, the Langfuse extension automatically exports OpenTelemetry span data to Langfuse. No additional configuration is needed -- authentication is derived from your existing `quarkus.langfuse.username` and `quarkus.langfuse.password` settings.
 
+### Trace Sampling
+
+Quarkus 4 samples **10% of traces by default**. Sampling happens before any exporter runs, so an application that does not configure a sampler sends only a tenth of its LLM traces to Langfuse. To capture every trace:
+
+```properties
+quarkus.otel.traces.sampler=always_on
+```
+
+This is a standard Quarkus OpenTelemetry setting and applies to all exporters, not just Langfuse. If you keep the default ratio-based sampler, expect the traces in Langfuse to be a sample rather than a complete record.
+
 ### Export Target
 
 The `quarkus.langfuse.otel.export-target` property (build time) controls how spans are exported:

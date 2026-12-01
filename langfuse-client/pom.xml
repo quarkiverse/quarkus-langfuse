@@ -13,8 +13,6 @@
 
 	<properties>
 		<maven.deploy.skip>true</maven.deploy.skip>
-		<jackson.version>2.23.0</jackson.version>
-		<jackson3.version>3.3.0</jackson3.version>
 		<openapi-generator.version>7.27.0</openapi-generator.version>
 		<junit.version>6.1.3</junit.version>
 	</properties>
@@ -32,27 +30,11 @@
 	</dependencyManagement>
 
 	<dependencies>
-		<!-- Jackson 2 databind (for @JsonDeserialize, @JsonPOJOBuilder; brings jackson-annotations transitively) -->
-		<dependency>
-			<groupId>com.fasterxml.jackson.core</groupId>
-			<artifactId>jackson-databind</artifactId>
-			<version>${jackson.version}</version>
-			<scope>provided</scope>
-		</dependency>
-
-		<!-- Jackson 2 datatype modules (used by supporting files) -->
-		<dependency>
-			<groupId>com.fasterxml.jackson.datatype</groupId>
-			<artifactId>jackson-datatype-jsr310</artifactId>
-			<version>${jackson.version}</version>
-			<scope>provided</scope>
-		</dependency>
-
-		<!-- Jackson 3 databind (for @JsonDeserialize, @JsonPOJOBuilder in tools.jackson namespace) -->
+		<!-- Jackson 3 databind (for @JsonDeserialize, @JsonPOJOBuilder; brings jackson-annotations transitively).
+		     Version is managed by quarkus-bom so the generated models compile against the Jackson the extension runs on -->
 		<dependency>
 			<groupId>tools.jackson.core</groupId>
 			<artifactId>jackson-databind</artifactId>
-			<version>${jackson3.version}</version>
 			<scope>provided</scope>
 		</dependency>
 
@@ -137,6 +119,7 @@
 							</nameMappings>
 							<configOptions>
 								<library>native</library>
+								<useJackson3>true</useJackson3>
 								<dateLibrary>java8</dateLibrary>
 								<serializationLibrary>jackson</serializationLibrary>
 								<openApiNullable>false</openApiNullable>
@@ -172,6 +155,7 @@
 							</openapiNormalizer>
 							<configOptions>
 								<library>native</library>
+								<useJackson3>true</useJackson3>
 								<dateLibrary>java8</dateLibrary>
 								<openApiNullable>false</openApiNullable>
 								<useJakartaEe>true</useJakartaEe>
@@ -205,6 +189,7 @@
 							</openapiNormalizer>
 							<configOptions>
 								<library>native</library>
+								<useJackson3>true</useJackson3>
 								<dateLibrary>java8</dateLibrary>
 								<openApiNullable>false</openApiNullable>
 								<useJakartaEe>true</useJakartaEe>

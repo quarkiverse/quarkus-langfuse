@@ -58,9 +58,9 @@ final class LangfuseErrorBodies {
     }
 
     /**
-     * Parsed with Vert.x rather than Jackson: Quarkus 3.x ships Jackson 2 and Quarkus 4.x ships Jackson 3, and a
-     * class compiled against one cannot be loaded against the other, whereas {@link JsonObject} is the same type
-     * on both.
+     * Parsed with Vert.x rather than Jackson. An error body is untrusted, arbitrarily shaped input on a path that is
+     * already handling a failure, so {@link JsonObject} keeps a configured {@code ObjectMapper} — and whatever it has
+     * been told to do with unknown properties — out of the exception path entirely.
      */
     private static LangfuseErrorBody parseJson(String raw) {
         return parseObject(raw)

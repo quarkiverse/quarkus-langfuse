@@ -662,7 +662,7 @@ NOTE: Outcome ordering is **not** part of the contract. Look outcomes up by iden
 | The delete could not be completed. The only branch that carries a `cause()`.
 |===
 
-Only `Failed` carries a cause, so a cause cannot be read off a success. Because the hierarchy is sealed and exhaustive, an application **compiled against Java 21 or later** can switch over it with no `default` branch, and adding a branch would become a compile error at every such call site:
+Only `Failed` carries a cause, so a cause cannot be read off a success. Because the hierarchy is sealed and exhaustive, you can switch over it with no `default` branch, and adding a branch would become a compile error at every such call site:
 
 [source,java]
 ----
@@ -670,7 +670,6 @@ import io.quarkiverse.langfuse.api.deletion.DeletionOutcome.Deleted;
 import io.quarkiverse.langfuse.api.deletion.DeletionOutcome.Failed;
 import io.quarkiverse.langfuse.api.deletion.DeletionOutcome.NotFound;
 
-// Requires the consuming application to target Java 21+
 var message = switch (outcome) {
     case Deleted d -> "deleted %s".formatted(d.identifier());
     case NotFound n -> "absent %s".formatted(n.identifier());
@@ -679,21 +678,6 @@ var message = switch (outcome) {
 ----
 
 The branches are nested types, so `case DeletionOutcome.Deleted d ->` is equally valid if you prefer qualification to an import.
-
-Switch patterns are a Java 21 feature. On Java 17 an `instanceof` chain is the equivalent:
-
-[source,java]
-----
-String message;
-
-if (outcome instanceof Failed f) {
-    message = "failed %s: %s".formatted(f.identifier(), f.cause().getMessage());
-} else if (outcome instanceof NotFound) {
-    message = "absent %s".formatted(outcome.identifier());
-} else {
-    message = "deleted %s".formatted(outcome.identifier());
-}
-----
 
 [#deleting-by-name]
 === Deleting by Name
