@@ -58,6 +58,9 @@ build/
 
 # Maven
 target/
+
+# .github/scripts/langfuse-server-bump.sh build logs
+/build-logs/
 pom.xml.tag
 pom.xml.releaseBackup
 pom.xml.versionsBackup

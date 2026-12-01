@@ -73,6 +73,7 @@ jobs:
         uses: actions/upload-artifact@v7
         with:
           name: langfuse-server-bump-logs
-          path: target/langfuse-server-bump/
-          if-no-files-found: ignore
+          # Outside target/, which the verification build wipes with clean
+          path: build-logs/langfuse-server-bump/
+          if-no-files-found: warn
           retention-days: 14

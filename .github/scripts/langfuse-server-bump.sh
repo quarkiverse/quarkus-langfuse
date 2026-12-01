@@ -23,7 +23,8 @@
 #   BASE_BRANCH       branch the pull request targets (default: main)
 #   MAX_ATTEMPTS      maximum number of candidate releases to build (default: 5)
 #   RUN_URL           link to the CI run, used in issues and pull requests (optional)
-#   LOG_DIR           where build logs are written (default: target/langfuse-server-bump)
+#   LOG_DIR           where build logs are written (default: build-logs/langfuse-server-bump;
+#                     must stay outside target/, which the verification build wipes with clean)
 #   MVN_ARGS          Maven arguments for the verification build
 #   DRY_RUN           when "true", report what would be created instead of pushing / creating anything
 
@@ -36,7 +37,7 @@ readonly UPDATE_SPEC="langfuse-client/src/main/openapi/update-spec.sh"
 readonly BASE_BRANCH="${BASE_BRANCH:-main}"
 readonly MAX_ATTEMPTS="${MAX_ATTEMPTS:-5}"
 readonly RUN_URL="${RUN_URL:-}"
-readonly LOG_DIR="${LOG_DIR:-${REPO_ROOT}/target/langfuse-server-bump}"
+readonly LOG_DIR="${LOG_DIR:-${REPO_ROOT}/build-logs/langfuse-server-bump}"
 readonly MVN_ARGS="${MVN_ARGS:--B formatter:validate clean install}"
 readonly DRY_RUN="${DRY_RUN:-false}"
 readonly ISSUE_TITLE_PREFIX="Build fails against Langfuse server"
@@ -85,13 +86,30 @@ open_pull_request() {
   gh pr list --repo "${GITHUB_REPOSITORY}" --state open --head "${BRANCH_PREFIX}/${version}" --json url --jq '.[0].url // empty'
 }
 
+# Strips ANSI escapes and caps the output, so a summary is always safe to drop into a fenced block.
+strip_ansi() {
+  sed 's/\x1b\[[0-9;]*m//g' | head -"${1:-40}"
+}
+
+# The recognized failure markers, or - when the build failed in a way they do not cover - the tail
+# of the log. Never empty, so an unreadable or unexpected build log is visible rather than silent.
 failure_summary() {
   local build_log="$1"
+  local matches=""
 
-  grep -E '<<< (FAILURE|ERROR)!|Tests run:.*(Failures: [1-9]|Errors: [1-9])|\[ERROR\] (Failed|Tests|COMPILATION|.*\.java)' "${build_log}" |
-    sed 's/\x1b\[[0-9;]*m//g' |
-    head -40 ||
-    true
+  if [[ -r "${build_log}" ]]; then
+    matches="$({ grep -E '<<< (FAILURE|ERROR)!|Tests run:.*(Failures: [1-9]|Errors: [1-9])|\[ERROR\] (Failed|Tests|COMPILATION|.*\.java)' "${build_log}" || true; } | strip_ansi 40)"
+  fi
+
+  if [[ ! -r "${build_log}" ]]; then
+    echo "No build log was captured (${build_log})."
+  elif [[ -n "${matches}" ]]; then
+    echo "${matches}"
+  else
+    echo "No recognized failure markers in the build log; showing the last 40 lines:"
+    echo
+    tail -40 "${build_log}" | strip_ansi 40
+  fi
 }
 
 report_failure() {
@@ -121,8 +139,10 @@ $(failure_summary "${build_log}")
 EOF
 )"
 
-  if [[ "${DRY_RUN}" == "true" ]]; then
-    log "[dry-run] would ${issue:+comment on issue #${issue}}${issue:-create an issue} for ${version}"
+  if [[ "${DRY_RUN}" == "true" ]] && [[ -n "${issue}" ]]; then
+    log "[dry-run] would comment on issue #${issue} for ${version}"
+  elif [[ "${DRY_RUN}" == "true" ]]; then
+    log "[dry-run] would create an issue for ${version}"
   elif [[ -n "${issue}" ]]; then
     gh issue comment "${issue}" --repo "${GITHUB_REPOSITORY}" --body "${body}"
     log "Commented on issue #${issue} for ${version}"
@@ -186,7 +206,6 @@ main() {
   fi
 
   log "Pinned to ${current}; newer releases: $(echo "${candidates}" | tr '\n' ' ')"
-  mkdir -p "${LOG_DIR}"
 
   for version in ${candidates}; do
     local pr
@@ -211,14 +230,23 @@ main() {
 
     local build_log="${LOG_DIR}/build-${version}.log"
 
+    # Outside the if, so that a log we cannot write is a hard error instead of a phantom build
+    # failure. The build itself runs clean, so LOG_DIR has to be recreated on every attempt if it
+    # ever ends up inside a module's output directory.
+    mkdir -p "${LOG_DIR}"
+    : > "${build_log}"
+
     # shellcheck disable=SC2086 # MVN_ARGS is a list of arguments
-    if ./mvnw ${MVN_ARGS} > "${build_log}" 2>&1; then
+    if ./mvnw ${MVN_ARGS} >> "${build_log}" 2>&1; then
       log "Build passed against ${version}"
       propose_update "${current}" "${version}" "${skipped}"
       exit 0
     fi
 
     log "Build failed against ${version}"
+    echo "::group::Build log tail for ${version}"
+    failure_summary "${build_log}"
+    echo "::endgroup::"
     report_failure "${version}" "${build_log}"
     skipped="${skipped}- ${version}"$'\n'
   done
