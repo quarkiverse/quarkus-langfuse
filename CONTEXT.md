@@ -90,12 +90,12 @@ removed.)
 
 ## Compatibility Matrix
 
-| Extension version | Quarkus       | Langchain4j          | Java     |
-|-------------------|---------------|----------------------|----------|
-| main (unreleased) | 4.0.1         | 2.0.0                | 21+      |
-| 0.9.3 (latest)    | 3.40.1.2      | 1.15.1               | 17+      |
+| Extension version         | Quarkus  | Langchain4j | Java |
+|---------------------------|----------|-------------|------|
+| main (0.10.0, unreleased) | 4.0.1    | 2.0.0       | 21+  |
+| 0.9.3 (latest)            | 3.40.1.2 | 1.15.1      | 17+  |
 
-The 0.9.x line is the last to support Quarkus 3 and Java 17; `main` and every release after 0.9.x target Quarkus 4 only and require Java 21 or later.
+The 0.9.x line is the last to support Quarkus 3 and Java 17; 0.10.0 and every later release target Quarkus 4 only and require Java 21 or later.
 
 There is a single baseline: `quarkus.version` in the parent POM. The `quarkus.baseline.version` / `quarkus4.version` / `quarkus4-langchain4j.version` properties, the `quarkus4` Maven profile and the `build-quarkus4` CI job all existed to build the tree twice and are gone — the ordinary `build` and `native-build` jobs in [`.github/workflows/build.yml`](.github/workflows/build.yml) are now the Quarkus 4 signal. [`.github/quarkus-ecosystem-test`](.github/quarkus-ecosystem-test) still overrides `quarkus.version` directly to build against Quarkus `main` nightly.
 
