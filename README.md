@@ -28,7 +28,11 @@ This version of the extension requires **Langfuse v4**. If you are upgrading fro
 
 ### Quarkus
 
-This version of the extension requires **Quarkus 3.40 LTS or later**. Applications still on Quarkus 3.33 LTS should stay on the 0.8.x releases of the extension (0.9.0 is the first release that requires Quarkus 3.40).
+This version of the extension requires **Quarkus 4.0 or later**. The 0.9.x line is the last to support Quarkus 3: applications on Quarkus 3.40 LTS should stay on the 0.9.x releases of the extension, and applications still on Quarkus 3.33 LTS should stay on the 0.8.x releases.
+
+### Java
+
+This version of the extension requires **Java 21 or later**, matching the Quarkus 4 baseline. Applications on Java 17 should stay on the 0.9.x releases of the extension.
 
 ### OpenAPI spec validation
 

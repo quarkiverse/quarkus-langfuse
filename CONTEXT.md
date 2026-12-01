@@ -97,8 +97,10 @@ The Quarkus build-time processor ([`deployment/src/main/java/io/quarkiverse/lang
 |-------------------|---------------|----------------------|----------|
 | main (unreleased) | 3.40.1.2      | 1.15.1               | 17+      |
 |                   | 4.0.0.CR1     | 2.0.0.Beta4          | 21+      |
-| 0.9.1 (latest)    | 3.40.1.x      | 1.14.2               | 17+      |
-|                   | 4.0.0.Beta2   | 2.0.0.Beta2          | 21+      |
+| 0.9.3 (latest)    | 3.40.1.2      | 1.15.1               | 17+      |
+|                   | 4.0.0.CR1     | 2.0.0.Beta4          | 21+      |
+
+The 0.9.x line is the last to support Quarkus 3 and Java 17; `main` and every release after 0.9.x target Quarkus 4 only and require Java 21 or later.
 
 The `quarkus-baseline.version` property in the parent POM controls the default (Quarkus 3) baseline; `quarkus4.version` pins the Quarkus 4 BOM for the `runtime-compat-quarkus4` module, and `quarkus4-langchain4j.version` pins the LangChain4j line that matches it (LangChain4j 1.x is built for Vert.x 4 and fails against Vert.x 5). Both properties are consumed by the `quarkus4` Maven profile, which rebuilds the whole tree against the Quarkus 4 line, by the `build-quarkus4` job in [`.github/workflows/build.yml`](.github/workflows/build.yml) (so a PR that breaks Quarkus 4 fails on that PR), and — for the LangChain4j pin — by [`.github/quarkus-ecosystem-test`](.github/quarkus-ecosystem-test), which builds against Quarkus `main` nightly.
 
