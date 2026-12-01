@@ -16,9 +16,10 @@ import org.junit.jupiter.api.Test;
 
 import com.fasterxml.jackson.annotation.JsonAnyGetter;
 import com.fasterxml.jackson.annotation.JsonProperty;
-import com.fasterxml.jackson.databind.ObjectMapper;
-import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
-import com.fasterxml.jackson.databind.introspect.BeanPropertyDefinition;
+
+import tools.jackson.databind.annotation.JsonDeserialize;
+import tools.jackson.databind.introspect.BeanPropertyDefinition;
+import tools.jackson.databind.json.JsonMapper;
 
 /**
  * Asserts, across every generated model, that anything the serializer writes the builder can read back.
@@ -36,7 +37,7 @@ class BuilderPropertyParityTests {
 
     private static final String MODEL_PACKAGE_PATH = "com/langfuse/api/model";
 
-    private final ObjectMapper objectMapper = new ObjectMapper();
+    private final JsonMapper objectMapper = new JsonMapper();
 
     @Test
     @DisplayName("every serializable property is accepted by its model's builder")
@@ -91,8 +92,12 @@ class BuilderPropertyParityTests {
      * travel under the property's own name.
      */
     private Set<String> serializedNames(Class<?> model) {
-        return objectMapper.getSerializationConfig()
-                .introspect(objectMapper.constructType(model))
+        var config = objectMapper.serializationConfig();
+        var introspector = config.classIntrospectorInstance().forOperation(config);
+        var type = objectMapper.constructType(model);
+
+        return introspector
+                .introspectForSerialization(type, introspector.introspectClassAnnotations(type))
                 .findProperties()
                 .stream()
                 .filter(property -> !isAnyGetter(property))

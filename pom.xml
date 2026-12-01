@@ -16,9 +16,6 @@
 	<modules>
 		<module>langfuse-client</module>
 		<module>langfuse-testcontainers</module>
-		<module>runtime-compat-spi</module>
-		<module>runtime-compat-quarkus3</module>
-		<module>runtime-compat-quarkus4</module>
 		<module>deployment</module>
 		<module>runtime</module>
 		<module>integration-tests</module>
@@ -40,18 +37,13 @@
 		<assertj.version>3.27.7</assertj.version>
 		<compiler-plugin.version>3.16.0</compiler-plugin.version>
 		<dependency-plugin.version>3.11.0</dependency-plugin.version>
-		<maven.compiler.release>17</maven.compiler.release>
+		<maven.compiler.release>21</maven.compiler.release>
 		<project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
 		<project.reporting.outputEncoding>UTF-8</project.reporting.outputEncoding>
-		<quarkus.version>${quarkus.baseline.version}</quarkus.version>
-		<quarkus.baseline.version>3.40.1.2</quarkus.baseline.version>
-		<quarkus4.version>4.0.0.CR1</quarkus4.version>
-		<!-- LangChain4j line that matches Quarkus 4 (Vert.x 5). Read by the quarkus4 profile and by
-		     .github/quarkus-ecosystem-test -->
-		<quarkus4-langchain4j.version>2.0.0.Beta4</quarkus4-langchain4j.version>
-		<quarkus-antora.version>3.40.0</quarkus-antora.version>
-		<quarkus-wiremock.version>1.8.1</quarkus-wiremock.version>
-		<quarkus-langchain4j.version>1.15.1</quarkus-langchain4j.version>
+		<quarkus.version>4.0.1</quarkus.version>
+		<quarkus-antora.version>4.0.0</quarkus-antora.version>
+		<quarkus-wiremock.version>2.0.0</quarkus-wiremock.version>
+		<quarkus-langchain4j.version>2.0.0</quarkus-langchain4j.version>
 		<testcontainers-redis.version>3.0.1</testcontainers-redis.version>
 	</properties>
 
@@ -156,15 +148,6 @@
 			<modules>
 				<module>integration-tests</module>
 			</modules>
-		</profile>
-		<profile>
-			<!-- Builds the whole tree against the Quarkus 4 line instead of the Quarkus 3 baseline. Used by the
-			     Quarkus 4 job in .github/workflows/build.yml; the ecosystem CI does the equivalent against Quarkus main. -->
-			<id>quarkus4</id>
-			<properties>
-				<quarkus.version>${quarkus4.version}</quarkus.version>
-				<quarkus-langchain4j.version>${quarkus4-langchain4j.version}</quarkus-langchain4j.version>
-			</properties>
 		</profile>
 	</profiles>
 </project>

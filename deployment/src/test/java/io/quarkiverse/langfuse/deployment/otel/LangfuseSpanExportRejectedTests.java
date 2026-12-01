@@ -37,6 +37,8 @@ class LangfuseSpanExportRejectedTests {
             .setBeforeAllCustomizer(LANGFUSE::start)
             .setAfterAllCustomizer(LANGFUSE::stop)
             .overrideConfigKey("quarkus.langfuse.devservices.enabled", "false")
+            // Sample every span: Quarkus 4 defaults to 10%, which would make the export assertions flaky
+            .overrideConfigKey("quarkus.otel.traces.sampler", "always_on")
             .overrideConfigKey("quarkus.tls.%s.trust-store.pem.certs".formatted(TLS_CONFIGURATION_NAME),
                     HttpsLangfuseServer.TRUST_CERT)
             .overrideRuntimeConfigKey("quarkus.langfuse.otel.tls-configuration-name", TLS_CONFIGURATION_NAME)

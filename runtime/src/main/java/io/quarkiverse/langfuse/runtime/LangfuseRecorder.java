@@ -45,7 +45,7 @@ public class LangfuseRecorder {
     }
 
     public Function<SyntheticCreationalContext<LangfuseSpanProcessor>, LangfuseSpanProcessor> langfuseSpanProcessor(
-            String exporterFactoryClassName, Optional<RuntimeValue<Boolean>> otelSdkEnabled, Supplier<Vertx> vertx) {
+            Optional<RuntimeValue<Boolean>> otelSdkEnabled, Supplier<Vertx> vertx) {
         var isOtelSdkEnabled = otelSdkEnabled
                 .map(RuntimeValue::getValue)
                 .orElse(false);
@@ -54,8 +54,8 @@ public class LangfuseRecorder {
             @Override
             public LangfuseSpanProcessor apply(SyntheticCreationalContext<LangfuseSpanProcessor> ctx) {
                 return isOtelSdkEnabled
-                        ? LangfuseSpanProcessor.create(config.getValue(), vertx.get(),
-                                ctx.getInjectedReference(TlsConfigurationRegistry.class), exporterFactoryClassName)
+                        ? new LangfuseSpanProcessor(config.getValue(), vertx.get(),
+                                ctx.getInjectedReference(TlsConfigurationRegistry.class))
                         : LangfuseSpanProcessor.noop();
             }
         };

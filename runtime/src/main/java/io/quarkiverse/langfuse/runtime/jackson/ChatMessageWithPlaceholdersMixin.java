@@ -12,18 +12,18 @@ import tools.jackson.databind.annotation.JsonDeserialize;
 import tools.jackson.databind.deser.std.StdDeserializer;
 
 /**
- * Jackson 3 counterpart of {@code ChatMessageWithPlaceholdersJackson2Mixin}, used on Quarkus 4.x.
+ * Fixes polymorphic deserialization of {@link ChatMessageWithPlaceholders}.
  *
  * <p>
- * The generated deserializer tries both {@link ChatMessage} and {@link PlaceholderMessage}
- * and expects exactly one match. With {@code FAIL_ON_UNKNOWN_PROPERTIES=false}, both always
- * succeed, causing a "2 classes match" error. This MixIn replaces the generated deserializer
+ * The generated deserializer tries both {@link ChatMessage} and {@link PlaceholderMessage}.
+ * With {@code FAIL_ON_UNKNOWN_PROPERTIES=false} both always succeed, so it cannot tell them
+ * apart and keeps whichever matched last. This MixIn replaces the generated deserializer
  * with one that discriminates based on the {@code role} field (required in {@link ChatMessage}
  * but absent from {@link PlaceholderMessage}).
  */
 @JacksonMixin(ChatMessageWithPlaceholders.class)
-@JsonDeserialize(using = ChatMessageWithPlaceholdersJackson3Mixin.ChatMessageWithPlaceholdersDeserializer.class)
-public interface ChatMessageWithPlaceholdersJackson3Mixin {
+@JsonDeserialize(using = ChatMessageWithPlaceholdersMixin.ChatMessageWithPlaceholdersDeserializer.class)
+public interface ChatMessageWithPlaceholdersMixin {
 
     class ChatMessageWithPlaceholdersDeserializer extends StdDeserializer<ChatMessageWithPlaceholders> {
 
