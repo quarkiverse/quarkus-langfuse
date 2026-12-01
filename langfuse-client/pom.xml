@@ -124,6 +124,17 @@
 							<openapiNormalizer>
 								<SIMPLIFY_ONEOF_ANYOF>true</SIMPLIFY_ONEOF_ANYOF>
 							</openapiNormalizer>
+							<!-- Langfuse 4.87.0+ declares DecisionModelBooleanCriteria with properties named
+									 literally 'true' and 'false'. They are Java literals, so openapi-generator emits
+									 uncompilable identifiers (it escapes 'null' but not 'true'/'false' - see
+									 OpenAPITools/openapi-generator#25899). These are the real wire keys, declared in
+									 Langfuse's Fern definition, so they cannot be renamed upstream
+									 (langfuse/langfuse#21261). Mapping only the Java identifiers keeps the JSON
+									 unchanged: JSON_PROPERTY_WHEN_TRUE is still "true". -->
+							<nameMappings>
+								<nameMapping>true=whenTrue</nameMapping>
+								<nameMapping>false=whenFalse</nameMapping>
+							</nameMappings>
 							<configOptions>
 								<library>native</library>
 								<dateLibrary>java8</dateLibrary>
