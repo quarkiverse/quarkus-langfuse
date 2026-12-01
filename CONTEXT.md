@@ -63,7 +63,7 @@ The Quarkus extension runtime ([`runtime/pom.xml`](runtime/pom.xml)). It contain
 
 - CDI bean factories for `LangfuseApi`, [`QuarkusLangfuseClient`](runtime/src/main/java/io/quarkiverse/langfuse/client/QuarkusLangfuseClient.java), and async clients
 - The higher-level [`LangfuseOperations`](runtime/src/main/java/io/quarkiverse/langfuse/api/LangfuseOperations.java) / [`AsyncLangfuseOperations`](runtime/src/main/java/io/quarkiverse/langfuse/api/AsyncLangfuseOperations.java) API (wraps the raw client with fluent builders, pagination, cursor APIs, and batch delete)
-- [`LangfuseRecorder`](runtime/src/main/java/io/quarkiverse/langfuse/runtime/LangfuseRecorder.java) (runtime initializers wired from the deployment module)
+- The ArC [`BeanCreator`](https://javadoc.io/doc/io.quarkus.arc/arc/latest/io/quarkus/arc/BeanCreator.html) implementations behind the synthetic beans the deployment module registers: [`QuarkusLangfuseClientCreator`](runtime/src/main/java/io/quarkiverse/langfuse/runtime/QuarkusLangfuseClientCreator.java), [`QuarkusLangfuseAsyncClientCreator`](runtime/src/main/java/io/quarkiverse/langfuse/runtime/QuarkusLangfuseAsyncClientCreator.java), [`LangfuseApiCreator`](runtime/src/main/java/io/quarkiverse/langfuse/runtime/LangfuseApiCreator.java) and [`LangfuseSpanProcessorCreator`](runtime/src/main/java/io/quarkiverse/langfuse/runtime/otel/LangfuseSpanProcessorCreator.java). Each takes everything it needs from `SyntheticCreationalContext#getInjectedReference`, so there is no bytecode recorder in the extension — see [issue #194](https://github.com/quarkiverse/quarkus-langfuse/issues/194) for why the deprecated `@Recorder`/`RuntimeValue` wiring was dropped
 - Jackson mixin wiring via the unpacked `langfuse-client` models
 - [`LangfuseErrorBodies`](runtime/src/main/java/io/quarkiverse/langfuse/client/jaxrs/LangfuseErrorBodies.java) — error body parsing using Vert.x `JsonObject`, which avoids pulling a JSON mapper into the exception path
 - [`LangfuseHttpClientOptionsCustomizer`](runtime/src/main/java/io/quarkiverse/langfuse/runtime/otel/LangfuseHttpClientOptionsCustomizer.java) — configures `HttpClientOptions` for `export-target=ALL`: enables SSL and ALPN for `https://` URLs, applies TLS settings from the Quarkus TLS registry via `TlsConfigUtils.configure(HttpClientOptions, TlsConfiguration)` (which shares the same signature in Quarkus 3.40 and 4.0), and handles proxy configuration (`quarkus.langfuse.otel.proxy-options.*` with fallback to JDK system properties)
@@ -75,7 +75,8 @@ The Quarkus extension runtime ([`runtime/pom.xml`](runtime/pom.xml)). It contain
 
 The Quarkus build-time processor ([`deployment/src/main/java/io/quarkiverse/langfuse/deployment/LangfuseProcessor.java`](deployment/src/main/java/io/quarkiverse/langfuse/deployment/LangfuseProcessor.java)), a `@BuildStep` class that:
 
-- Registers synthetic CDI beans for the client and API
+- Registers synthetic CDI beans for the client and API, each backed by a runtime-module `BeanCreator` and reserved with
+  priority `0` so an application-supplied bean of the same type wins
 - Registers the [`LangfuseApiBuilderFactory`](langfuse-client/src/main/java/com/langfuse/api/spi/LangfuseApiBuilderFactory.java) ServiceLoader provider for native image
 
 Note that the generated `com.langfuse.api.*` classes need no explicit Jandex registration: `langfuse-client` is

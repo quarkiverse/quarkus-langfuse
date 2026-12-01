@@ -14,21 +14,21 @@ import io.quarkiverse.langfuse.api.LangfuseOperations;
 import io.quarkiverse.langfuse.client.QuarkusLangfuseApiBuilderFactory;
 import io.quarkiverse.langfuse.deployment.config.LangfuseBuildTimeConfig;
 import io.quarkiverse.langfuse.deployment.config.LangfuseOtelBuildTimeConfig.ExportTarget;
-import io.quarkiverse.langfuse.runtime.LangfuseRecorder;
+import io.quarkiverse.langfuse.runtime.LangfuseApiCreator;
+import io.quarkiverse.langfuse.runtime.QuarkusLangfuseAsyncClientCreator;
+import io.quarkiverse.langfuse.runtime.QuarkusLangfuseClientCreator;
 import io.quarkiverse.langfuse.runtime.langchain4j.LangfuseLangchain4jConfigBuilder;
 import io.quarkiverse.langfuse.runtime.otel.LangfuseOtelConfigBuilder;
+import io.quarkiverse.langfuse.runtime.otel.LangfuseSpanProcessorCreator;
 import io.quarkus.arc.deployment.AdditionalBeanBuildItem;
-import io.quarkus.arc.deployment.OpenTelemetrySdkBuildItem;
 import io.quarkus.arc.deployment.SyntheticBeanBuildItem;
 import io.quarkus.deployment.annotations.BuildProducer;
 import io.quarkus.deployment.annotations.BuildStep;
-import io.quarkus.deployment.annotations.ExecutionTime;
-import io.quarkus.deployment.annotations.Record;
 import io.quarkus.deployment.builditem.CombinedIndexBuildItem;
 import io.quarkus.deployment.builditem.FeatureBuildItem;
+import io.quarkus.deployment.builditem.OpenTelemetrySdkBuildItem;
 import io.quarkus.deployment.builditem.RunTimeConfigBuilderBuildItem;
 import io.quarkus.deployment.builditem.nativeimage.ServiceProviderBuildItem;
-import io.quarkus.vertx.core.deployment.CoreVertxBuildItem;
 
 class LangfuseProcessor {
     private static final String FEATURE = "langfuse";
@@ -52,36 +52,45 @@ class LangfuseProcessor {
                 .build();
     }
 
+    /**
+     * Registers the client and API beans.
+     * <p>
+     * Each is a reserved bean with priority {@code 0}, the combination {@code defaultBean()} used to
+     * stand for before it was deprecated for removal in Quarkus 4: an application that declares a bean
+     * of the same type wins.
+     */
     @BuildStep
-    @Record(ExecutionTime.RUNTIME_INIT)
-    void generateLangfuseBeans(LangfuseRecorder recorder, BuildProducer<SyntheticBeanBuildItem> beanProducer) {
+    void generateLangfuseBeans(BuildProducer<SyntheticBeanBuildItem> beanProducer) {
         beanProducer.produce(
                 SyntheticBeanBuildItem
                         .configure(DotNames.QUARKUS_LANGFUSE_CLIENT)
-                        .setRuntimeInit()
-                        .defaultBean()
+                        .reserve(true)
+                        .priority(0)
                         .scope(ApplicationScoped.class)
-                        .supplier(recorder.quarkusLangfuseClient())
+                        .creator(QuarkusLangfuseClientCreator.class)
+                        .addInjectionPoint(ClassType.create(DotNames.LANGFUSE_CONFIG))
                         .done());
 
         beanProducer.produce(
                 SyntheticBeanBuildItem
                         .configure(DotNames.QUARKUS_LANGFUSE_ASYNC_CLIENT)
-                        .setRuntimeInit()
-                        .defaultBean()
+                        .reserve(true)
+                        .priority(0)
                         .scope(ApplicationScoped.class)
-                        .supplier(recorder.quarkusLangfuseAsyncClient())
+                        .creator(QuarkusLangfuseAsyncClientCreator.class)
+                        .addInjectionPoint(ClassType.create(DotNames.LANGFUSE_CONFIG))
                         .done());
 
         beanProducer.produce(
                 SyntheticBeanBuildItem
                         .configure(DotNames.LANGFUSE_API)
-                        .setRuntimeInit()
-                        .defaultBean()
+                        .reserve(true)
+                        .priority(0)
                         .scope(ApplicationScoped.class)
-                        .createWith(recorder.langfuseApi())
+                        .creator(LangfuseApiCreator.class)
                         .addInjectionPoint(ClassType.create(DotNames.QUARKUS_LANGFUSE_CLIENT))
                         .addInjectionPoint(ClassType.create(DotNames.QUARKUS_LANGFUSE_ASYNC_CLIENT))
+                        .addInjectionPoint(ClassType.create(DotNames.LANGFUSE_CONFIG))
                         .done());
     }
 
@@ -104,11 +113,8 @@ class LangfuseProcessor {
     }
 
     @BuildStep
-    @Record(ExecutionTime.RUNTIME_INIT)
     void exportOtelToMultipleOtlpBackends(LangfuseBuildTimeConfig buildTimeConfig,
-            LangfuseRecorder recorder,
             Optional<OpenTelemetrySdkBuildItem> openTelemetrySdkBuildItem,
-            CoreVertxBuildItem vertxBuildItem,
             BuildProducer<SyntheticBeanBuildItem> beanProducer) {
 
         if (isOtelAvailableAndEnabled(buildTimeConfig, openTelemetrySdkBuildItem) &&
@@ -118,12 +124,12 @@ class LangfuseProcessor {
                     SyntheticBeanBuildItem
                             .configure(DotNames.LANGFUSE_SPAN_PROCESSOR)
                             .addType(DotNames.SPAN_PROCESSOR)
-                            .setRuntimeInit()
                             .scope(Singleton.class)
-                            .createWith(recorder.langfuseSpanProcessor(
-                                    OpenTelemetrySdkBuildItem.isOtelSdkEnabled(openTelemetrySdkBuildItem),
-                                    vertxBuildItem.getVertx()))
+                            .creator(LangfuseSpanProcessorCreator.class)
+                            .addInjectionPoint(ClassType.create(DotNames.LANGFUSE_CONFIG))
+                            .addInjectionPoint(ClassType.create(DotNames.VERTX))
                             .addInjectionPoint(ClassType.create(DotNames.TLS_CONFIGURATION_REGISTRY))
+                            .addInjectionPoint(ClassType.create(DotNames.OTEL_RUNTIME_CONFIG))
                             .unremovable()
                             .done());
         }
