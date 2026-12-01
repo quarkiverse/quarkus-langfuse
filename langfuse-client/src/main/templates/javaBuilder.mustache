@@ -16,6 +16,11 @@
     }
 
     {{#vars}}
+    {{! The class is deserialized through this builder with withPrefix = "", so Jackson matches the
+        wire key against the builder method name. Bind it to the original property name instead,
+        otherwise every property whose Java identifier differs from its wire key - reserved words,
+        snake_case, and anything renamed through nameMappings - is dropped on the way in. }}
+    @JsonProperty(JSON_PROPERTY_{{nameInSnakeCase}})
     public {{classname}}.Builder {{name}}({{#removeAnnotations}}{{{datatypeWithEnum}}}{{/removeAnnotations}} {{name}}) {
     {{#vendorExtensions.x-is-jackson-optional-nullable}}
       this.instance.{{name}} = JsonNullable.<{{#removeAnnotations}}{{{datatypeWithEnum}}}{{/removeAnnotations}}>of({{name}});
@@ -34,6 +39,7 @@
     {{/vars}}
 
 {{#parentVars}}
+    @JsonProperty(JSON_PROPERTY_{{nameInSnakeCase}})
     public {{classname}}.Builder {{name}}({{#removeAnnotations}}{{{datatypeWithEnum}}}{{/removeAnnotations}} {{name}}) { // inherited: {{isInherited}}
       super.{{name}}({{name}});
       return this;
