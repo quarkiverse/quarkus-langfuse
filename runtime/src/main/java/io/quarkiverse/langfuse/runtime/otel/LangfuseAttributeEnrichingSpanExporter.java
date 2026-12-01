@@ -8,7 +8,6 @@ import io.opentelemetry.sdk.common.CompletableResultCode;
 import io.opentelemetry.sdk.trace.data.DelegatingSpanData;
 import io.opentelemetry.sdk.trace.data.SpanData;
 import io.opentelemetry.sdk.trace.export.SpanExporter;
-import io.opentelemetry.semconv.incubating.GenAiIncubatingAttributes;
 import io.quarkiverse.langfuse.config.LangfuseConfig;
 import io.quarkus.logging.Log;
 
@@ -20,11 +19,16 @@ import io.quarkus.logging.Log;
  * <ul>
  * <li>{@code langfuse.environment} — the configured environment name</li>
  * </ul>
- * For spans that also contain a {@code gen_ai.prompt} attribute, it additionally adds:
+ * For spans that carry the message attributes of the GenAI semantic conventions, it additionally adds:
  * <ul>
- * <li>{@code langfuse.trace.input} — copied from {@code gen_ai.prompt}</li>
- * <li>{@code langfuse.trace.output} — copied from {@code gen_ai.completion}, if present</li>
+ * <li>{@code langfuse.trace.input} — from {@code gen_ai.input.messages} merged with
+ * {@code gen_ai.system_instructions}, falling back to the deprecated {@code gen_ai.prompt}</li>
+ * <li>{@code langfuse.trace.output} — from {@code gen_ai.output.messages}, falling back to the deprecated
+ * {@code gen_ai.completion}</li>
  * </ul>
+ * Input and output are resolved independently, so a span that carries only one of them still gets it copied.
+ * See {@link GenAiMessageAttributes} for the full resolution order.
+ * <p>
  * This exporter is placed before both {@link FilteringAISpanExporter} and the raw OTLP exporter,
  * so it works regardless of the configured {@code spanFilter} mode.
  */
@@ -56,20 +60,19 @@ final class LangfuseAttributeEnrichingSpanExporter extends DelegatingSpanExporte
                 .toBuilder()
                 .put(LANGFUSE_ENVIRONMENT, this.config.environment());
 
-        var prompt = span.getAttributes().get(GenAiIncubatingAttributes.GEN_AI_PROMPT);
+        GenAiMessageAttributes.resolveInput(span.getAttributes())
+                .ifPresent(input -> {
+                    Log.debugf("Resolved input '%s' on span '%s'. Copying value to '%s' attribute", input, span.getName(),
+                            LANGFUSE_TRACE_INPUT);
+                    builder.put(LANGFUSE_TRACE_INPUT, input);
+                });
 
-        if (prompt != null) {
-            Log.debugf("Found prompt attribute '%s' on span '%s'. Copying value to '%s' attribute", prompt, span.getName(),
-                    LANGFUSE_TRACE_INPUT);
-            builder.put(LANGFUSE_TRACE_INPUT, prompt);
-
-            var completion = span.getAttributes().get(GenAiIncubatingAttributes.GEN_AI_COMPLETION);
-            if (completion != null) {
-                Log.debugf("Found completion attribute '%s' on span '%s'. Copying value to '%s' attribute", completion,
-                        span.getName(), LANGFUSE_TRACE_OUTPUT);
-                builder.put(LANGFUSE_TRACE_OUTPUT, completion);
-            }
-        }
+        GenAiMessageAttributes.resolveOutput(span.getAttributes())
+                .ifPresent(output -> {
+                    Log.debugf("Resolved output '%s' on span '%s'. Copying value to '%s' attribute", output, span.getName(),
+                            LANGFUSE_TRACE_OUTPUT);
+                    builder.put(LANGFUSE_TRACE_OUTPUT, output);
+                });
 
         var enrichedAttributes = builder.build();
 

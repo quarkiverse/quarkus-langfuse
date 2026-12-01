@@ -167,7 +167,7 @@ When the `quarkus-opentelemetry` extension is on the classpath, the Langfuse ext
 
 The `quarkus.langfuse.otel.export-target` property (build time) controls how spans are exported:
 
-- **`ALL`** (default) -- The extension registers a dedicated Langfuse span processor that runs alongside any other OpenTelemetry exporters you have configured. Spans are exported to both Langfuse and your standard OTLP backend (Jaeger, Zipkin, or any other collector). In this mode, only AI-related spans are sent to Langfuse by default (see [AI Span Filtering](#ai-span-filtering) below), and the `gen_ai.prompt` / `gen_ai.completion` attributes are automatically mapped to the Langfuse trace input and output.
+- **`ALL`** (default) -- The extension registers a dedicated Langfuse span processor that runs alongside any other OpenTelemetry exporters you have configured. Spans are exported to both Langfuse and your standard OTLP backend (Jaeger, Zipkin, or any other collector). In this mode, only AI-related spans are sent to Langfuse by default (see [AI Span Filtering](#ai-span-filtering) below), and the GenAI semantic convention message attributes are automatically mapped to the Langfuse trace input and output.
 
 - **`LANGFUSE_ONLY`** -- The standard OpenTelemetry OTLP exporter is configured to send directly to Langfuse. No separate span processor is registered and no additional OTLP backend receives spans. All spans are exported to Langfuse without filtering. This is equivalent to the [manual configuration described in the Quarkus LangChain4j docs](https://docs.quarkiverse.io/quarkus-langchain4j/dev/observability.html#_manual_configuration_without_quarkus_langfuse), but handled automatically by the extension.
 
@@ -212,7 +212,14 @@ When span exports to Langfuse fail (for instance due to TLS handshake errors, ne
 
 When `export-target=ALL` (the default), only AI-related spans -- those carrying `gen_ai.*` [OpenTelemetry Semantic Convention](https://opentelemetry.io/docs/specs/semconv/gen-ai/) attributes -- and their ancestor spans are exported to Langfuse. This avoids cluttering your Langfuse dashboard with HTTP, database, or other infrastructure spans.
 
-The `gen_ai.prompt` and `gen_ai.completion` attributes are automatically mapped to the Langfuse trace input and output, giving you immediate visibility into what was sent to and received from the LLM.
+The [GenAI semantic convention](https://opentelemetry.io/docs/specs/semconv/gen-ai/gen-ai-spans/) message attributes are automatically mapped to the Langfuse trace input and output, giving you immediate visibility into what was sent to and received from the LLM:
+
+- `langfuse.trace.input` comes from `gen_ai.input.messages`, with `gen_ai.system_instructions` prepended as a `system` message for providers that send the system prompt separately from the chat history.
+- `langfuse.trace.output` comes from `gen_ai.output.messages`.
+
+Both are resolved independently, so a span carrying only one of them still gets it mapped. When the message attributes are recorded as structured OpenTelemetry values (as Quarkus LangChain4j does), they are rendered as JSON, because Langfuse does not decode structured attribute payloads.
+
+The deprecated `gen_ai.prompt` and `gen_ai.completion` attributes are used as a fallback, so older Quarkus LangChain4j versions keep working.
 
 A span that sets a `langfuse.observation.*` attribute (for example `langfuse.observation.type=chain`) is also treated as an AI span, so you can have it typed in Langfuse without adding a made-up `gen_ai.*` attribute.
 

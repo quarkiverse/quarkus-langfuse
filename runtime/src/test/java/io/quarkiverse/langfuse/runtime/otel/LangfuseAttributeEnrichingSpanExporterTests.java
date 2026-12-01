@@ -14,6 +14,8 @@ import org.junit.jupiter.api.Test;
 import org.mockito.ArgumentCaptor;
 
 import io.opentelemetry.api.common.Attributes;
+import io.opentelemetry.api.common.KeyValue;
+import io.opentelemetry.api.common.Value;
 import io.opentelemetry.sdk.common.CompletableResultCode;
 import io.opentelemetry.sdk.trace.data.SpanData;
 import io.opentelemetry.sdk.trace.export.SpanExporter;
@@ -95,6 +97,92 @@ class LangfuseAttributeEnrichingSpanExporterTests {
         assertThat(enrichedAttributes.get(LangfuseAttributeEnrichingSpanExporter.LANGFUSE_TRACE_INPUT))
                 .isEqualTo("Hello");
         assertThat(enrichedAttributes.get(LangfuseAttributeEnrichingSpanExporter.LANGFUSE_TRACE_OUTPUT)).isNull();
+    }
+
+    @Test
+    void completionOnlySpanGetsEnvironmentAndOutput() {
+        var attributes = Attributes.builder()
+                .put(GenAiIncubatingAttributes.GEN_AI_COMPLETION, "Quarkus is a Java framework.")
+                .build();
+
+        var span = mockSpanData(attributes);
+        this.exporter.export(List.of(span));
+
+        var exported = captureExportedSpans();
+        assertThat(exported).hasSize(1);
+
+        var enrichedAttributes = exported.iterator().next().getAttributes();
+        assertThat(enrichedAttributes.get(LangfuseAttributeEnrichingSpanExporter.LANGFUSE_ENVIRONMENT))
+                .isEqualTo(ENVIRONMENT);
+        assertThat(enrichedAttributes.get(LangfuseAttributeEnrichingSpanExporter.LANGFUSE_TRACE_INPUT)).isNull();
+        assertThat(enrichedAttributes.get(LangfuseAttributeEnrichingSpanExporter.LANGFUSE_TRACE_OUTPUT))
+                .isEqualTo("Quarkus is a Java framework.");
+    }
+
+    @Test
+    void semconvMessageSpanGetsEnriched() {
+        var attributes = Attributes.builder()
+                .put(GenAiMessageAttributes.GEN_AI_INPUT_MESSAGES, messages("user", "What is Quarkus?"))
+                .put(GenAiMessageAttributes.GEN_AI_SYSTEM_INSTRUCTIONS, Value.of(List.of(textPart("Be concise."))))
+                .put(GenAiMessageAttributes.GEN_AI_OUTPUT_MESSAGES, message("assistant", "Quarkus is a Java framework."))
+                .build();
+
+        var span = mockSpanData(attributes);
+        this.exporter.export(List.of(span));
+
+        var exported = captureExportedSpans();
+        assertThat(exported).hasSize(1);
+
+        var enrichedAttributes = exported.iterator().next().getAttributes();
+        assertThat(enrichedAttributes.get(LangfuseAttributeEnrichingSpanExporter.LANGFUSE_ENVIRONMENT))
+                .isEqualTo(ENVIRONMENT);
+        assertThat(enrichedAttributes.get(LangfuseAttributeEnrichingSpanExporter.LANGFUSE_TRACE_INPUT))
+                .isEqualTo("""
+                        [{"role":"system","parts":[{"type":"text","content":"Be concise."}]},\
+                        {"role":"user","parts":[{"type":"text","content":"What is Quarkus?"}]}]""");
+        assertThat(enrichedAttributes.get(LangfuseAttributeEnrichingSpanExporter.LANGFUSE_TRACE_OUTPUT))
+                .isEqualTo("""
+                        {"role":"assistant","parts":[{"type":"text","content":"Quarkus is a Java framework."}]}""");
+    }
+
+    @Test
+    void semconvMessageSpanPrefersNewAttributesOverLegacy() {
+        var attributes = Attributes.builder()
+                .put(GenAiMessageAttributes.GEN_AI_INPUT_MESSAGES, messages("user", "What is Quarkus?"))
+                .put(GenAiMessageAttributes.GEN_AI_OUTPUT_MESSAGES, message("assistant", "Quarkus is a Java framework."))
+                .put(GenAiIncubatingAttributes.GEN_AI_PROMPT, "legacy prompt")
+                .put(GenAiIncubatingAttributes.GEN_AI_COMPLETION, "legacy completion")
+                .build();
+
+        var span = mockSpanData(attributes);
+        this.exporter.export(List.of(span));
+
+        var exported = captureExportedSpans();
+        assertThat(exported).hasSize(1);
+
+        var enrichedAttributes = exported.iterator().next().getAttributes();
+        assertThat(enrichedAttributes.get(LangfuseAttributeEnrichingSpanExporter.LANGFUSE_TRACE_INPUT))
+                .isEqualTo("""
+                        [{"role":"user","parts":[{"type":"text","content":"What is Quarkus?"}]}]""");
+        assertThat(enrichedAttributes.get(LangfuseAttributeEnrichingSpanExporter.LANGFUSE_TRACE_OUTPUT))
+                .isEqualTo("""
+                        {"role":"assistant","parts":[{"type":"text","content":"Quarkus is a Java framework."}]}""");
+    }
+
+    private static Value<?> messages(String role, String text) {
+        return Value.of(List.of(message(role, text)));
+    }
+
+    private static Value<?> message(String role, String text) {
+        return Value.of(
+                KeyValue.of("role", Value.of(role)),
+                KeyValue.of("parts", Value.of(List.of(textPart(text)))));
+    }
+
+    private static Value<?> textPart(String text) {
+        return Value.of(
+                KeyValue.of("type", Value.of("text")),
+                KeyValue.of("content", Value.of(text)));
     }
 
     @SuppressWarnings("unchecked")
