@@ -26,18 +26,18 @@ import io.quarkiverse.langfuse.config.LangfuseOtelConfig;
 import io.quarkiverse.langfuse.config.LangfuseOtelConfig.ProxyOptionsConfig;
 import io.quarkus.tls.TlsConfiguration;
 import io.quarkus.tls.TlsConfigurationRegistry;
+import io.vertx.core.buffer.Buffer;
 import io.vertx.core.http.HttpClientOptions;
+import io.vertx.core.net.ClientSSLOptions;
+import io.vertx.core.net.PemTrustOptions;
 import io.vertx.core.net.ProxyOptions;
 import io.vertx.core.net.ProxyType;
 
 /**
- * The Quarkus ecosystem CI rebuilds this module against Quarkus main, so this test has to compile and pass on both the
- * Quarkus 3 and the Quarkus 4 lines. Only {@link TlsConfiguration} members that exist, and are read identically, on
- * both lines may be used here: Quarkus 4 replaced {@code getSSLOptions()} with {@code getServerSSLOptions()} /
- * {@code getClientSSLOptions()}, whose {@code ClientSSLOptions} type only exists in Vert.x 5, and it sources trust
- * options and trustAll from those client SSL options instead of from {@code getTrustStoreOptions()} /
- * {@code isTrustAll()}. Real trust-store propagation over HTTPS is covered version-agnostically by the deployment
- * module's {@code BaseHttpsSpanExportTests}.
+ * {@code TlsConfigUtils} sources trust options, key/cert options and trustAll from
+ * {@link TlsConfiguration#getClientSSLOptions()}, so stubbing that is what makes a {@link TlsConfiguration} behave like
+ * a real one here. End-to-end trust-store propagation over a real TLS handshake is additionally covered by the
+ * deployment module's {@code BaseHttpsSpanExportTests}.
  */
 class LangfuseHttpClientOptionsCustomizerTests {
     private static final URI HTTPS_URI = URI.create("https://langfuse.example.com");
@@ -136,10 +136,6 @@ class LangfuseHttpClientOptionsCustomizerTests {
 
     @Test
     void httpsForcesAlpnEvenWhenTheIncomingOptionsDisableIt() {
-        // The stronger variant of this test - a TlsConfiguration whose SSL options disable ALPN, which is what the
-        // setUseAlpn(true) call after TlsConfigUtils#configure in LangfuseHttpClientOptionsCustomizer guards against -
-        // cannot be written here: Quarkus 3 reads those options from getSSLOptions() and Quarkus 4 from
-        // getClientSSLOptions(), and neither return type can be named in code that compiles against both lines
         when(this.config.tlsConfigurationName()).thenReturn(Optional.of(TLS_CONFIGURATION_NAME));
 
         var options = customize(HTTPS_URI, new HttpClientOptions().setUseAlpn(false));
@@ -147,6 +143,42 @@ class LangfuseHttpClientOptionsCustomizerTests {
         assertThat(options)
                 .returns(true, HttpClientOptions::isSsl)
                 .returns(true, HttpClientOptions::isUseAlpn);
+    }
+
+    /**
+     * The case the dual-Quarkus-line constraint used to rule out: {@code TlsConfigUtils} copies the TLS
+     * configuration's own ALPN flag onto the options, so a configuration that disables ALPN would silently win
+     * were it not for the {@code setUseAlpn(true)} that follows it in the customizer.
+     */
+    @Test
+    void httpsForcesAlpnEvenWhenTheTlsConfigurationDisablesIt() {
+        // built before the when(...) below: stubbing a mock inside an unfinished when(...) confuses Mockito
+        var configuration = Optional.of(mockTlsConfiguration(false, new ClientSSLOptions().setUseAlpn(false)));
+
+        when(this.registry.get(TLS_CONFIGURATION_NAME)).thenReturn(configuration);
+        when(this.config.tlsConfigurationName()).thenReturn(Optional.of(TLS_CONFIGURATION_NAME));
+
+        var options = customize(HTTPS_URI);
+
+        assertThat(options)
+                .returns(true, HttpClientOptions::isSsl)
+                .returns(true, HttpClientOptions::isUseAlpn);
+    }
+
+    /** Proves the resolved configuration's trust material actually reaches the HTTP client, not just its flags. */
+    @Test
+    void httpsAppliesTrustOptionsFromTheTlsConfiguration() {
+        var trustOptions = new PemTrustOptions().addCertValue(Buffer.buffer("not-a-real-certificate"));
+        // built before the when(...) below: stubbing a mock inside an unfinished when(...) confuses Mockito
+        var configuration = Optional.of(mockTlsConfiguration(false, new ClientSSLOptions().setTrustOptions(trustOptions)));
+
+        when(this.registry.get(TLS_CONFIGURATION_NAME)).thenReturn(configuration);
+        when(this.config.tlsConfigurationName()).thenReturn(Optional.of(TLS_CONFIGURATION_NAME));
+
+        var options = customize(HTTPS_URI);
+
+        assertThat(options.getTrustOptions())
+                .isEqualTo(trustOptions);
     }
 
     @Test
@@ -392,16 +424,22 @@ class LangfuseHttpClientOptionsCustomizerTests {
         return options;
     }
 
-    /**
-     * Stubs only what TlsConfigUtils reads off TlsConfiguration itself on both Quarkus lines. getSslEngineOptions is
-     * stubbed because TlsConfigUtils calls ifPresent on it and would NPE on Mockito's null default.
-     */
     private static TlsConfiguration mockTlsConfiguration(boolean isTrustAll) {
+        return mockTlsConfiguration(isTrustAll, null);
+    }
+
+    /**
+     * {@code getSslEngineOptions} is stubbed because TlsConfigUtils calls {@code ifPresent} on it and would NPE on
+     * Mockito's null default. A null {@code clientSslOptions} is the "configuration carries no SSL options" case,
+     * which TlsConfigUtils tolerates.
+     */
+    private static TlsConfiguration mockTlsConfiguration(boolean isTrustAll, ClientSSLOptions clientSslOptions) {
         var configuration = mock(TlsConfiguration.class);
         when(configuration.isTrustAll()).thenReturn(isTrustAll);
         when(configuration.usesSni()).thenReturn(true);
         when(configuration.getHostnameVerificationAlgorithm()).thenReturn(Optional.empty());
         when(configuration.getSslEngineOptions()).thenReturn(Optional.empty());
+        when(configuration.getClientSSLOptions()).thenReturn(clientSslOptions);
 
         return configuration;
     }
