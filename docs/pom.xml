@@ -76,11 +76,34 @@
                 </executions>
             </plugin>
             <plugin>
+                <groupId>dev.jbang</groupId>
+                <artifactId>jbang-maven-plugin</artifactId>
+                <version>0.0.8</version>
+                <executions>
+                    <execution>
+                        <id>generate-nav</id>
+                        <phase>generate-resources</phase>
+                        <goals>
+                            <goal>run</goal>
+                        </goals>
+                        <configuration>
+                            <script>${project.basedir}/scripts/GenerateNav.java</script>
+                            <args>
+                                <arg>${project.basedir}/templates/nav.adoc</arg>
+                                <arg>${project.basedir}/modules/ROOT/partials/nav</arg>
+                                <arg>${project.basedir}/modules/ROOT/nav.adoc</arg>
+                            </args>
+                        </configuration>
+                    </execution>
+                </executions>
+            </plugin>
+            <plugin>
                 <groupId>io.quarkus</groupId>
                 <artifactId>quarkus-config-doc-maven-plugin</artifactId>
                 <extensions>true</extensions>
                 <configuration>
                     <targetDirectory>${project.basedir}/modules/ROOT/pages/includes/</targetDirectory>
+                    <generateAllConfig>true</generateAllConfig>
                 </configuration>
             </plugin>
             <plugin>
@@ -124,6 +147,10 @@
             <plugin>
                 <groupId>org.asciidoctor</groupId>
                 <artifactId>asciidoctor-maven-plugin</artifactId>
+                <configuration>
+                    <!-- Resolve includes from pages in subfolders relative to each page, as Antora does -->
+                    <relativeBaseDir>true</relativeBaseDir>
+                </configuration>
             </plugin>
         </plugins>
     </build>

@@ -1,7 +1,7 @@
 name: Quarkus AI Telemetry - Langfuse
 artifact: ${project.groupId}:${project.artifactId}:${project.version}
 description: Langfuse helps you ship AI Agents/Products from prototype to production and beyond.
-guide: "https://docs.quarkiverse.io/quarkus-ai-telemetry/dev/index.html"
+guide: "https://docs.quarkiverse.io/quarkus-ai-telemetry/dev/langfuse/index.html"
 provides:
   - io.quarkiverse.aitelemetry.langfuse
   - io.quarkiverse.langfuse
@@ -12,7 +12,7 @@ metadata:
     - evaluation
     - telemetry
     - observability
-  guide: https://docs.quarkiverse.io/quarkus-ai-telemetry/dev/
+  guide: https://docs.quarkiverse.io/quarkus-ai-telemetry/dev/langfuse/index.html
   icon-url: https://avatars.githubusercontent.com/u/134601687?s=48&v=4
   categories:
     - "ai"

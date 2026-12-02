@@ -10,7 +10,7 @@
 	<artifactId>quarkus-ai-telemetry-langfuse-deployment</artifactId>
 	<name>Quarkus AI Telemetry - Langfuse - Deployment</name>
 	<properties>
-		<quarkus-rag.guide>docs/modules/ROOT/pages/index.adoc</quarkus-rag.guide>
+		<quarkus-rag.guide>docs/modules/ROOT/pages/langfuse/index.adoc</quarkus-rag.guide>
 	</properties>
 
 	<dependencies>

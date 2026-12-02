@@ -1,5 +1,5 @@
 = Higher-Level API Operations
-include::./includes/attributes.adoc[]
+include::../includes/attributes.adoc[]
 
 The generated `LangfuseApi` client mirrors the Langfuse REST API one endpoint at a time. For common tasks - looking things up by id or by name, checking whether they exist, ensuring resources are created idempotently at startup, restricting a collection to the items you care about, deleting them in batches, and walking paginated collections without hand-rolling page arithmetic - the extension provides a curated, higher-level layer in `io.quarkiverse.aitelemetry.langfuse.api`.
 
@@ -831,7 +831,7 @@ Endpoints published by Langfuse under `/api/public/unstable/` - currently dashbo
 
 == Configuration Reference
 
-This layer is configured under `quarkus.ai-telemetry.langfuse.api`. Property names, types and defaults are listed in the xref:all-config.adoc[full configuration reference], which is generated from the extension itself; the guidance below covers what that table cannot express.
+This layer is configured under `quarkus.ai-telemetry.langfuse.api`. Property names, types and defaults are listed in the xref:langfuse/all-config.adoc[full configuration reference], which is generated from the extension itself; the guidance below covers what that table cannot express.
 
 === Page and Batch Sizes
 
