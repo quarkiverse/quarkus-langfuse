@@ -1,9 +1,8 @@
 package io.quarkiverse.langfuse.api;
 
-import com.langfuse.api.model.EvaluatorVersion;
-
 import io.quarkiverse.langfuse.api.cursor.Cursor;
 import io.quarkiverse.langfuse.api.cursor.CursorSelection;
+import io.quarkiverse.langfuse.api.model.EvaluatorVersion;
 
 /**
  * Higher-level operations over the stored version history of a single Langfuse evaluator, returning

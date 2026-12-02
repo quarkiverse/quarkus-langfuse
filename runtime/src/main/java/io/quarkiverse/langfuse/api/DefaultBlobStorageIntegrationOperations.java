@@ -4,15 +4,14 @@ import java.util.Collection;
 import java.util.List;
 import java.util.Optional;
 
-import com.langfuse.api.blobStorageIntegrations.BlobStorageIntegrationsApi;
-import com.langfuse.api.blobStorageIntegrations.BlobStorageIntegrationsApi.APIBlobStorageIntegrationsDeleteBlobStorageIntegrationRequest;
-import com.langfuse.api.blobStorageIntegrations.BlobStorageIntegrationsApi.APIBlobStorageIntegrationsGetBlobStorageIntegrationStatusRequest;
-import com.langfuse.api.blobStorageIntegrations.BlobStorageIntegrationsApi.APIBlobStorageIntegrationsUpsertBlobStorageIntegrationRequest;
-import com.langfuse.api.model.BlobStorageIntegrationResponse;
-import com.langfuse.api.model.BlobStorageIntegrationStatusResponse;
-import com.langfuse.api.model.CreateBlobStorageIntegrationRequest;
-
+import io.quarkiverse.langfuse.api.blobStorageIntegrations.BlobStorageIntegrationsApi;
+import io.quarkiverse.langfuse.api.blobStorageIntegrations.BlobStorageIntegrationsApi.APIBlobStorageIntegrationsDeleteBlobStorageIntegrationRequest;
+import io.quarkiverse.langfuse.api.blobStorageIntegrations.BlobStorageIntegrationsApi.APIBlobStorageIntegrationsGetBlobStorageIntegrationStatusRequest;
+import io.quarkiverse.langfuse.api.blobStorageIntegrations.BlobStorageIntegrationsApi.APIBlobStorageIntegrationsUpsertBlobStorageIntegrationRequest;
 import io.quarkiverse.langfuse.api.deletion.DeletionResult;
+import io.quarkiverse.langfuse.api.model.BlobStorageIntegrationResponse;
+import io.quarkiverse.langfuse.api.model.BlobStorageIntegrationStatusResponse;
+import io.quarkiverse.langfuse.api.model.CreateBlobStorageIntegrationRequest;
 import io.quarkiverse.langfuse.client.LangfuseNotFoundException;
 import io.quarkiverse.langfuse.config.LangfuseConfig;
 import io.quarkiverse.langfuse.util.ValidationUtils;

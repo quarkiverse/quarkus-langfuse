@@ -2,9 +2,8 @@ package io.quarkiverse.langfuse.api;
 
 import java.util.Objects;
 
-import com.langfuse.api.model.CreateScoreConfigRequest;
-import com.langfuse.api.model.ScoreConfig;
-
+import io.quarkiverse.langfuse.api.model.CreateScoreConfigRequest;
+import io.quarkiverse.langfuse.api.model.ScoreConfig;
 import io.smallrye.mutiny.Uni;
 
 /**

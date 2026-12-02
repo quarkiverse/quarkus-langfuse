@@ -14,17 +14,16 @@ import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.RegisterExtension;
 
-import com.langfuse.api.model.BlobStorageExportFrequency;
-import com.langfuse.api.model.BlobStorageIntegrationFileType;
-import com.langfuse.api.model.BlobStorageIntegrationFileTypeResponse;
-import com.langfuse.api.model.BlobStorageIntegrationResponse;
-import com.langfuse.api.model.BlobStorageIntegrationStatusResponse;
-import com.langfuse.api.model.BlobStorageIntegrationType;
-import com.langfuse.api.model.BlobStorageSyncStatus;
-import com.langfuse.api.model.CreateBlobStorageIntegrationRequest;
-
 import io.quarkiverse.langfuse.api.LangfuseOperations;
 import io.quarkiverse.langfuse.api.deletion.DeletionOutcome;
+import io.quarkiverse.langfuse.api.model.BlobStorageExportFrequency;
+import io.quarkiverse.langfuse.api.model.BlobStorageIntegrationFileType;
+import io.quarkiverse.langfuse.api.model.BlobStorageIntegrationFileTypeResponse;
+import io.quarkiverse.langfuse.api.model.BlobStorageIntegrationResponse;
+import io.quarkiverse.langfuse.api.model.BlobStorageIntegrationStatusResponse;
+import io.quarkiverse.langfuse.api.model.BlobStorageIntegrationType;
+import io.quarkiverse.langfuse.api.model.BlobStorageSyncStatus;
+import io.quarkiverse.langfuse.api.model.CreateBlobStorageIntegrationRequest;
 import io.quarkiverse.langfuse.client.LangfuseAuthenticationException;
 import io.quarkiverse.langfuse.client.LangfuseAuthorizationException;
 import io.quarkiverse.langfuse.config.LangfuseConfig;

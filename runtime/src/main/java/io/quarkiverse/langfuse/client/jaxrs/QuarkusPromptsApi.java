@@ -12,18 +12,14 @@ import jakarta.ws.rs.Produces;
 import jakarta.ws.rs.QueryParam;
 import jakarta.ws.rs.core.MediaType;
 
-import com.langfuse.api.model.CreatePromptRequest;
-import com.langfuse.api.model.Prompt;
-import com.langfuse.api.model.PromptMetaListResponse;
-import com.langfuse.api.prompts.PromptsApi.APIPromptsCreateRequest;
-import com.langfuse.api.prompts.PromptsApi.APIPromptsDeleteRequest;
-import com.langfuse.api.prompts.PromptsApi.APIPromptsGetRequest;
-import com.langfuse.api.prompts.PromptsApi.APIPromptsListRequest;
+import io.quarkiverse.langfuse.api.model.CreatePromptRequest;
+import io.quarkiverse.langfuse.api.model.Prompt;
+import io.quarkiverse.langfuse.api.model.PromptMetaListResponse;
 
 /**
  * Langfuse Prompts API
  */
-public interface QuarkusPromptsApi extends com.langfuse.api.prompts.PromptsApi {
+public interface QuarkusPromptsApi extends io.quarkiverse.langfuse.api.prompts.PromptsApi {
 
     /**
      * Create a new version for the prompt with the given name

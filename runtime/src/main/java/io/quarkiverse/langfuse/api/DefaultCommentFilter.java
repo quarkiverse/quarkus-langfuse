@@ -2,7 +2,7 @@ package io.quarkiverse.langfuse.api;
 
 import java.util.Optional;
 
-import com.langfuse.api.model.CommentObjectType;
+import io.quarkiverse.langfuse.api.model.CommentObjectType;
 
 // The components carry the raw nullable values and are renamed, because a record component and an
 // Optional-returning accessor cannot share a name. Same shape as DefaultCursor.cursorValue backing

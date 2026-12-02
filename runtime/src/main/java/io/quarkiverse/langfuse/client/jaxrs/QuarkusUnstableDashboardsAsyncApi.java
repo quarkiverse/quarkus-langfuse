@@ -13,26 +13,26 @@ import jakarta.ws.rs.Produces;
 import jakarta.ws.rs.QueryParam;
 import jakarta.ws.rs.core.MediaType;
 
-import com.langfuse.api.model.UnstableCreateDashboardPlacementRequest;
-import com.langfuse.api.model.UnstableCreateDashboardRequest;
-import com.langfuse.api.model.UnstableDashboard;
-import com.langfuse.api.model.UnstableDashboardList;
-import com.langfuse.api.model.UnstableDashboardPlacement;
-import com.langfuse.api.model.UnstableDeleteDashboardPlacementResponse;
-import com.langfuse.api.model.UnstableDeleteDashboardResponse;
-import com.langfuse.api.model.UnstableUpdateDashboardPlacementRequest;
-import com.langfuse.api.model.UnstableUpdateDashboardRequest;
-import com.langfuse.api.unstableDashboards.UnstableDashboardsApi.APIUnstableDashboardsAddPlacementRequest;
-import com.langfuse.api.unstableDashboards.UnstableDashboardsApi.APIUnstableDashboardsCreateRequest;
-import com.langfuse.api.unstableDashboards.UnstableDashboardsApi.APIUnstableDashboardsDeletePlacementRequest;
-import com.langfuse.api.unstableDashboards.UnstableDashboardsApi.APIUnstableDashboardsDeleteRequest;
-import com.langfuse.api.unstableDashboards.UnstableDashboardsApi.APIUnstableDashboardsGetRequest;
-import com.langfuse.api.unstableDashboards.UnstableDashboardsApi.APIUnstableDashboardsListRequest;
-import com.langfuse.api.unstableDashboards.UnstableDashboardsApi.APIUnstableDashboardsUpdatePlacementRequest;
-import com.langfuse.api.unstableDashboards.UnstableDashboardsApi.APIUnstableDashboardsUpdateRequest;
+import io.quarkiverse.langfuse.api.model.UnstableCreateDashboardPlacementRequest;
+import io.quarkiverse.langfuse.api.model.UnstableCreateDashboardRequest;
+import io.quarkiverse.langfuse.api.model.UnstableDashboard;
+import io.quarkiverse.langfuse.api.model.UnstableDashboardList;
+import io.quarkiverse.langfuse.api.model.UnstableDashboardPlacement;
+import io.quarkiverse.langfuse.api.model.UnstableDeleteDashboardPlacementResponse;
+import io.quarkiverse.langfuse.api.model.UnstableDeleteDashboardResponse;
+import io.quarkiverse.langfuse.api.model.UnstableUpdateDashboardPlacementRequest;
+import io.quarkiverse.langfuse.api.model.UnstableUpdateDashboardRequest;
+import io.quarkiverse.langfuse.api.unstableDashboards.UnstableDashboardsApi.APIUnstableDashboardsAddPlacementRequest;
+import io.quarkiverse.langfuse.api.unstableDashboards.UnstableDashboardsApi.APIUnstableDashboardsCreateRequest;
+import io.quarkiverse.langfuse.api.unstableDashboards.UnstableDashboardsApi.APIUnstableDashboardsDeletePlacementRequest;
+import io.quarkiverse.langfuse.api.unstableDashboards.UnstableDashboardsApi.APIUnstableDashboardsDeleteRequest;
+import io.quarkiverse.langfuse.api.unstableDashboards.UnstableDashboardsApi.APIUnstableDashboardsGetRequest;
+import io.quarkiverse.langfuse.api.unstableDashboards.UnstableDashboardsApi.APIUnstableDashboardsListRequest;
+import io.quarkiverse.langfuse.api.unstableDashboards.UnstableDashboardsApi.APIUnstableDashboardsUpdatePlacementRequest;
+import io.quarkiverse.langfuse.api.unstableDashboards.UnstableDashboardsApi.APIUnstableDashboardsUpdateRequest;
 
 public interface QuarkusUnstableDashboardsAsyncApi
-        extends com.langfuse.api.unstableDashboards.async.UnstableDashboardsApi {
+        extends io.quarkiverse.langfuse.api.unstableDashboards.async.UnstableDashboardsApi {
 
     /**
      * Add a placement to a dashboard.

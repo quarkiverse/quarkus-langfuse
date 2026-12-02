@@ -11,28 +11,18 @@ import jakarta.ws.rs.Produces;
 import jakarta.ws.rs.QueryParam;
 import jakarta.ws.rs.core.MediaType;
 
-import com.langfuse.api.annotationQueues.AnnotationQueuesApi.APIAnnotationQueuesCreateQueueAssignmentRequest;
-import com.langfuse.api.annotationQueues.AnnotationQueuesApi.APIAnnotationQueuesCreateQueueItemRequest;
-import com.langfuse.api.annotationQueues.AnnotationQueuesApi.APIAnnotationQueuesCreateQueueRequest;
-import com.langfuse.api.annotationQueues.AnnotationQueuesApi.APIAnnotationQueuesDeleteQueueAssignmentRequest;
-import com.langfuse.api.annotationQueues.AnnotationQueuesApi.APIAnnotationQueuesDeleteQueueItemRequest;
-import com.langfuse.api.annotationQueues.AnnotationQueuesApi.APIAnnotationQueuesGetQueueItemRequest;
-import com.langfuse.api.annotationQueues.AnnotationQueuesApi.APIAnnotationQueuesGetQueueRequest;
-import com.langfuse.api.annotationQueues.AnnotationQueuesApi.APIAnnotationQueuesListQueueItemsRequest;
-import com.langfuse.api.annotationQueues.AnnotationQueuesApi.APIAnnotationQueuesListQueuesRequest;
-import com.langfuse.api.annotationQueues.AnnotationQueuesApi.APIAnnotationQueuesUpdateQueueItemRequest;
-import com.langfuse.api.model.AnnotationQueue;
-import com.langfuse.api.model.AnnotationQueueAssignmentRequest;
-import com.langfuse.api.model.AnnotationQueueItem;
-import com.langfuse.api.model.AnnotationQueueStatus;
-import com.langfuse.api.model.CreateAnnotationQueueAssignmentResponse;
-import com.langfuse.api.model.CreateAnnotationQueueItemRequest;
-import com.langfuse.api.model.CreateAnnotationQueueRequest;
-import com.langfuse.api.model.DeleteAnnotationQueueAssignmentResponse;
-import com.langfuse.api.model.DeleteAnnotationQueueItemResponse;
-import com.langfuse.api.model.PaginatedAnnotationQueueItems;
-import com.langfuse.api.model.PaginatedAnnotationQueues;
-import com.langfuse.api.model.UpdateAnnotationQueueItemRequest;
+import io.quarkiverse.langfuse.api.model.AnnotationQueue;
+import io.quarkiverse.langfuse.api.model.AnnotationQueueAssignmentRequest;
+import io.quarkiverse.langfuse.api.model.AnnotationQueueItem;
+import io.quarkiverse.langfuse.api.model.AnnotationQueueStatus;
+import io.quarkiverse.langfuse.api.model.CreateAnnotationQueueAssignmentResponse;
+import io.quarkiverse.langfuse.api.model.CreateAnnotationQueueItemRequest;
+import io.quarkiverse.langfuse.api.model.CreateAnnotationQueueRequest;
+import io.quarkiverse.langfuse.api.model.DeleteAnnotationQueueAssignmentResponse;
+import io.quarkiverse.langfuse.api.model.DeleteAnnotationQueueItemResponse;
+import io.quarkiverse.langfuse.api.model.PaginatedAnnotationQueueItems;
+import io.quarkiverse.langfuse.api.model.PaginatedAnnotationQueues;
+import io.quarkiverse.langfuse.api.model.UpdateAnnotationQueueItemRequest;
 
 /**
  * langfuse
@@ -42,7 +32,7 @@ import com.langfuse.api.model.UpdateAnnotationQueueItemRequest;
  * spec: https://cloud.langfuse.com/generated/api/openapi.yml
  * </p>
  */
-public interface QuarkusAnnotationQueuesApi extends com.langfuse.api.annotationQueues.AnnotationQueuesApi {
+public interface QuarkusAnnotationQueuesApi extends io.quarkiverse.langfuse.api.annotationQueues.AnnotationQueuesApi {
 
     /**
      * Create an annotation queue

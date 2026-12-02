@@ -5,11 +5,10 @@ import java.util.Collection;
 import java.util.Collections;
 import java.util.Objects;
 
-import com.langfuse.api.model.CreateModelRequest;
-import com.langfuse.api.model.Model;
-
 import io.quarkiverse.langfuse.api.deletion.DeletionOutcome;
 import io.quarkiverse.langfuse.api.deletion.DeletionResult;
+import io.quarkiverse.langfuse.api.model.CreateModelRequest;
+import io.quarkiverse.langfuse.api.model.Model;
 import io.smallrye.mutiny.Uni;
 
 /**

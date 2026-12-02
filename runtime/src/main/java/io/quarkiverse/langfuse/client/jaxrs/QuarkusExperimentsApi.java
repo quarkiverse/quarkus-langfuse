@@ -8,13 +8,13 @@ import jakarta.ws.rs.Produces;
 import jakarta.ws.rs.QueryParam;
 import jakarta.ws.rs.core.MediaType;
 
-import com.langfuse.api.model.ExperimentItemsResponse;
-import com.langfuse.api.model.ExperimentsResponse;
+import io.quarkiverse.langfuse.api.model.ExperimentItemsResponse;
+import io.quarkiverse.langfuse.api.model.ExperimentsResponse;
 
 /**
  * Langfuse Experiments API
  */
-public interface QuarkusExperimentsApi extends com.langfuse.api.experiments.ExperimentsApi {
+public interface QuarkusExperimentsApi extends io.quarkiverse.langfuse.api.experiments.ExperimentsApi {
 
     /**
      * List experiments with cursor-based pagination.

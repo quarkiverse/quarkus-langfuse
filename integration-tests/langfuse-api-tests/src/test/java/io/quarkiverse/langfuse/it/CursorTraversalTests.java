@@ -15,22 +15,21 @@ import org.junit.jupiter.api.Order;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.TestMethodOrder;
 
-import com.langfuse.api.LangfuseApi;
-import com.langfuse.api.LangfuseApiException;
-import com.langfuse.api.model.CreateScoreRequest;
-import com.langfuse.api.model.CreateScoreSource;
-import com.langfuse.api.model.CreateScoreValue;
-import com.langfuse.api.model.ObservationV2;
-import com.langfuse.api.model.ScoreDataType;
-import com.langfuse.api.model.ScoreV3;
-
 import io.quarkiverse.langfuse.api.AsyncLangfuseOperations;
+import io.quarkiverse.langfuse.api.LangfuseApi;
+import io.quarkiverse.langfuse.api.LangfuseApiException;
 import io.quarkiverse.langfuse.api.LangfuseOperations;
 import io.quarkiverse.langfuse.api.ObservationFilter;
 import io.quarkiverse.langfuse.api.ScoreFilter;
 import io.quarkiverse.langfuse.api.cursor.Cursor;
 import io.quarkiverse.langfuse.api.cursor.CursorResult;
 import io.quarkiverse.langfuse.api.cursor.CursorSelection;
+import io.quarkiverse.langfuse.api.model.CreateScoreRequest;
+import io.quarkiverse.langfuse.api.model.CreateScoreSource;
+import io.quarkiverse.langfuse.api.model.CreateScoreValue;
+import io.quarkiverse.langfuse.api.model.ObservationV2;
+import io.quarkiverse.langfuse.api.model.ScoreDataType;
+import io.quarkiverse.langfuse.api.model.ScoreV3;
 import io.quarkus.test.junit.QuarkusTest;
 import io.smallrye.mutiny.Uni;
 

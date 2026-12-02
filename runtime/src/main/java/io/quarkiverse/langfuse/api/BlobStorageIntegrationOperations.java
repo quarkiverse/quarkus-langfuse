@@ -6,12 +6,11 @@ import java.util.Collections;
 import java.util.List;
 import java.util.Optional;
 
-import com.langfuse.api.model.BlobStorageIntegrationResponse;
-import com.langfuse.api.model.BlobStorageIntegrationStatusResponse;
-import com.langfuse.api.model.CreateBlobStorageIntegrationRequest;
-
 import io.quarkiverse.langfuse.api.deletion.DeletionOutcome;
 import io.quarkiverse.langfuse.api.deletion.DeletionResult;
+import io.quarkiverse.langfuse.api.model.BlobStorageIntegrationResponse;
+import io.quarkiverse.langfuse.api.model.BlobStorageIntegrationStatusResponse;
+import io.quarkiverse.langfuse.api.model.CreateBlobStorageIntegrationRequest;
 
 /**
  * Higher-level operations over Langfuse blob storage integrations.
@@ -59,7 +58,7 @@ public sealed interface BlobStorageIntegrationOperations permits DefaultBlobStor
      * {@link AsyncBlobStorageIntegrationOperations#findAll()} instead.
      *
      * @return every integration, empty if none is configured. Never {@code null}
-     * @throws com.langfuse.api.LangfuseApiException if the request fails
+     * @throws io.quarkiverse.langfuse.api.LangfuseApiException if the request fails
      */
     List<BlobStorageIntegrationResponse> findAll();
 
@@ -78,7 +77,7 @@ public sealed interface BlobStorageIntegrationOperations permits DefaultBlobStor
      * @param id the integration id to look for, must not be {@code null} or blank
      * @return the matching integration's status, or empty if no integration has that id
      * @throws IllegalArgumentException if {@code id} is {@code null} or blank
-     * @throws com.langfuse.api.LangfuseApiException if the request fails for any reason other than the
+     * @throws io.quarkiverse.langfuse.api.LangfuseApiException if the request fails for any reason other than the
      *         integration not existing
      */
     Optional<BlobStorageIntegrationStatusResponse> findStatusById(String id);
@@ -92,7 +91,7 @@ public sealed interface BlobStorageIntegrationOperations permits DefaultBlobStor
      *
      * @param request the integration to create or replace
      * @return the resulting integration
-     * @throws com.langfuse.api.LangfuseApiException if the request fails
+     * @throws io.quarkiverse.langfuse.api.LangfuseApiException if the request fails
      */
     BlobStorageIntegrationResponse upsert(CreateBlobStorageIntegrationRequest request);
 

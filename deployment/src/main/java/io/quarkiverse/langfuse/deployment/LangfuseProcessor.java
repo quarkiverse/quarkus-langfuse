@@ -7,10 +7,9 @@ import jakarta.inject.Singleton;
 
 import org.jboss.jandex.ClassType;
 
-import com.langfuse.api.spi.LangfuseApiBuilderFactory;
-
 import io.quarkiverse.langfuse.api.AsyncLangfuseOperations;
 import io.quarkiverse.langfuse.api.LangfuseOperations;
+import io.quarkiverse.langfuse.api.spi.LangfuseApiBuilderFactory;
 import io.quarkiverse.langfuse.client.QuarkusLangfuseApiBuilderFactory;
 import io.quarkiverse.langfuse.deployment.config.LangfuseBuildTimeConfig;
 import io.quarkiverse.langfuse.deployment.config.LangfuseOtelBuildTimeConfig.ExportTarget;

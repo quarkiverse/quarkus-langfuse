@@ -5,13 +5,12 @@ import java.util.Collection;
 import java.util.Collections;
 import java.util.Objects;
 
-import com.langfuse.api.model.CreateCodeEvaluatorRequest1;
-import com.langfuse.api.model.CreateEvaluatorRequest;
-import com.langfuse.api.model.CreateLlmAsJudgeEvaluatorRequest1;
-import com.langfuse.api.model.Evaluator;
-
 import io.quarkiverse.langfuse.api.deletion.DeletionOutcome;
 import io.quarkiverse.langfuse.api.deletion.DeletionResult;
+import io.quarkiverse.langfuse.api.model.CreateCodeEvaluatorRequest1;
+import io.quarkiverse.langfuse.api.model.CreateEvaluatorRequest;
+import io.quarkiverse.langfuse.api.model.CreateLlmAsJudgeEvaluatorRequest1;
+import io.quarkiverse.langfuse.api.model.Evaluator;
 import io.quarkiverse.langfuse.util.ValidationUtils;
 import io.smallrye.mutiny.Uni;
 

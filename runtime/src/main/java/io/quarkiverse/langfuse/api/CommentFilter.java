@@ -2,7 +2,7 @@ package io.quarkiverse.langfuse.api;
 
 import java.util.Optional;
 
-import com.langfuse.api.model.CommentObjectType;
+import io.quarkiverse.langfuse.api.model.CommentObjectType;
 
 /**
  * The criteria Langfuse applies when listing comments.
@@ -24,7 +24,7 @@ import com.langfuse.api.model.CommentObjectType;
  * <p>
  * Langfuse rejects a request carrying {@code objectId} without {@code objectType}. That constraint is
  * the server's, and this type does not pre-empt it: the rejection surfaces as a
- * {@link com.langfuse.api.LangfuseApiException} from whichever listing operation is invoked.
+ * {@link io.quarkiverse.langfuse.api.LangfuseApiException} from whichever listing operation is invoked.
  *
  * @see CommentOperations#matching(CommentFilter)
  */

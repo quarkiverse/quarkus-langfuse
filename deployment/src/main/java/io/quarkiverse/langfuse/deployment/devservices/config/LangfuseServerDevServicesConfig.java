@@ -4,8 +4,7 @@ import java.time.Duration;
 import java.util.Map;
 import java.util.Optional;
 
-import com.langfuse.testcontainers.config.LangfuseConfig;
-
+import io.quarkiverse.langfuse.testcontainers.config.LangfuseConfig;
 import io.quarkus.runtime.annotations.ConfigGroup;
 import io.smallrye.config.WithDefault;
 

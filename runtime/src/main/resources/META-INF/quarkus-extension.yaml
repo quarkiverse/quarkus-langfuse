@@ -17,7 +17,7 @@ metadata:
     - "agents"
   status: "experimental"
   scm:
-    url: "https://github.com/langfuse/langfuse-java"
+    url: "https://github.com/quarkiverse/quarkus-langfuse"
   config:
     - "quarkus.langfuse."
   capabilities:

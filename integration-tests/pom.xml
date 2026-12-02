@@ -22,7 +22,6 @@
 	</properties>
 
 	<dependencies>
-		<!-- TODO: Remove once com.langfuse:langfuse-java-testcontainers is available on Maven Central. -->
 		<dependency>
 			<groupId>io.quarkiverse.langfuse</groupId>
 			<artifactId>quarkus-langfuse-testcontainers</artifactId>

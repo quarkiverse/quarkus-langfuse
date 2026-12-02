@@ -5,8 +5,8 @@ import java.util.Arrays;
 import java.util.Optional;
 import java.util.Set;
 
-import com.langfuse.api.model.ScoreDataType;
-import com.langfuse.api.model.ScoreSource;
+import io.quarkiverse.langfuse.api.model.ScoreDataType;
+import io.quarkiverse.langfuse.api.model.ScoreSource;
 
 /**
  * The criteria Langfuse applies when listing scores.
@@ -41,7 +41,7 @@ import com.langfuse.api.model.ScoreSource;
  * {@link #dataType()}; the bounds require {@code NUMERIC}; {@link #observationId()} requires
  * {@link #traceId()}; and {@link #traceId()}, {@link #sessionId()} and {@link #experimentId()} are
  * mutually exclusive. A combination Langfuse rejects surfaces as a
- * {@link com.langfuse.api.LangfuseApiException} carrying HTTP 400 when the listing runs, not as an
+ * {@link io.quarkiverse.langfuse.api.LangfuseApiException} carrying HTTP 400 when the listing runs, not as an
  * {@link IllegalArgumentException} from the builder.
  *
  * @see ScoreOperations#matching(ScoreFilter)

@@ -7,9 +7,8 @@ import jakarta.ws.rs.core.Response.Status;
 
 import org.eclipse.microprofile.rest.client.ext.ResponseExceptionMapper;
 
-import com.langfuse.api.LangfuseApiException;
-import com.langfuse.api.LangfuseErrorBody;
-
+import io.quarkiverse.langfuse.api.LangfuseApiException;
+import io.quarkiverse.langfuse.api.LangfuseErrorBody;
 import io.quarkiverse.langfuse.client.LangfuseAuthenticationException;
 import io.quarkiverse.langfuse.client.LangfuseAuthorizationException;
 import io.quarkiverse.langfuse.client.LangfuseNotFoundException;

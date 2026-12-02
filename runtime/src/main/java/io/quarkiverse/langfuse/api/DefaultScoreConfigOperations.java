@@ -2,15 +2,14 @@ package io.quarkiverse.langfuse.api;
 
 import java.util.Optional;
 
-import com.langfuse.api.model.CreateScoreConfigRequest;
-import com.langfuse.api.model.ScoreConfig;
-import com.langfuse.api.scoreConfigs.ScoreConfigsApi;
-import com.langfuse.api.scoreConfigs.ScoreConfigsApi.APIScoreConfigsCreateRequest;
-import com.langfuse.api.scoreConfigs.ScoreConfigsApi.APIScoreConfigsGetByIdRequest;
-import com.langfuse.api.scoreConfigs.ScoreConfigsApi.APIScoreConfigsGetRequest;
-
+import io.quarkiverse.langfuse.api.model.CreateScoreConfigRequest;
+import io.quarkiverse.langfuse.api.model.ScoreConfig;
 import io.quarkiverse.langfuse.api.paging.Page;
 import io.quarkiverse.langfuse.api.paging.PagedResult;
+import io.quarkiverse.langfuse.api.scoreConfigs.ScoreConfigsApi;
+import io.quarkiverse.langfuse.api.scoreConfigs.ScoreConfigsApi.APIScoreConfigsCreateRequest;
+import io.quarkiverse.langfuse.api.scoreConfigs.ScoreConfigsApi.APIScoreConfigsGetByIdRequest;
+import io.quarkiverse.langfuse.api.scoreConfigs.ScoreConfigsApi.APIScoreConfigsGetRequest;
 import io.quarkiverse.langfuse.client.LangfuseNotFoundException;
 import io.quarkiverse.langfuse.config.LangfuseConfig;
 import io.quarkiverse.langfuse.util.ValidationUtils;

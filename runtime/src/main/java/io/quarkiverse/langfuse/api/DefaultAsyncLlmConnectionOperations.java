@@ -3,14 +3,13 @@ package io.quarkiverse.langfuse.api;
 import java.util.Collection;
 import java.util.function.Function;
 
-import com.langfuse.api.llmConnections.LlmConnectionsApi.APILlmConnectionsDeleteRequest;
-import com.langfuse.api.llmConnections.LlmConnectionsApi.APILlmConnectionsListRequest;
-import com.langfuse.api.llmConnections.LlmConnectionsApi.APILlmConnectionsUpsertRequest;
-import com.langfuse.api.llmConnections.async.LlmConnectionsApi;
-import com.langfuse.api.model.LlmConnection;
-import com.langfuse.api.model.UpsertLlmConnectionRequest;
-
 import io.quarkiverse.langfuse.api.deletion.DeletionResult;
+import io.quarkiverse.langfuse.api.llmConnections.LlmConnectionsApi.APILlmConnectionsDeleteRequest;
+import io.quarkiverse.langfuse.api.llmConnections.LlmConnectionsApi.APILlmConnectionsListRequest;
+import io.quarkiverse.langfuse.api.llmConnections.LlmConnectionsApi.APILlmConnectionsUpsertRequest;
+import io.quarkiverse.langfuse.api.llmConnections.async.LlmConnectionsApi;
+import io.quarkiverse.langfuse.api.model.LlmConnection;
+import io.quarkiverse.langfuse.api.model.UpsertLlmConnectionRequest;
 import io.quarkiverse.langfuse.api.paging.Page;
 import io.quarkiverse.langfuse.api.paging.PagedResult;
 import io.quarkiverse.langfuse.config.LangfuseConfig;

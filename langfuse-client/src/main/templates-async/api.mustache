@@ -27,7 +27,7 @@ public interface {{classname}} {
      *{{#notes}}
      * <p>{{notes}}{{/notes}}
      *
-     * @param apiRequest {@link com.langfuse.api.{{classVarName}}.{{classname}}.API{{#lambda.titlecase}}{{operationId}}{{/lambda.titlecase}}Request}
+     * @param apiRequest {@link {{package}}.{{classVarName}}.{{classname}}.API{{#lambda.titlecase}}{{operationId}}{{/lambda.titlecase}}Request}
     {{#returnType}}
      * @return a {@link CompletionStage} containing {{{returnType}}}
     {{/returnType}}
@@ -35,7 +35,7 @@ public interface {{classname}} {
      * @return a {@link CompletionStage} completing when the operation finishes
     {{/returnType}}
      */
-    {{#returnType}}CompletionStage<{{{returnType}}}>{{/returnType}}{{^returnType}}CompletionStage<Void>{{/returnType}} {{operationId}}(com.langfuse.api.{{classVarName}}.{{classname}}.API{{#lambda.titlecase}}{{operationId}}{{/lambda.titlecase}}Request apiRequest);
+    {{#returnType}}CompletionStage<{{{returnType}}}>{{/returnType}}{{^returnType}}CompletionStage<Void>{{/returnType}} {{operationId}}({{package}}.{{classVarName}}.{{classname}}.API{{#lambda.titlecase}}{{operationId}}{{/lambda.titlecase}}Request apiRequest);
   {{/hasParams}}
   {{^hasParams}}
 

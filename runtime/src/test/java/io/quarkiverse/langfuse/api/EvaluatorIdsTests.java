@@ -4,11 +4,10 @@ import static org.assertj.core.api.Assertions.assertThat;
 
 import org.junit.jupiter.api.Test;
 
-import com.langfuse.api.model.CodeEvaluator1;
-import com.langfuse.api.model.CodeEvaluatorSourceCodeLanguage;
-import com.langfuse.api.model.Evaluator;
-import com.langfuse.api.model.LlmAsJudgeEvaluator1;
-
+import io.quarkiverse.langfuse.api.model.CodeEvaluator1;
+import io.quarkiverse.langfuse.api.model.CodeEvaluatorSourceCodeLanguage;
+import io.quarkiverse.langfuse.api.model.Evaluator;
+import io.quarkiverse.langfuse.api.model.LlmAsJudgeEvaluator1;
 import tools.jackson.databind.json.JsonMapper;
 
 class EvaluatorIdsTests {

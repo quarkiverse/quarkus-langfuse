@@ -13,15 +13,14 @@ import org.junit.jupiter.api.Order;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.TestMethodOrder;
 
-import com.langfuse.api.LangfuseApi;
-import com.langfuse.api.model.CreatePromptRequest;
-import com.langfuse.api.model.CreateTextPromptRequest;
-import com.langfuse.api.model.CreateTextPromptType;
-import com.langfuse.api.model.PromptVersionUpdateRequest;
-import com.langfuse.api.promptVersion.PromptVersionApi.APIPromptVersionUpdateRequest;
-import com.langfuse.api.prompts.PromptsApi.APIPromptsCreateRequest;
-import com.langfuse.api.prompts.PromptsApi.APIPromptsGetRequest;
-
+import io.quarkiverse.langfuse.api.LangfuseApi;
+import io.quarkiverse.langfuse.api.model.CreatePromptRequest;
+import io.quarkiverse.langfuse.api.model.CreateTextPromptRequest;
+import io.quarkiverse.langfuse.api.model.CreateTextPromptType;
+import io.quarkiverse.langfuse.api.model.PromptVersionUpdateRequest;
+import io.quarkiverse.langfuse.api.promptVersion.PromptVersionApi.APIPromptVersionUpdateRequest;
+import io.quarkiverse.langfuse.api.prompts.PromptsApi.APIPromptsCreateRequest;
+import io.quarkiverse.langfuse.api.prompts.PromptsApi.APIPromptsGetRequest;
 import io.quarkus.test.junit.QuarkusTest;
 
 @TestMethodOrder(MethodOrderer.OrderAnnotation.class)

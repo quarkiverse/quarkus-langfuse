@@ -2,9 +2,8 @@ package io.quarkiverse.langfuse.api;
 
 import java.util.Objects;
 
-import com.langfuse.api.model.AnnotationQueue;
-import com.langfuse.api.model.CreateAnnotationQueueRequest;
-
+import io.quarkiverse.langfuse.api.model.AnnotationQueue;
+import io.quarkiverse.langfuse.api.model.CreateAnnotationQueueRequest;
 import io.smallrye.mutiny.Uni;
 
 /**

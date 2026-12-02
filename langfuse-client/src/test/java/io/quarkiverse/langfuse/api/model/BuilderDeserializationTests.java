@@ -1,4 +1,4 @@
-package com.langfuse.api.model;
+package io.quarkiverse.langfuse.api.model;
 
 import static org.assertj.core.api.Assertions.assertThat;
 

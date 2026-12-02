@@ -14,13 +14,12 @@ import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.RegisterExtension;
 
-import com.langfuse.api.model.AnnotationQueueItem;
-import com.langfuse.api.model.AnnotationQueueObjectType;
-import com.langfuse.api.model.AnnotationQueueStatus;
-import com.langfuse.api.model.CreateAnnotationQueueItemRequest;
-import com.langfuse.api.model.UpdateAnnotationQueueItemRequest;
-
 import io.quarkiverse.langfuse.api.LangfuseOperations;
+import io.quarkiverse.langfuse.api.model.AnnotationQueueItem;
+import io.quarkiverse.langfuse.api.model.AnnotationQueueObjectType;
+import io.quarkiverse.langfuse.api.model.AnnotationQueueStatus;
+import io.quarkiverse.langfuse.api.model.CreateAnnotationQueueItemRequest;
+import io.quarkiverse.langfuse.api.model.UpdateAnnotationQueueItemRequest;
 import io.quarkiverse.langfuse.api.paging.Page;
 import io.quarkiverse.langfuse.api.paging.PageSelection;
 import io.quarkiverse.langfuse.api.paging.PagedResult;

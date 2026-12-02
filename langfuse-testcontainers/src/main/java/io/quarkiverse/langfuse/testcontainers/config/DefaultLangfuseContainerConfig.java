@@ -1,4 +1,4 @@
-package com.langfuse.testcontainers.config;
+package io.quarkiverse.langfuse.testcontainers.config;
 
 /**
  * Default implementation of {@link LangfuseContainerConfig}.

@@ -7,15 +7,13 @@ import jakarta.ws.rs.PathParam;
 import jakarta.ws.rs.Produces;
 import jakarta.ws.rs.core.MediaType;
 
-import com.langfuse.api.model.DeleteTraceResponse;
-import com.langfuse.api.model.TraceDeleteMultipleRequest;
-import com.langfuse.api.trace.TraceApi.APITraceDeleteMultipleRequest;
-import com.langfuse.api.trace.TraceApi.APITraceDeleteRequest;
+import io.quarkiverse.langfuse.api.model.DeleteTraceResponse;
+import io.quarkiverse.langfuse.api.model.TraceDeleteMultipleRequest;
 
 /**
  * Langfuse Trace API
  */
-public interface QuarkusTraceApi extends com.langfuse.api.trace.TraceApi {
+public interface QuarkusTraceApi extends io.quarkiverse.langfuse.api.trace.TraceApi {
 
     /**
      * Delete a specific trace

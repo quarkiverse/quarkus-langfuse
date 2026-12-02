@@ -1,4 +1,4 @@
-package com.langfuse.api;
+package io.quarkiverse.langfuse.api;
 
 import java.io.Serializable;
 import java.util.Optional;

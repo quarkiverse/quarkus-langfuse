@@ -9,18 +9,15 @@ import jakarta.ws.rs.Produces;
 import jakarta.ws.rs.QueryParam;
 import jakarta.ws.rs.core.MediaType;
 
-import com.langfuse.api.comments.CommentsApi.APICommentsCreateRequest;
-import com.langfuse.api.comments.CommentsApi.APICommentsGetByIdRequest;
-import com.langfuse.api.comments.CommentsApi.APICommentsGetRequest;
-import com.langfuse.api.model.Comment;
-import com.langfuse.api.model.CreateCommentRequest;
-import com.langfuse.api.model.CreateCommentResponse;
-import com.langfuse.api.model.GetCommentsResponse;
+import io.quarkiverse.langfuse.api.model.Comment;
+import io.quarkiverse.langfuse.api.model.CreateCommentRequest;
+import io.quarkiverse.langfuse.api.model.CreateCommentResponse;
+import io.quarkiverse.langfuse.api.model.GetCommentsResponse;
 
 /**
  * Langfuse Comments API
  */
-public interface QuarkusCommentsApi extends com.langfuse.api.comments.CommentsApi {
+public interface QuarkusCommentsApi extends io.quarkiverse.langfuse.api.comments.CommentsApi {
 
     /**
      * Create a comment. Comments may be attached to different object types (trace, observation, session, prompt).

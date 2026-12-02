@@ -18,16 +18,15 @@ import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.RegisterExtension;
 
-import com.langfuse.api.model.CodeEvaluator1;
-import com.langfuse.api.model.CodeEvaluatorSourceCodeLanguage;
-import com.langfuse.api.model.CreateCodeEvaluatorRequest1;
-import com.langfuse.api.model.CreateEvaluatorRequest;
-import com.langfuse.api.model.CreateLlmAsJudgeEvaluatorRequest1;
-
 import io.quarkiverse.langfuse.api.AsyncLangfuseOperations;
 import io.quarkiverse.langfuse.api.cursor.Cursor;
 import io.quarkiverse.langfuse.api.cursor.CursorResult;
 import io.quarkiverse.langfuse.api.cursor.CursorSelection;
+import io.quarkiverse.langfuse.api.model.CodeEvaluator1;
+import io.quarkiverse.langfuse.api.model.CodeEvaluatorSourceCodeLanguage;
+import io.quarkiverse.langfuse.api.model.CreateCodeEvaluatorRequest1;
+import io.quarkiverse.langfuse.api.model.CreateEvaluatorRequest;
+import io.quarkiverse.langfuse.api.model.CreateLlmAsJudgeEvaluatorRequest1;
 import io.quarkiverse.langfuse.client.LangfuseNotFoundException;
 import io.quarkiverse.langfuse.config.LangfuseConfig;
 import io.quarkus.test.QuarkusExtensionTest;

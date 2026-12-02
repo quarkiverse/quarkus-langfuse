@@ -4,12 +4,11 @@ import java.util.Arrays;
 import java.util.Collection;
 import java.util.Collections;
 
-import com.langfuse.api.model.AnnotationQueueItem;
-import com.langfuse.api.model.CreateAnnotationQueueItemRequest;
-import com.langfuse.api.model.UpdateAnnotationQueueItemRequest;
-
 import io.quarkiverse.langfuse.api.deletion.DeletionOutcome;
 import io.quarkiverse.langfuse.api.deletion.DeletionResult;
+import io.quarkiverse.langfuse.api.model.AnnotationQueueItem;
+import io.quarkiverse.langfuse.api.model.CreateAnnotationQueueItemRequest;
+import io.quarkiverse.langfuse.api.model.UpdateAnnotationQueueItemRequest;
 import io.smallrye.mutiny.Uni;
 
 /**

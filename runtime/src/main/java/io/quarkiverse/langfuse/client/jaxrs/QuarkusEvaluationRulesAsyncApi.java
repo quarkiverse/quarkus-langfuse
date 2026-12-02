@@ -13,21 +13,21 @@ import jakarta.ws.rs.Produces;
 import jakarta.ws.rs.QueryParam;
 import jakarta.ws.rs.core.MediaType;
 
-import com.langfuse.api.evaluationRules.EvaluationRulesApi.APIEvaluationRulesCreateRequest;
-import com.langfuse.api.evaluationRules.EvaluationRulesApi.APIEvaluationRulesDeleteRequest;
-import com.langfuse.api.evaluationRules.EvaluationRulesApi.APIEvaluationRulesGetRequest;
-import com.langfuse.api.evaluationRules.EvaluationRulesApi.APIEvaluationRulesListRequest;
-import com.langfuse.api.evaluationRules.EvaluationRulesApi.APIEvaluationRulesUpdateRequest;
-import com.langfuse.api.model.CreateEvaluationRuleRequest;
-import com.langfuse.api.model.DeletedEvaluationRule;
-import com.langfuse.api.model.EvaluationRule;
-import com.langfuse.api.model.EvaluationRulesPage;
-import com.langfuse.api.model.UpdateEvaluationRuleRequest;
+import io.quarkiverse.langfuse.api.evaluationRules.EvaluationRulesApi.APIEvaluationRulesCreateRequest;
+import io.quarkiverse.langfuse.api.evaluationRules.EvaluationRulesApi.APIEvaluationRulesDeleteRequest;
+import io.quarkiverse.langfuse.api.evaluationRules.EvaluationRulesApi.APIEvaluationRulesGetRequest;
+import io.quarkiverse.langfuse.api.evaluationRules.EvaluationRulesApi.APIEvaluationRulesListRequest;
+import io.quarkiverse.langfuse.api.evaluationRules.EvaluationRulesApi.APIEvaluationRulesUpdateRequest;
+import io.quarkiverse.langfuse.api.model.CreateEvaluationRuleRequest;
+import io.quarkiverse.langfuse.api.model.DeletedEvaluationRule;
+import io.quarkiverse.langfuse.api.model.EvaluationRule;
+import io.quarkiverse.langfuse.api.model.EvaluationRulesPage;
+import io.quarkiverse.langfuse.api.model.UpdateEvaluationRuleRequest;
 
 /**
  * Langfuse Evaluation Rules Async API
  */
-public interface QuarkusEvaluationRulesAsyncApi extends com.langfuse.api.evaluationRules.async.EvaluationRulesApi {
+public interface QuarkusEvaluationRulesAsyncApi extends io.quarkiverse.langfuse.api.evaluationRules.async.EvaluationRulesApi {
 
     /**
      * Create an evaluation rule using stable evaluator identifiers.

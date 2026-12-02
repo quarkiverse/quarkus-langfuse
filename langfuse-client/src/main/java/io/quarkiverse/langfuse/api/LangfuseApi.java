@@ -1,38 +1,38 @@
-package com.langfuse.api;
+package io.quarkiverse.langfuse.api;
 
 import java.time.Duration;
 import java.util.ServiceLoader;
 import java.util.stream.Collectors;
 
-import com.langfuse.api.annotationQueues.AnnotationQueuesApi;
-import com.langfuse.api.blobStorageIntegrations.BlobStorageIntegrationsApi;
-import com.langfuse.api.comments.CommentsApi;
-import com.langfuse.api.datasetItems.DatasetItemsApi;
-import com.langfuse.api.datasets.DatasetsApi;
-import com.langfuse.api.evaluationRules.EvaluationRulesApi;
-import com.langfuse.api.evaluators.EvaluatorsApi;
-import com.langfuse.api.experiments.ExperimentsApi;
-import com.langfuse.api.feedback.FeedbackApi;
-import com.langfuse.api.health.HealthApi;
-import com.langfuse.api.llmConnections.LlmConnectionsApi;
-import com.langfuse.api.media.MediaApi;
-import com.langfuse.api.metrics.MetricsApi;
-import com.langfuse.api.models.ModelsApi;
-import com.langfuse.api.observations.ObservationsApi;
-import com.langfuse.api.opentelemetry.OpentelemetryApi;
-import com.langfuse.api.organizations.OrganizationsApi;
-import com.langfuse.api.projects.ProjectsApi;
-import com.langfuse.api.promptVersion.PromptVersionApi;
-import com.langfuse.api.prompts.PromptsApi;
-import com.langfuse.api.scim.ScimApi;
-import com.langfuse.api.scoreConfigs.ScoreConfigsApi;
-import com.langfuse.api.scores.ScoresApi;
-import com.langfuse.api.skills.SkillsApi;
-import com.langfuse.api.spi.LangfuseApiBuilderFactory;
-import com.langfuse.api.spi.ServiceLoaderHelper;
-import com.langfuse.api.trace.TraceApi;
-import com.langfuse.api.unstableDashboardWidgets.UnstableDashboardWidgetsApi;
-import com.langfuse.api.unstableDashboards.UnstableDashboardsApi;
+import io.quarkiverse.langfuse.api.annotationQueues.AnnotationQueuesApi;
+import io.quarkiverse.langfuse.api.blobStorageIntegrations.BlobStorageIntegrationsApi;
+import io.quarkiverse.langfuse.api.comments.CommentsApi;
+import io.quarkiverse.langfuse.api.datasetItems.DatasetItemsApi;
+import io.quarkiverse.langfuse.api.datasets.DatasetsApi;
+import io.quarkiverse.langfuse.api.evaluationRules.EvaluationRulesApi;
+import io.quarkiverse.langfuse.api.evaluators.EvaluatorsApi;
+import io.quarkiverse.langfuse.api.experiments.ExperimentsApi;
+import io.quarkiverse.langfuse.api.feedback.FeedbackApi;
+import io.quarkiverse.langfuse.api.health.HealthApi;
+import io.quarkiverse.langfuse.api.llmConnections.LlmConnectionsApi;
+import io.quarkiverse.langfuse.api.media.MediaApi;
+import io.quarkiverse.langfuse.api.metrics.MetricsApi;
+import io.quarkiverse.langfuse.api.models.ModelsApi;
+import io.quarkiverse.langfuse.api.observations.ObservationsApi;
+import io.quarkiverse.langfuse.api.opentelemetry.OpentelemetryApi;
+import io.quarkiverse.langfuse.api.organizations.OrganizationsApi;
+import io.quarkiverse.langfuse.api.projects.ProjectsApi;
+import io.quarkiverse.langfuse.api.promptVersion.PromptVersionApi;
+import io.quarkiverse.langfuse.api.prompts.PromptsApi;
+import io.quarkiverse.langfuse.api.scim.ScimApi;
+import io.quarkiverse.langfuse.api.scoreConfigs.ScoreConfigsApi;
+import io.quarkiverse.langfuse.api.scores.ScoresApi;
+import io.quarkiverse.langfuse.api.skills.SkillsApi;
+import io.quarkiverse.langfuse.api.spi.LangfuseApiBuilderFactory;
+import io.quarkiverse.langfuse.api.spi.ServiceLoaderHelper;
+import io.quarkiverse.langfuse.api.trace.TraceApi;
+import io.quarkiverse.langfuse.api.unstableDashboardWidgets.UnstableDashboardWidgetsApi;
+import io.quarkiverse.langfuse.api.unstableDashboards.UnstableDashboardsApi;
 
 /**
  * Langfuse API interface. Entry point for all Langfuse operations.
@@ -65,163 +65,163 @@ public interface LangfuseApi {
     HealthApi health();
 
     /** @return the async Health API */
-    com.langfuse.api.health.async.HealthApi asyncHealth();
+    io.quarkiverse.langfuse.api.health.async.HealthApi asyncHealth();
 
     /** @return the Annotation Queues API */
     AnnotationQueuesApi annotationQueues();
 
     /** @return the async Annotation Queues API */
-    com.langfuse.api.annotationQueues.async.AnnotationQueuesApi asyncAnnotationQueues();
+    io.quarkiverse.langfuse.api.annotationQueues.async.AnnotationQueuesApi asyncAnnotationQueues();
 
     /** @return the Blob Storage Integrations API */
     BlobStorageIntegrationsApi blobStorageIntegrations();
 
     /** @return the async Blob Storage Integrations API */
-    com.langfuse.api.blobStorageIntegrations.async.BlobStorageIntegrationsApi asyncBlobStorageIntegrations();
+    io.quarkiverse.langfuse.api.blobStorageIntegrations.async.BlobStorageIntegrationsApi asyncBlobStorageIntegrations();
 
     /** @return the Comments API */
     CommentsApi comments();
 
     /** @return the async Comments API */
-    com.langfuse.api.comments.async.CommentsApi asyncComments();
+    io.quarkiverse.langfuse.api.comments.async.CommentsApi asyncComments();
 
     /** @return the Dataset Items API */
     DatasetItemsApi datasetItems();
 
     /** @return the async Dataset Items API */
-    com.langfuse.api.datasetItems.async.DatasetItemsApi asyncDatasetItems();
+    io.quarkiverse.langfuse.api.datasetItems.async.DatasetItemsApi asyncDatasetItems();
 
     /** @return the Datasets API */
     DatasetsApi datasets();
 
     /** @return the async Datasets API */
-    com.langfuse.api.datasets.async.DatasetsApi asyncDatasets();
+    io.quarkiverse.langfuse.api.datasets.async.DatasetsApi asyncDatasets();
 
     /** @return the Evaluation Rules API */
     EvaluationRulesApi evaluationRules();
 
     /** @return the async Evaluation Rules API */
-    com.langfuse.api.evaluationRules.async.EvaluationRulesApi asyncEvaluationRules();
+    io.quarkiverse.langfuse.api.evaluationRules.async.EvaluationRulesApi asyncEvaluationRules();
 
     /** @return the Evaluators API */
     EvaluatorsApi evaluators();
 
     /** @return the async Evaluators API */
-    com.langfuse.api.evaluators.async.EvaluatorsApi asyncEvaluators();
+    io.quarkiverse.langfuse.api.evaluators.async.EvaluatorsApi asyncEvaluators();
 
     /** @return the Experiments API */
     ExperimentsApi experiments();
 
     /** @return the async Experiments API */
-    com.langfuse.api.experiments.async.ExperimentsApi asyncExperiments();
+    io.quarkiverse.langfuse.api.experiments.async.ExperimentsApi asyncExperiments();
 
     /** @return the Feedback API */
     FeedbackApi feedback();
 
     /** @return the async Feedback API */
-    com.langfuse.api.feedback.async.FeedbackApi asyncFeedback();
+    io.quarkiverse.langfuse.api.feedback.async.FeedbackApi asyncFeedback();
 
     /** @return the LLM Connections API */
     LlmConnectionsApi llmConnections();
 
     /** @return the async LLM Connections API */
-    com.langfuse.api.llmConnections.async.LlmConnectionsApi asyncLlmConnections();
+    io.quarkiverse.langfuse.api.llmConnections.async.LlmConnectionsApi asyncLlmConnections();
 
     /** @return the Media API */
     MediaApi media();
 
     /** @return the async Media API */
-    com.langfuse.api.media.async.MediaApi asyncMedia();
+    io.quarkiverse.langfuse.api.media.async.MediaApi asyncMedia();
 
     /** @return the Metrics API */
     MetricsApi metrics();
 
     /** @return the async Metrics API */
-    com.langfuse.api.metrics.async.MetricsApi asyncMetrics();
+    io.quarkiverse.langfuse.api.metrics.async.MetricsApi asyncMetrics();
 
     /** @return the Models API */
     ModelsApi models();
 
     /** @return the async Models API */
-    com.langfuse.api.models.async.ModelsApi asyncModels();
+    io.quarkiverse.langfuse.api.models.async.ModelsApi asyncModels();
 
     /** @return the Observations API */
     ObservationsApi observations();
 
     /** @return the async Observations API */
-    com.langfuse.api.observations.async.ObservationsApi asyncObservations();
+    io.quarkiverse.langfuse.api.observations.async.ObservationsApi asyncObservations();
 
     /** @return the OpenTelemetry API */
     OpentelemetryApi opentelemetry();
 
     /** @return the async OpenTelemetry API */
-    com.langfuse.api.opentelemetry.async.OpentelemetryApi asyncOpentelemetry();
+    io.quarkiverse.langfuse.api.opentelemetry.async.OpentelemetryApi asyncOpentelemetry();
 
     /** @return the Organizations API */
     OrganizationsApi organizations();
 
     /** @return the async Organizations API */
-    com.langfuse.api.organizations.async.OrganizationsApi asyncOrganizations();
+    io.quarkiverse.langfuse.api.organizations.async.OrganizationsApi asyncOrganizations();
 
     /** @return the Projects API */
     ProjectsApi projects();
 
     /** @return the async Projects API */
-    com.langfuse.api.projects.async.ProjectsApi asyncProjects();
+    io.quarkiverse.langfuse.api.projects.async.ProjectsApi asyncProjects();
 
     /** @return the Prompt Version API */
     PromptVersionApi promptVersion();
 
     /** @return the async Prompt Version API */
-    com.langfuse.api.promptVersion.async.PromptVersionApi asyncPromptVersion();
+    io.quarkiverse.langfuse.api.promptVersion.async.PromptVersionApi asyncPromptVersion();
 
     /** @return the Prompts API */
     PromptsApi prompts();
 
     /** @return the async Prompts API */
-    com.langfuse.api.prompts.async.PromptsApi asyncPrompts();
+    io.quarkiverse.langfuse.api.prompts.async.PromptsApi asyncPrompts();
 
     /** @return the SCIM API */
     ScimApi scim();
 
     /** @return the async SCIM API */
-    com.langfuse.api.scim.async.ScimApi asyncScim();
+    io.quarkiverse.langfuse.api.scim.async.ScimApi asyncScim();
 
     /** @return the Score Configs API */
     ScoreConfigsApi scoreConfigs();
 
     /** @return the async Score Configs API */
-    com.langfuse.api.scoreConfigs.async.ScoreConfigsApi asyncScoreConfigs();
+    io.quarkiverse.langfuse.api.scoreConfigs.async.ScoreConfigsApi asyncScoreConfigs();
 
     /** @return the Scores API */
     ScoresApi scores();
 
     /** @return the async Scores API */
-    com.langfuse.api.scores.async.ScoresApi asyncScores();
+    io.quarkiverse.langfuse.api.scores.async.ScoresApi asyncScores();
 
     /** @return the Skills API */
     SkillsApi skills();
 
     /** @return the async Skills API */
-    com.langfuse.api.skills.async.SkillsApi asyncSkills();
+    io.quarkiverse.langfuse.api.skills.async.SkillsApi asyncSkills();
 
     /** @return the Trace API */
     TraceApi trace();
 
     /** @return the async Trace API */
-    com.langfuse.api.trace.async.TraceApi asyncTrace();
+    io.quarkiverse.langfuse.api.trace.async.TraceApi asyncTrace();
 
     /** @return the Unstable Dashboard Widgets API */
     UnstableDashboardWidgetsApi unstableDashboardWidgets();
 
     /** @return the async Unstable Dashboard Widgets API */
-    com.langfuse.api.unstableDashboardWidgets.async.UnstableDashboardWidgetsApi asyncUnstableDashboardWidgets();
+    io.quarkiverse.langfuse.api.unstableDashboardWidgets.async.UnstableDashboardWidgetsApi asyncUnstableDashboardWidgets();
 
     /** @return the Unstable Dashboards API */
     UnstableDashboardsApi unstableDashboards();
 
     /** @return the async Unstable Dashboards API */
-    com.langfuse.api.unstableDashboards.async.UnstableDashboardsApi asyncUnstableDashboards();
+    io.quarkiverse.langfuse.api.unstableDashboards.async.UnstableDashboardsApi asyncUnstableDashboards();
 
     /**
      * Creates a builder for constructing a {@link LangfuseApi} instance.

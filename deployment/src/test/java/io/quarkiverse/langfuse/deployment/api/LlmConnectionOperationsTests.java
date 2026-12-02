@@ -1,6 +1,5 @@
 package io.quarkiverse.langfuse.deployment.api;
 
-import static com.github.tomakehurst.wiremock.client.WireMock.get;
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.assertThatIllegalArgumentException;
 import static org.assertj.core.api.Assertions.assertThatThrownBy;
@@ -13,11 +12,10 @@ import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.RegisterExtension;
 
-import com.langfuse.api.model.LlmAdapter;
-import com.langfuse.api.model.LlmConnection;
-import com.langfuse.api.model.UpsertLlmConnectionRequest;
-
 import io.quarkiverse.langfuse.api.LangfuseOperations;
+import io.quarkiverse.langfuse.api.model.LlmAdapter;
+import io.quarkiverse.langfuse.api.model.LlmConnection;
+import io.quarkiverse.langfuse.api.model.UpsertLlmConnectionRequest;
 import io.quarkiverse.langfuse.api.paging.Page;
 import io.quarkiverse.langfuse.api.paging.PageSelection;
 import io.quarkiverse.langfuse.api.paging.PagedResult;

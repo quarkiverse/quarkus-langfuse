@@ -1,9 +1,8 @@
 package io.quarkiverse.langfuse.api;
 
-import com.langfuse.api.model.ObservationV2;
-
 import io.quarkiverse.langfuse.api.cursor.Cursor;
 import io.quarkiverse.langfuse.api.cursor.CursorSelection;
+import io.quarkiverse.langfuse.api.model.ObservationV2;
 
 /**
  * Higher-level operations over Langfuse observations.

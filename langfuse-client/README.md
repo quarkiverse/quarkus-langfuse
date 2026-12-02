@@ -1,3 +1,3 @@
-Auto-generated client for Langfuse.
+# Langfuse client
 
-This will go away once https://github.com/langfuse/langfuse-java/pull/36 is merged & released.
+This Maven module generates the models and endpoint interfaces under `io.quarkiverse.langfuse.api` from the Langfuse OpenAPI specification. The extension embeds the compiled client in the published `quarkus-langfuse` runtime JAR.

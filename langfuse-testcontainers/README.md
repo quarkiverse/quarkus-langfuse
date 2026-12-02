@@ -1,3 +1,3 @@
-Local copy of the [langfuse-java-testcontainers](https://github.com/langfuse/langfuse-java) module.
+# Langfuse Testcontainers
 
-This will go away once https://github.com/langfuse/langfuse-java/pull/36 is merged & released.
+This module provides `io.quarkiverse.langfuse.testcontainers.LangfuseContainer` and its configuration types. The extension embeds these classes in its deployment JAR for Dev Services.

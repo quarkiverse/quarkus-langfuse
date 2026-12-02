@@ -1,4 +1,4 @@
-package com.langfuse.testcontainers.config;
+package io.quarkiverse.langfuse.testcontainers.config;
 
 import java.time.Duration;
 import java.util.Map;

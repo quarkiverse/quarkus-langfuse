@@ -2,8 +2,7 @@ package io.quarkiverse.langfuse.api;
 
 import java.time.OffsetDateTime;
 
-import com.langfuse.api.experiments.ExperimentsApi;
-
+import io.quarkiverse.langfuse.api.experiments.ExperimentsApi;
 import io.quarkiverse.langfuse.config.LangfuseConfig;
 import io.quarkiverse.langfuse.util.ValidationUtils;
 

@@ -1,12 +1,11 @@
 package io.quarkiverse.langfuse.api;
 
-import com.langfuse.api.evaluators.EvaluatorsApi;
-import com.langfuse.api.evaluators.EvaluatorsApi.APIEvaluatorsListVersionsRequest;
-import com.langfuse.api.model.CursorMeta;
-import com.langfuse.api.model.EvaluatorVersion;
-
 import io.quarkiverse.langfuse.api.cursor.Cursor;
 import io.quarkiverse.langfuse.api.cursor.CursorResult;
+import io.quarkiverse.langfuse.api.evaluators.EvaluatorsApi;
+import io.quarkiverse.langfuse.api.evaluators.EvaluatorsApi.APIEvaluatorsListVersionsRequest;
+import io.quarkiverse.langfuse.api.model.CursorMeta;
+import io.quarkiverse.langfuse.api.model.EvaluatorVersion;
 import io.quarkiverse.langfuse.config.LangfuseConfig;
 
 final class DefaultEvaluatorVersionOperations extends AbstractCursorOperations<EvaluatorVersion>

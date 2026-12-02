@@ -2,8 +2,6 @@ package io.quarkiverse.langfuse.api;
 
 import jakarta.enterprise.context.ApplicationScoped;
 
-import com.langfuse.api.LangfuseApi;
-
 import io.quarkiverse.langfuse.config.LangfuseConfig;
 
 /**

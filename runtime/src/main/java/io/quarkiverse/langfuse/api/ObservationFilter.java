@@ -4,7 +4,7 @@ import java.time.OffsetDateTime;
 import java.util.List;
 import java.util.Optional;
 
-import com.langfuse.api.model.ObservationLevel;
+import io.quarkiverse.langfuse.api.model.ObservationLevel;
 
 /**
  * The criteria Langfuse applies when listing observations.

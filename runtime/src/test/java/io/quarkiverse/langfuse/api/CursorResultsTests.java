@@ -6,10 +6,9 @@ import java.util.List;
 
 import org.junit.jupiter.api.Test;
 
-import com.langfuse.api.model.CursorMeta;
-import com.langfuse.api.model.GetScoresV3Meta;
-
 import io.quarkiverse.langfuse.api.cursor.Cursor;
+import io.quarkiverse.langfuse.api.model.CursorMeta;
+import io.quarkiverse.langfuse.api.model.GetScoresV3Meta;
 
 class CursorResultsTests {
 

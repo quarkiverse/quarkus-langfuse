@@ -1,14 +1,14 @@
-package com.langfuse.api.spi;
+package io.quarkiverse.langfuse.api.spi;
 
-import com.langfuse.api.LangfuseApi;
-import com.langfuse.api.LangfuseApi.LangfuseApiBuilder;
+import io.quarkiverse.langfuse.api.LangfuseApi;
+import io.quarkiverse.langfuse.api.LangfuseApi.LangfuseApiBuilder;
 
 /**
  * SPI factory interface for creating {@link LangfuseApiBuilder} instances.
  *
  * <p>
  * Implementations are discovered via {@link java.util.ServiceLoader} and must be registered
- * in {@code META-INF/services/com.langfuse.api.spi.LangfuseApiBuilderFactory}.
+ * in {@code META-INF/services/io.quarkiverse.langfuse.api.spi.LangfuseApiBuilderFactory}.
  *
  * @author Eric Deandrea
  * @see LangfuseApi#builder()

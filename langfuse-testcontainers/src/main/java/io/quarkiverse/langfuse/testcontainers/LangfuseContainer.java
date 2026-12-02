@@ -1,4 +1,4 @@
-package com.langfuse.testcontainers;
+package io.quarkiverse.langfuse.testcontainers;
 
 import java.util.Map;
 import java.util.concurrent.CompletableFuture;
@@ -12,9 +12,10 @@ import org.testcontainers.containers.wait.strategy.HttpWaitStrategy;
 import org.testcontainers.lifecycle.Startables;
 import org.testcontainers.utility.DockerImageName;
 
-import com.langfuse.testcontainers.config.LangfuseConfig;
-import com.langfuse.testcontainers.config.LangfuseContainerConfig;
 import com.redis.testcontainers.RedisContainer;
+
+import io.quarkiverse.langfuse.testcontainers.config.LangfuseConfig;
+import io.quarkiverse.langfuse.testcontainers.config.LangfuseContainerConfig;
 
 /**
  * Testcontainers-based Langfuse environment.
@@ -36,7 +37,7 @@ import com.redis.testcontainers.RedisContainer;
  * @author Eric Deandrea
  */
 public class LangfuseContainer extends GenericContainer<LangfuseContainer> {
-    private static final String SERVICE_LABEL = "com.langfuse.testcontainers.service";
+    private static final String SERVICE_LABEL = "io.quarkiverse.langfuse.testcontainers.service";
     private static final String POSTGRES_ALIAS = "postgres";
     private static final String CLICKHOUSE_ALIAS = "clickhouse";
     private static final String REDIS_ALIAS = "redis";

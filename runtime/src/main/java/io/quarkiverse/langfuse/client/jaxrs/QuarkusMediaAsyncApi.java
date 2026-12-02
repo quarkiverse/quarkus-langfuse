@@ -11,18 +11,18 @@ import jakarta.ws.rs.PathParam;
 import jakarta.ws.rs.Produces;
 import jakarta.ws.rs.core.MediaType;
 
-import com.langfuse.api.media.MediaApi.APIMediaGetRequest;
-import com.langfuse.api.media.MediaApi.APIMediaGetUploadUrlRequest;
-import com.langfuse.api.media.MediaApi.APIMediaPatchRequest;
-import com.langfuse.api.model.GetMediaResponse;
-import com.langfuse.api.model.GetMediaUploadUrlRequest;
-import com.langfuse.api.model.GetMediaUploadUrlResponse;
-import com.langfuse.api.model.PatchMediaBody;
+import io.quarkiverse.langfuse.api.media.MediaApi.APIMediaGetRequest;
+import io.quarkiverse.langfuse.api.media.MediaApi.APIMediaGetUploadUrlRequest;
+import io.quarkiverse.langfuse.api.media.MediaApi.APIMediaPatchRequest;
+import io.quarkiverse.langfuse.api.model.GetMediaResponse;
+import io.quarkiverse.langfuse.api.model.GetMediaUploadUrlRequest;
+import io.quarkiverse.langfuse.api.model.GetMediaUploadUrlResponse;
+import io.quarkiverse.langfuse.api.model.PatchMediaBody;
 
 /**
  * Langfuse Media Async API
  */
-public interface QuarkusMediaAsyncApi extends com.langfuse.api.media.async.MediaApi {
+public interface QuarkusMediaAsyncApi extends io.quarkiverse.langfuse.api.media.async.MediaApi {
 
     /**
      * Get a media record

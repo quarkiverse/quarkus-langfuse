@@ -13,11 +13,10 @@ import org.junit.jupiter.api.Order;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.TestMethodOrder;
 
-import com.langfuse.api.LangfuseApi;
-import com.langfuse.api.evaluationRules.EvaluationRulesApi.APIEvaluationRulesDeleteRequest;
-import com.langfuse.api.evaluationRules.EvaluationRulesApi.APIEvaluationRulesGetRequest;
-import com.langfuse.api.evaluationRules.EvaluationRulesApi.APIEvaluationRulesListRequest;
-
+import io.quarkiverse.langfuse.api.LangfuseApi;
+import io.quarkiverse.langfuse.api.evaluationRules.EvaluationRulesApi.APIEvaluationRulesDeleteRequest;
+import io.quarkiverse.langfuse.api.evaluationRules.EvaluationRulesApi.APIEvaluationRulesGetRequest;
+import io.quarkiverse.langfuse.api.evaluationRules.EvaluationRulesApi.APIEvaluationRulesListRequest;
 import io.quarkus.test.junit.QuarkusTest;
 
 /**

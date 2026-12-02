@@ -2,9 +2,8 @@ package io.quarkiverse.langfuse.api;
 
 import java.util.Objects;
 
-import com.langfuse.api.model.CreateDatasetRequest;
-import com.langfuse.api.model.Dataset;
-
+import io.quarkiverse.langfuse.api.model.CreateDatasetRequest;
+import io.quarkiverse.langfuse.api.model.Dataset;
 import io.smallrye.mutiny.Uni;
 
 /**

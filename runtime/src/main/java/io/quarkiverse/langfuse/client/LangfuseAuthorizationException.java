@@ -1,7 +1,7 @@
 package io.quarkiverse.langfuse.client;
 
-import com.langfuse.api.LangfuseApiException;
-import com.langfuse.api.LangfuseErrorBody;
+import io.quarkiverse.langfuse.api.LangfuseApiException;
+import io.quarkiverse.langfuse.api.LangfuseErrorBody;
 
 /**
  * Thrown when Langfuse accepts the request credentials but refuses the action, corresponding to

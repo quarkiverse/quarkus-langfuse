@@ -1,9 +1,8 @@
 package io.quarkiverse.langfuse.client;
 
-import com.langfuse.api.spi.LangfuseApiBuilderFactory;
-
 import io.quarkiverse.langfuse.QuarkusLangfuseApi;
 import io.quarkiverse.langfuse.QuarkusLangfuseApi.QuarkusLangfuseApiBuilder;
+import io.quarkiverse.langfuse.api.spi.LangfuseApiBuilderFactory;
 
 public class QuarkusLangfuseApiBuilderFactory implements LangfuseApiBuilderFactory {
     @Override

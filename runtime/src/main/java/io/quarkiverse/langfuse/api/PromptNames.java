@@ -2,13 +2,12 @@ package io.quarkiverse.langfuse.api;
 
 import java.util.Optional;
 
-import com.langfuse.api.model.ChatPrompt1;
-import com.langfuse.api.model.CreateChatPromptRequest;
-import com.langfuse.api.model.CreatePromptRequest;
-import com.langfuse.api.model.CreateTextPromptRequest;
-import com.langfuse.api.model.Prompt;
-import com.langfuse.api.model.TextPrompt1;
-
+import io.quarkiverse.langfuse.api.model.ChatPrompt1;
+import io.quarkiverse.langfuse.api.model.CreateChatPromptRequest;
+import io.quarkiverse.langfuse.api.model.CreatePromptRequest;
+import io.quarkiverse.langfuse.api.model.CreateTextPromptRequest;
+import io.quarkiverse.langfuse.api.model.Prompt;
+import io.quarkiverse.langfuse.api.model.TextPrompt1;
 import io.quarkiverse.langfuse.util.ValidationUtils;
 
 /**

@@ -6,11 +6,10 @@ import jakarta.inject.Inject;
 
 import org.junit.jupiter.api.Test;
 
-import com.langfuse.api.LangfuseApi;
-import com.langfuse.api.feedback.FeedbackApi.APIFeedbackSubmitRequest;
-import com.langfuse.api.model.FeedbackTargetType;
-import com.langfuse.api.model.SubmitFeedbackRequest;
-
+import io.quarkiverse.langfuse.api.LangfuseApi;
+import io.quarkiverse.langfuse.api.feedback.FeedbackApi.APIFeedbackSubmitRequest;
+import io.quarkiverse.langfuse.api.model.FeedbackTargetType;
+import io.quarkiverse.langfuse.api.model.SubmitFeedbackRequest;
 import io.quarkus.test.junit.QuarkusTest;
 
 @QuarkusTest

@@ -7,12 +7,12 @@ import jakarta.ws.rs.Path;
 import jakarta.ws.rs.Produces;
 import jakarta.ws.rs.core.MediaType;
 
-import com.langfuse.api.model.HealthResponse;
+import io.quarkiverse.langfuse.api.model.HealthResponse;
 
 /**
  * Langfuse Health Async API
  */
-public interface QuarkusHealthAsyncApi extends com.langfuse.api.health.async.HealthApi {
+public interface QuarkusHealthAsyncApi extends io.quarkiverse.langfuse.api.health.async.HealthApi {
 
     /**
      * Check health of API and database

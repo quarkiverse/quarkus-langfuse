@@ -2,8 +2,7 @@ package io.quarkiverse.langfuse.deployment;
 
 import org.jboss.jandex.DotName;
 
-import com.langfuse.api.LangfuseApi;
-
+import io.quarkiverse.langfuse.api.LangfuseApi;
 import io.quarkiverse.langfuse.client.QuarkusLangfuseAsyncClient;
 import io.quarkiverse.langfuse.client.QuarkusLangfuseClient;
 import io.quarkiverse.langfuse.config.LangfuseConfig;

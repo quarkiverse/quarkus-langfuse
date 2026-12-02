@@ -1,9 +1,9 @@
 /**
- * Higher-level operations over the Langfuse API.
+ * Langfuse REST API entry points and higher-level operations.
  *
  * <p>
- * The generated {@link com.langfuse.api.LangfuseApi} mirrors the Langfuse REST API one endpoint at a
- * time. This package sits above it and offers the operations applications actually tend to write:
+ * The generated {@link io.quarkiverse.langfuse.api.LangfuseApi} mirrors the Langfuse REST API one endpoint at a
+ * time. The operations facade supports common tasks such as
  * looking things up by id or by name, checking whether they exist, restricting a collection to the
  * items that matter, and walking paginated collections without hand-rolling the page or cursor
  * arithmetic. Anything not covered here remains one call away through

@@ -11,20 +11,20 @@ import jakarta.ws.rs.Produces;
 import jakarta.ws.rs.QueryParam;
 import jakarta.ws.rs.core.MediaType;
 
-import com.langfuse.api.model.UnstableCreateDashboardPlacementRequest;
-import com.langfuse.api.model.UnstableCreateDashboardRequest;
-import com.langfuse.api.model.UnstableDashboard;
-import com.langfuse.api.model.UnstableDashboardList;
-import com.langfuse.api.model.UnstableDashboardPlacement;
-import com.langfuse.api.model.UnstableDeleteDashboardPlacementResponse;
-import com.langfuse.api.model.UnstableDeleteDashboardResponse;
-import com.langfuse.api.model.UnstableUpdateDashboardPlacementRequest;
-import com.langfuse.api.model.UnstableUpdateDashboardRequest;
+import io.quarkiverse.langfuse.api.model.UnstableCreateDashboardPlacementRequest;
+import io.quarkiverse.langfuse.api.model.UnstableCreateDashboardRequest;
+import io.quarkiverse.langfuse.api.model.UnstableDashboard;
+import io.quarkiverse.langfuse.api.model.UnstableDashboardList;
+import io.quarkiverse.langfuse.api.model.UnstableDashboardPlacement;
+import io.quarkiverse.langfuse.api.model.UnstableDeleteDashboardPlacementResponse;
+import io.quarkiverse.langfuse.api.model.UnstableDeleteDashboardResponse;
+import io.quarkiverse.langfuse.api.model.UnstableUpdateDashboardPlacementRequest;
+import io.quarkiverse.langfuse.api.model.UnstableUpdateDashboardRequest;
 
 /**
  * Langfuse Unstable Dashboards API
  */
-public interface QuarkusUnstableDashboardsApi extends com.langfuse.api.unstableDashboards.UnstableDashboardsApi {
+public interface QuarkusUnstableDashboardsApi extends io.quarkiverse.langfuse.api.unstableDashboards.UnstableDashboardsApi {
 
     /**
      * Add a placement to a dashboard.

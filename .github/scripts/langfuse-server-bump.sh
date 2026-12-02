@@ -32,7 +32,7 @@ set -euo pipefail
 
 REPO_ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)"
 readonly REPO_ROOT
-readonly VERSION_FILE="langfuse-testcontainers/src/main/java/com/langfuse/testcontainers/config/LangfuseConfig.java"
+readonly VERSION_FILE="langfuse-testcontainers/src/main/java/io/quarkiverse/langfuse/testcontainers/config/LangfuseConfig.java"
 readonly UPDATE_SPEC="langfuse-client/src/main/openapi/update-spec.sh"
 readonly BASE_BRANCH="${BASE_BRANCH:-main}"
 readonly MAX_ATTEMPTS="${MAX_ATTEMPTS:-5}"

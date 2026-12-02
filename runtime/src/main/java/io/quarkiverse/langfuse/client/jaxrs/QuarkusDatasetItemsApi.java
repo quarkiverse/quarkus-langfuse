@@ -12,19 +12,15 @@ import jakarta.ws.rs.Produces;
 import jakarta.ws.rs.QueryParam;
 import jakarta.ws.rs.core.MediaType;
 
-import com.langfuse.api.datasetItems.DatasetItemsApi.APIDatasetItemsCreateRequest;
-import com.langfuse.api.datasetItems.DatasetItemsApi.APIDatasetItemsDeleteRequest;
-import com.langfuse.api.datasetItems.DatasetItemsApi.APIDatasetItemsGetRequest;
-import com.langfuse.api.datasetItems.DatasetItemsApi.APIDatasetItemsListRequest;
-import com.langfuse.api.model.CreateDatasetItemRequest;
-import com.langfuse.api.model.DatasetItem;
-import com.langfuse.api.model.DeleteDatasetItemResponse;
-import com.langfuse.api.model.PaginatedDatasetItems;
+import io.quarkiverse.langfuse.api.model.CreateDatasetItemRequest;
+import io.quarkiverse.langfuse.api.model.DatasetItem;
+import io.quarkiverse.langfuse.api.model.DeleteDatasetItemResponse;
+import io.quarkiverse.langfuse.api.model.PaginatedDatasetItems;
 
 /**
  * Langfuse DatasetItems API
  */
-public interface QuarkusDatasetItemsApi extends com.langfuse.api.datasetItems.DatasetItemsApi {
+public interface QuarkusDatasetItemsApi extends io.quarkiverse.langfuse.api.datasetItems.DatasetItemsApi {
 
     /**
      * Create a dataset item

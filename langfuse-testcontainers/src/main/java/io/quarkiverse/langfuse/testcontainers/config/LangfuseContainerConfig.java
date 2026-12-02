@@ -1,4 +1,4 @@
-package com.langfuse.testcontainers.config;
+package io.quarkiverse.langfuse.testcontainers.config;
 
 /**
  * Configuration for the Langfuse testcontainers environment.

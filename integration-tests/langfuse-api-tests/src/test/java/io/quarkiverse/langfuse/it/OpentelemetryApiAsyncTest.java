@@ -10,17 +10,16 @@ import jakarta.inject.Inject;
 
 import org.junit.jupiter.api.Test;
 
-import com.langfuse.api.LangfuseApi;
-import com.langfuse.api.model.OpentelemetryExportTracesRequest;
-import com.langfuse.api.model.OtelAttribute;
-import com.langfuse.api.model.OtelAttributeValue;
-import com.langfuse.api.model.OtelResource;
-import com.langfuse.api.model.OtelResourceSpan;
-import com.langfuse.api.model.OtelScope;
-import com.langfuse.api.model.OtelScopeSpan;
-import com.langfuse.api.model.OtelSpan;
-import com.langfuse.api.opentelemetry.OpentelemetryApi.APIOpentelemetryExportTracesRequest;
-
+import io.quarkiverse.langfuse.api.LangfuseApi;
+import io.quarkiverse.langfuse.api.model.OpentelemetryExportTracesRequest;
+import io.quarkiverse.langfuse.api.model.OtelAttribute;
+import io.quarkiverse.langfuse.api.model.OtelAttributeValue;
+import io.quarkiverse.langfuse.api.model.OtelResource;
+import io.quarkiverse.langfuse.api.model.OtelResourceSpan;
+import io.quarkiverse.langfuse.api.model.OtelScope;
+import io.quarkiverse.langfuse.api.model.OtelScopeSpan;
+import io.quarkiverse.langfuse.api.model.OtelSpan;
+import io.quarkiverse.langfuse.api.opentelemetry.OpentelemetryApi.APIOpentelemetryExportTracesRequest;
 import io.quarkus.test.junit.QuarkusTest;
 
 @QuarkusTest

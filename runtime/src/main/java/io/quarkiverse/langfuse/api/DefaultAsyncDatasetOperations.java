@@ -1,12 +1,11 @@
 package io.quarkiverse.langfuse.api;
 
-import com.langfuse.api.datasets.DatasetsApi.APIDatasetsCreateRequest;
-import com.langfuse.api.datasets.DatasetsApi.APIDatasetsGetRequest;
-import com.langfuse.api.datasets.DatasetsApi.APIDatasetsListRequest;
-import com.langfuse.api.datasets.async.DatasetsApi;
-import com.langfuse.api.model.CreateDatasetRequest;
-import com.langfuse.api.model.Dataset;
-
+import io.quarkiverse.langfuse.api.datasets.DatasetsApi.APIDatasetsCreateRequest;
+import io.quarkiverse.langfuse.api.datasets.DatasetsApi.APIDatasetsGetRequest;
+import io.quarkiverse.langfuse.api.datasets.DatasetsApi.APIDatasetsListRequest;
+import io.quarkiverse.langfuse.api.datasets.async.DatasetsApi;
+import io.quarkiverse.langfuse.api.model.CreateDatasetRequest;
+import io.quarkiverse.langfuse.api.model.Dataset;
 import io.quarkiverse.langfuse.api.paging.Page;
 import io.quarkiverse.langfuse.api.paging.PagedResult;
 import io.quarkiverse.langfuse.client.LangfuseNotFoundException;

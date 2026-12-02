@@ -11,17 +11,17 @@ import jakarta.ws.rs.Produces;
 import jakarta.ws.rs.QueryParam;
 import jakarta.ws.rs.core.MediaType;
 
-import com.langfuse.api.model.UnstableCreateDashboardWidgetRequest;
-import com.langfuse.api.model.UnstableDashboardWidget;
-import com.langfuse.api.model.UnstableDashboardWidgetList;
-import com.langfuse.api.model.UnstableDeleteDashboardWidgetResponse;
-import com.langfuse.api.model.UnstableUpdateDashboardWidgetRequest;
+import io.quarkiverse.langfuse.api.model.UnstableCreateDashboardWidgetRequest;
+import io.quarkiverse.langfuse.api.model.UnstableDashboardWidget;
+import io.quarkiverse.langfuse.api.model.UnstableDashboardWidgetList;
+import io.quarkiverse.langfuse.api.model.UnstableDeleteDashboardWidgetResponse;
+import io.quarkiverse.langfuse.api.model.UnstableUpdateDashboardWidgetRequest;
 
 /**
  * Langfuse Unstable Dashboard Widgets API
  */
 public interface QuarkusUnstableDashboardWidgetsApi
-        extends com.langfuse.api.unstableDashboardWidgets.UnstableDashboardWidgetsApi {
+        extends io.quarkiverse.langfuse.api.unstableDashboardWidgets.UnstableDashboardWidgetsApi {
 
     /**
      * Create a dashboard widget.

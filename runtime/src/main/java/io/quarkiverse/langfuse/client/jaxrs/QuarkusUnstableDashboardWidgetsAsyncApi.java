@@ -13,19 +13,19 @@ import jakarta.ws.rs.Produces;
 import jakarta.ws.rs.QueryParam;
 import jakarta.ws.rs.core.MediaType;
 
-import com.langfuse.api.model.UnstableCreateDashboardWidgetRequest;
-import com.langfuse.api.model.UnstableDashboardWidget;
-import com.langfuse.api.model.UnstableDashboardWidgetList;
-import com.langfuse.api.model.UnstableDeleteDashboardWidgetResponse;
-import com.langfuse.api.model.UnstableUpdateDashboardWidgetRequest;
-import com.langfuse.api.unstableDashboardWidgets.UnstableDashboardWidgetsApi.APIUnstableDashboardWidgetsCreateRequest;
-import com.langfuse.api.unstableDashboardWidgets.UnstableDashboardWidgetsApi.APIUnstableDashboardWidgetsDeleteRequest;
-import com.langfuse.api.unstableDashboardWidgets.UnstableDashboardWidgetsApi.APIUnstableDashboardWidgetsGetRequest;
-import com.langfuse.api.unstableDashboardWidgets.UnstableDashboardWidgetsApi.APIUnstableDashboardWidgetsListRequest;
-import com.langfuse.api.unstableDashboardWidgets.UnstableDashboardWidgetsApi.APIUnstableDashboardWidgetsUpdateRequest;
+import io.quarkiverse.langfuse.api.model.UnstableCreateDashboardWidgetRequest;
+import io.quarkiverse.langfuse.api.model.UnstableDashboardWidget;
+import io.quarkiverse.langfuse.api.model.UnstableDashboardWidgetList;
+import io.quarkiverse.langfuse.api.model.UnstableDeleteDashboardWidgetResponse;
+import io.quarkiverse.langfuse.api.model.UnstableUpdateDashboardWidgetRequest;
+import io.quarkiverse.langfuse.api.unstableDashboardWidgets.UnstableDashboardWidgetsApi.APIUnstableDashboardWidgetsCreateRequest;
+import io.quarkiverse.langfuse.api.unstableDashboardWidgets.UnstableDashboardWidgetsApi.APIUnstableDashboardWidgetsDeleteRequest;
+import io.quarkiverse.langfuse.api.unstableDashboardWidgets.UnstableDashboardWidgetsApi.APIUnstableDashboardWidgetsGetRequest;
+import io.quarkiverse.langfuse.api.unstableDashboardWidgets.UnstableDashboardWidgetsApi.APIUnstableDashboardWidgetsListRequest;
+import io.quarkiverse.langfuse.api.unstableDashboardWidgets.UnstableDashboardWidgetsApi.APIUnstableDashboardWidgetsUpdateRequest;
 
 public interface QuarkusUnstableDashboardWidgetsAsyncApi
-        extends com.langfuse.api.unstableDashboardWidgets.async.UnstableDashboardWidgetsApi {
+        extends io.quarkiverse.langfuse.api.unstableDashboardWidgets.async.UnstableDashboardWidgetsApi {
 
     /**
      * Create a dashboard widget.

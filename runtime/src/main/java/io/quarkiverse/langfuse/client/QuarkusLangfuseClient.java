@@ -5,8 +5,7 @@ import jakarta.ws.rs.Path;
 import jakarta.ws.rs.Produces;
 import jakarta.ws.rs.core.MediaType;
 
-import com.langfuse.api.LangfuseApis;
-
+import io.quarkiverse.langfuse.api.LangfuseApis;
 import io.quarkiverse.langfuse.client.jaxrs.QuarkusAnnotationQueuesApi;
 import io.quarkiverse.langfuse.client.jaxrs.QuarkusBlobStorageIntegrationsApi;
 import io.quarkiverse.langfuse.client.jaxrs.QuarkusCommentsApi;

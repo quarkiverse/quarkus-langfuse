@@ -3,15 +3,14 @@ package io.quarkiverse.langfuse.api;
 import java.util.Collection;
 import java.util.function.Function;
 
-import com.langfuse.api.model.CreateModelRequest;
-import com.langfuse.api.model.Model;
-import com.langfuse.api.models.ModelsApi.APIModelsCreateRequest;
-import com.langfuse.api.models.ModelsApi.APIModelsDeleteRequest;
-import com.langfuse.api.models.ModelsApi.APIModelsGetRequest;
-import com.langfuse.api.models.ModelsApi.APIModelsListRequest;
-import com.langfuse.api.models.async.ModelsApi;
-
 import io.quarkiverse.langfuse.api.deletion.DeletionResult;
+import io.quarkiverse.langfuse.api.model.CreateModelRequest;
+import io.quarkiverse.langfuse.api.model.Model;
+import io.quarkiverse.langfuse.api.models.ModelsApi.APIModelsCreateRequest;
+import io.quarkiverse.langfuse.api.models.ModelsApi.APIModelsDeleteRequest;
+import io.quarkiverse.langfuse.api.models.ModelsApi.APIModelsGetRequest;
+import io.quarkiverse.langfuse.api.models.ModelsApi.APIModelsListRequest;
+import io.quarkiverse.langfuse.api.models.async.ModelsApi;
 import io.quarkiverse.langfuse.api.paging.Page;
 import io.quarkiverse.langfuse.api.paging.PagedResult;
 import io.quarkiverse.langfuse.client.LangfuseNotFoundException;

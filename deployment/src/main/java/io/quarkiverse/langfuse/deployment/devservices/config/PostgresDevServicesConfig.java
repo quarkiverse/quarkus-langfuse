@@ -2,8 +2,7 @@ package io.quarkiverse.langfuse.deployment.devservices.config;
 
 import java.util.Map;
 
-import com.langfuse.testcontainers.config.PostgresConfig;
-
+import io.quarkiverse.langfuse.testcontainers.config.PostgresConfig;
 import io.quarkus.runtime.annotations.ConfigGroup;
 import io.smallrye.config.WithDefault;
 

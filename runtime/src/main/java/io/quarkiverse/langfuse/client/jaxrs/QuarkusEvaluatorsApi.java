@@ -11,17 +11,17 @@ import jakarta.ws.rs.Produces;
 import jakarta.ws.rs.QueryParam;
 import jakarta.ws.rs.core.MediaType;
 
-import com.langfuse.api.model.CreateEvaluatorRequest;
-import com.langfuse.api.model.DeletedEvaluator;
-import com.langfuse.api.model.Evaluator;
-import com.langfuse.api.model.EvaluatorVersionsPage;
-import com.langfuse.api.model.EvaluatorsPage;
-import com.langfuse.api.model.UpdateEvaluatorRequest;
+import io.quarkiverse.langfuse.api.model.CreateEvaluatorRequest;
+import io.quarkiverse.langfuse.api.model.DeletedEvaluator;
+import io.quarkiverse.langfuse.api.model.Evaluator;
+import io.quarkiverse.langfuse.api.model.EvaluatorVersionsPage;
+import io.quarkiverse.langfuse.api.model.EvaluatorsPage;
+import io.quarkiverse.langfuse.api.model.UpdateEvaluatorRequest;
 
 /**
  * Langfuse Evaluators API
  */
-public interface QuarkusEvaluatorsApi extends com.langfuse.api.evaluators.EvaluatorsApi {
+public interface QuarkusEvaluatorsApi extends io.quarkiverse.langfuse.api.evaluators.EvaluatorsApi {
 
     /**
      * Create an evaluator in the authenticated project.

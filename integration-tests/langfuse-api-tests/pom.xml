@@ -44,8 +44,7 @@
 			<groupId>io.quarkiverse.langchain4j</groupId>
 			<artifactId>quarkus-langchain4j-openai</artifactId>
 		</dependency>
-		<!-- TODO: Remove once langfuse-client is published as a standalone artifact
-				 and the runtime module can declare it as a regular (non-optional) dependency. -->
+		<!-- Expose the client module to integration tests compiled directly from reactor sources. -->
 		<dependency>
 			<groupId>io.quarkiverse.langfuse</groupId>
 			<artifactId>quarkus-langfuse-client</artifactId>

@@ -5,11 +5,10 @@ import java.util.Collection;
 import java.util.Collections;
 import java.util.Objects;
 
-import com.langfuse.api.model.CreateEvaluationRuleRequest;
-import com.langfuse.api.model.EvaluationRule;
-
 import io.quarkiverse.langfuse.api.deletion.DeletionOutcome;
 import io.quarkiverse.langfuse.api.deletion.DeletionResult;
+import io.quarkiverse.langfuse.api.model.CreateEvaluationRuleRequest;
+import io.quarkiverse.langfuse.api.model.EvaluationRule;
 import io.smallrye.mutiny.Uni;
 
 /**

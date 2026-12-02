@@ -1,4 +1,4 @@
-package com.langfuse.api.model;
+package io.quarkiverse.langfuse.api.model;
 
 import static org.assertj.core.api.Assertions.assertThat;
 
@@ -35,7 +35,7 @@ import tools.jackson.databind.json.JsonMapper;
  */
 class BuilderPropertyParityTests {
 
-    private static final String MODEL_PACKAGE_PATH = "com/langfuse/api/model";
+    private static final String MODEL_PACKAGE_PATH = "io/quarkiverse/langfuse/api/model";
 
     private final JsonMapper objectMapper = new JsonMapper();
 

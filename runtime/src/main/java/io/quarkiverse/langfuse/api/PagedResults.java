@@ -3,8 +3,7 @@ package io.quarkiverse.langfuse.api;
 import java.util.List;
 import java.util.Optional;
 
-import com.langfuse.api.model.UtilsMetaResponse;
-
+import io.quarkiverse.langfuse.api.model.UtilsMetaResponse;
 import io.quarkiverse.langfuse.api.paging.Page;
 import io.quarkiverse.langfuse.api.paging.PagedResult;
 

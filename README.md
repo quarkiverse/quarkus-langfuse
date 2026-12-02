@@ -6,7 +6,7 @@
 
 # Quarkus Langfuse
 
-A Quarkus extension for [Langfuse](https://langfuse.com), the open-source LLM engineering platform. This extension provides a type-safe REST client (based on the [Langfuse Java SDK](https://github.com/langfuse/langfuse-java)), DevServices for zero-config local development, and a Dev UI card for quick access to the Langfuse dashboard.
+A Quarkus extension for [Langfuse](https://langfuse.com), the open-source LLM engineering platform. This extension provides a type-safe REST client generated from the Langfuse OpenAPI specification, Dev Services for zero-config local development, and a Dev UI card for quick access to the Langfuse dashboard.
 
 [Langfuse](https://langfuse.com) helps you ship AI Agents and Products from prototype to production and beyond. It provides observability (traces, sessions, scores), prompt management (versioning, deployment, A/B testing), and evaluation (datasets, experiments, LLM-as-a-judge) for LLM-powered applications.
 
@@ -37,6 +37,10 @@ The **0.10.0 and later** releases of the extension require **Java 21 or later**,
 ### OpenAPI spec validation
 
 The Langfuse v4 OpenAPI spec uses the `const` keyword (an OpenAPI 3.1 feature) while declaring version 3.0.1. The `openapi-generator-maven-plugin` cannot validate the spec with this incompatibility, so `skipValidateSpec` is set to `true` in the `langfuse-client` module's POM. This does not affect code generation -- only the upfront validation check is bypassed. This is tracked upstream as [openapi-generator#10445](https://github.com/OpenAPITools/openapi-generator/issues/10445).
+
+### Java package migration
+
+When upgrading from a version that uses the `com.langfuse` namespace, replace the import prefixes `com.langfuse.api` and `com.langfuse.testcontainers` with `io.quarkiverse.langfuse.api` and `io.quarkiverse.langfuse.testcontainers`, respectively. Recompile with your existing extension dependency.
 
 ## Installation
 
@@ -99,7 +103,7 @@ quarkus.langfuse.secret-key=sk-lf-...
 Simply inject `LangfuseApi` into your CDI beans. The extension automatically configures and provides the implementation:
 
 ```java
-import com.langfuse.api.LangfuseApi;
+import io.quarkiverse.langfuse.api.LangfuseApi;
 
 @ApplicationScoped
 public class MyService {

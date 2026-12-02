@@ -13,14 +13,13 @@ import org.junit.jupiter.api.Order;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.TestMethodOrder;
 
-import com.langfuse.api.LangfuseApi;
-import com.langfuse.api.LangfuseApiException;
-import com.langfuse.api.comments.CommentsApi.APICommentsCreateRequest;
-import com.langfuse.api.comments.CommentsApi.APICommentsGetByIdRequest;
-import com.langfuse.api.comments.CommentsApi.APICommentsGetRequest;
-import com.langfuse.api.model.Comment;
-import com.langfuse.api.model.CreateCommentRequest;
-
+import io.quarkiverse.langfuse.api.LangfuseApi;
+import io.quarkiverse.langfuse.api.LangfuseApiException;
+import io.quarkiverse.langfuse.api.comments.CommentsApi.APICommentsCreateRequest;
+import io.quarkiverse.langfuse.api.comments.CommentsApi.APICommentsGetByIdRequest;
+import io.quarkiverse.langfuse.api.comments.CommentsApi.APICommentsGetRequest;
+import io.quarkiverse.langfuse.api.model.Comment;
+import io.quarkiverse.langfuse.api.model.CreateCommentRequest;
 import io.quarkus.test.junit.QuarkusTest;
 
 @TestMethodOrder(MethodOrderer.OrderAnnotation.class)

@@ -14,25 +14,25 @@ import jakarta.ws.rs.Produces;
 import jakarta.ws.rs.QueryParam;
 import jakarta.ws.rs.core.MediaType;
 
-import com.langfuse.api.model.CreateSkillVersionRequest;
-import com.langfuse.api.model.DeleteSkillVersionResponse;
-import com.langfuse.api.model.SkillFileContentsResponse;
-import com.langfuse.api.model.SkillMetaListResponse;
-import com.langfuse.api.model.SkillVersion;
-import com.langfuse.api.model.UpdateSkillLabelsRequest;
-import com.langfuse.api.model.UpdateSkillRequest;
-import com.langfuse.api.skills.SkillsApi.APISkillsCreateVersionRequest;
-import com.langfuse.api.skills.SkillsApi.APISkillsDeleteVersionRequest;
-import com.langfuse.api.skills.SkillsApi.APISkillsGetFileContentsRequest;
-import com.langfuse.api.skills.SkillsApi.APISkillsGetRequest;
-import com.langfuse.api.skills.SkillsApi.APISkillsListRequest;
-import com.langfuse.api.skills.SkillsApi.APISkillsSetLabelsRequest;
-import com.langfuse.api.skills.SkillsApi.APISkillsUpdateRequest;
+import io.quarkiverse.langfuse.api.model.CreateSkillVersionRequest;
+import io.quarkiverse.langfuse.api.model.DeleteSkillVersionResponse;
+import io.quarkiverse.langfuse.api.model.SkillFileContentsResponse;
+import io.quarkiverse.langfuse.api.model.SkillMetaListResponse;
+import io.quarkiverse.langfuse.api.model.SkillVersion;
+import io.quarkiverse.langfuse.api.model.UpdateSkillLabelsRequest;
+import io.quarkiverse.langfuse.api.model.UpdateSkillRequest;
+import io.quarkiverse.langfuse.api.skills.SkillsApi.APISkillsCreateVersionRequest;
+import io.quarkiverse.langfuse.api.skills.SkillsApi.APISkillsDeleteVersionRequest;
+import io.quarkiverse.langfuse.api.skills.SkillsApi.APISkillsGetFileContentsRequest;
+import io.quarkiverse.langfuse.api.skills.SkillsApi.APISkillsGetRequest;
+import io.quarkiverse.langfuse.api.skills.SkillsApi.APISkillsListRequest;
+import io.quarkiverse.langfuse.api.skills.SkillsApi.APISkillsSetLabelsRequest;
+import io.quarkiverse.langfuse.api.skills.SkillsApi.APISkillsUpdateRequest;
 
 /**
  * Langfuse Skills Async API
  */
-public interface QuarkusSkillsAsyncApi extends com.langfuse.api.skills.async.SkillsApi {
+public interface QuarkusSkillsAsyncApi extends io.quarkiverse.langfuse.api.skills.async.SkillsApi {
 
     /**
      * List skills with metadata and timestamps from their latest version

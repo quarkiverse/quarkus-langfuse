@@ -3,18 +3,17 @@ package io.quarkiverse.langfuse.api;
 import java.util.Collection;
 import java.util.Optional;
 
-import com.langfuse.api.model.CreatePromptRequest;
-import com.langfuse.api.model.Prompt;
-import com.langfuse.api.model.PromptMeta;
-import com.langfuse.api.prompts.PromptsApi;
-import com.langfuse.api.prompts.PromptsApi.APIPromptsCreateRequest;
-import com.langfuse.api.prompts.PromptsApi.APIPromptsDeleteRequest;
-import com.langfuse.api.prompts.PromptsApi.APIPromptsGetRequest;
-import com.langfuse.api.prompts.PromptsApi.APIPromptsListRequest;
-
 import io.quarkiverse.langfuse.api.deletion.DeletionResult;
+import io.quarkiverse.langfuse.api.model.CreatePromptRequest;
+import io.quarkiverse.langfuse.api.model.Prompt;
+import io.quarkiverse.langfuse.api.model.PromptMeta;
 import io.quarkiverse.langfuse.api.paging.Page;
 import io.quarkiverse.langfuse.api.paging.PagedResult;
+import io.quarkiverse.langfuse.api.prompts.PromptsApi;
+import io.quarkiverse.langfuse.api.prompts.PromptsApi.APIPromptsCreateRequest;
+import io.quarkiverse.langfuse.api.prompts.PromptsApi.APIPromptsDeleteRequest;
+import io.quarkiverse.langfuse.api.prompts.PromptsApi.APIPromptsGetRequest;
+import io.quarkiverse.langfuse.api.prompts.PromptsApi.APIPromptsListRequest;
 import io.quarkiverse.langfuse.client.LangfuseNotFoundException;
 import io.quarkiverse.langfuse.config.LangfuseConfig;
 import io.quarkiverse.langfuse.util.ValidationUtils;

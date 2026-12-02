@@ -14,8 +14,8 @@
 
 ```
 quarkus-langfuse-parent/
-├── langfuse-client              # Generated Langfuse API + models (from OpenAPI spec - temporary until langfuse-java PR #36 lands)
-├── langfuse-testcontainers      # LangfuseTestcontainers helper (temporary until langfuse-java PR #36 lands)
+├── langfuse-client              # Generated Langfuse API + models (from OpenAPI spec)
+├── langfuse-testcontainers      # LangfuseContainer helper
 ├── deployment                   # Quarkus build-time processor
 ├── runtime                      # Extension runtime (CDI beans, config, ops API)
 ├── integration-tests/           # Multi-profile integration tests
@@ -29,17 +29,17 @@ quarkus-langfuse-parent/
 
 Generated from the Langfuse v4 OpenAPI spec ([`langfuse-client/src/main/openapi/langfuse.yml`](langfuse-client/src/main/openapi/langfuse.yml)) using openapi-generator. It produces:
 
-- **Models**: POJOs in `com.langfuse.api.model` with builders, bean validation annotations, and JSPECIFY nullability markers
-- **API interfaces**: Sync and async interfaces in `com.langfuse.api`, split into per-endpoint subpackages (`scores`, `traces`, `ingestion`, etc.)
-- **ServiceLoader SPI**: [`LangfuseApiBuilderFactory`](langfuse-client/src/main/java/com/langfuse/api/spi/LangfuseApiBuilderFactory.java) (in `com.langfuse.api.spi`) so downstream frameworks can plug in their own HTTP client
+- **Models**: POJOs in `io.quarkiverse.langfuse.api.model` with builders, bean validation annotations, and JSPECIFY nullability markers
+- **API interfaces**: Sync and async interfaces in `io.quarkiverse.langfuse.api`, split into per-endpoint subpackages (for example, `scores` and `trace`)
+- **ServiceLoader SPI**: [`LangfuseApiBuilderFactory`](langfuse-client/src/main/java/io/quarkiverse/langfuse/api/spi/LangfuseApiBuilderFactory.java) (in `io.quarkiverse.langfuse.api.spi`) so downstream frameworks can plug in their own HTTP client
 
 The client module ([`pom.xml`](langfuse-client/pom.xml)) declares **Jackson 3** (`tools.jackson.core:jackson-databind`) as a `provided` dependency, with the version managed by `quarkus-bom` so the generated models compile against the same Jackson the extension runs on. The generator is configured with `useJackson3=true`; the only `com.fasterxml.jackson` package left in the generated code is `com.fasterxml.jackson.annotation`, which Jackson 3 still uses for its annotations.
 
-**This module is temporary.** It mirrors the upcoming [`langfuse/langfuse-java`](https://github.com/langfuse/langfuse-java) project ([issue #31](https://github.com/langfuse/langfuse-java/issues/31), [PR #36](https://github.com/langfuse/langfuse-java/pull/36)) which will publish a standalone `langfuse-java-api` artifact. Once that lands, `quarkus-langfuse` will depend on it instead of shipping its own copy.
+Maven builds the client as a separate module and embeds its compiled classes in the published extension runtime JAR.
 
 ### `langfuse-testcontainers`
 
-A lightweight [`LangfuseContainer`](langfuse-testcontainers/src/main/java/com/langfuse/testcontainers/LangfuseContainer.java) Testcontainers wrapper (PostgreSQL, ClickHouse, MinIO, Redis). Temporarily housed here because the upstream split referenced above ([PR #36](https://github.com/langfuse/langfuse-java/pull/36)) has not yet been merged.
+A lightweight [`LangfuseContainer`](langfuse-testcontainers/src/main/java/io/quarkiverse/langfuse/testcontainers/LangfuseContainer.java) Testcontainers wrapper (PostgreSQL, ClickHouse, MinIO, Redis). The extension embeds its classes in the deployment JAR for Dev Services.
 
 ### Quarkus 4 only
 
@@ -77,16 +77,11 @@ The Quarkus build-time processor ([`deployment/src/main/java/io/quarkiverse/lang
 
 - Registers synthetic CDI beans for the client and API, each backed by a runtime-module `BeanCreator` and reserved with
   priority `0` so an application-supplied bean of the same type wins
-- Registers the [`LangfuseApiBuilderFactory`](langfuse-client/src/main/java/com/langfuse/api/spi/LangfuseApiBuilderFactory.java) ServiceLoader provider for native image
-
-Note that the generated `com.langfuse.api.*` classes need no explicit Jandex registration: `langfuse-client` is
-unpacked into `runtime`'s classes at `prepare-package`, so they ship inside the extension runtime artifact, which
-Quarkus indexes automatically. The same is true of the Jackson mixin. (An `IndexDependencyBuildItem` for
-`com.langfuse:langfuse-java-api` survived here from the original scaffolding, written in anticipation of depending on
-the upstream artifact; since that artifact is not in the dependency tree it silently did nothing, and it has been
-removed.)
+- Registers the [`LangfuseApiBuilderFactory`](langfuse-client/src/main/java/io/quarkiverse/langfuse/api/spi/LangfuseApiBuilderFactory.java) ServiceLoader provider for native image
 - Registers LangChain4j capabilities when `quarkus-langchain4j` is available
 - Handles OTel span export configuration (LANGFUSE_ONLY vs. ALL backends)
+
+Quarkus indexes the generated client classes and Jackson mixin as part of the extension runtime JAR.
 
 ## Compatibility Matrix
 
@@ -101,15 +96,9 @@ There is a single baseline: `quarkus.version` in the parent POM. The `quarkus.ba
 
 Java 21 is the floor because Quarkus 4 requires it; the CI matrix covers 21 and 25.
 
-## Upstream Context: langfuse-java PRs #31 and #36
+## Client design history
 
-The architecture of this project is directly influenced by two pending items in the upstream [`langfuse/langfuse-java`](https://github.com/langfuse/langfuse-java) repository:
-
-- **Issue #31** ([Break api into 2 parts](https://github.com/langfuse/langfuse-java/issues/31)) — raised the need to separate the Langfuse Java API (models + interfaces) from the HTTP client implementation, so downstream frameworks (Spring, Quarkus) can supply their own HTTP client and Jackson version. The issue specifically noted that apps using Jackson 3 cannot use the current API at all, and that `CompletableFuture` in async methods forces a concurrency implementation on the end user.
-
-- **PR #36** ([Break api into 2 parts](https://github.com/langfuse/langfuse-java/pull/36)) — implements that split: a `langfuse-java-api` module (generated models + ServiceLoader SPI) and a `langfuse-java-client` module (reference `java.net.http.HttpClient` implementation with dual Jackson 2/3 support). This PR has been kept up to date with spec changes for months but has not yet been merged by the Langfuse maintainers.
-
-Until PR #36 lands and is released, `quarkus-langfuse` ships its own copies of both the API (in `langfuse-client`) and the testcontainers helper (in `langfuse-testcontainers`). The long-term goal is to depend on the upstream releases once they are published.
+The client module separates the generated endpoint interfaces from the Quarkus HTTP implementation through a ServiceLoader SPI. The design follows the API and transport split proposed in [langfuse-java PR #36](https://github.com/langfuse/langfuse-java/pull/36).
 
 ## Nightly Snapshot Build Status
 
@@ -137,7 +126,7 @@ Note that `quarkus.native.additional-build-args` is a single comma-separated val
 
 ## Key Design Decisions
 
-- **API/client decoupling via ServiceLoader** — follows the pattern established in `langfuse-java` PR #36 and the docling-java project: models and API interfaces in one artifact, HTTP transport in another.
+- **API/client decoupling via ServiceLoader** — follows the pattern established in `langfuse-java` PR #36 and the docling-java project: models and API interfaces in the client module, HTTP transport in the runtime module.
 - **Jakarta RS at the transport boundary** — Quarkus supplies `quarkus-rest-client-jackson` (Jakarta REST Client) as the default HTTP implementation; the API layer has no HTTP dependency.
 - **Optional OTel and LangChain4j** — neither is required; they activate only when on the classpath. The deployment module detects availability and configures accordingly.
 - **Generated models, hand-coded operations** — the REST client is auto-generated from OpenAPI, but the higher-level API (`LangfuseOperations`) and the Quarkus integration (Dev Services, OTel exporter, config) are hand-written.

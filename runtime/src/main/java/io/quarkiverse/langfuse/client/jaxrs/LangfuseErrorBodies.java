@@ -8,8 +8,7 @@ import java.util.stream.Collectors;
 
 import jakarta.ws.rs.core.MediaType;
 
-import com.langfuse.api.LangfuseErrorBody;
-
+import io.quarkiverse.langfuse.api.LangfuseErrorBody;
 import io.vertx.core.json.JsonObject;
 
 /**

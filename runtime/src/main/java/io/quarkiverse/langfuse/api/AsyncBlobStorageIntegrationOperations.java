@@ -5,12 +5,11 @@ import java.util.Collection;
 import java.util.Collections;
 import java.util.List;
 
-import com.langfuse.api.model.BlobStorageIntegrationResponse;
-import com.langfuse.api.model.BlobStorageIntegrationStatusResponse;
-import com.langfuse.api.model.CreateBlobStorageIntegrationRequest;
-
 import io.quarkiverse.langfuse.api.deletion.DeletionOutcome;
 import io.quarkiverse.langfuse.api.deletion.DeletionResult;
+import io.quarkiverse.langfuse.api.model.BlobStorageIntegrationResponse;
+import io.quarkiverse.langfuse.api.model.BlobStorageIntegrationStatusResponse;
+import io.quarkiverse.langfuse.api.model.CreateBlobStorageIntegrationRequest;
 import io.smallrye.mutiny.Uni;
 
 /**
