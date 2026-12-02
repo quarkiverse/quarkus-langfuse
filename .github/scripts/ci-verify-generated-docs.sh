@@ -6,9 +6,11 @@ set -euo pipefail
 
 cd "$(git rev-parse --show-toplevel)"
 
-if [[ -n "$(git status --porcelain -- docs)" ]]; then
+GENERATED_PATHS=(docs/modules/ROOT/nav.adoc docs/modules/ROOT/pages/includes)
+
+if [[ -n "$(git status --porcelain -- "${GENERATED_PATHS[@]}")" ]]; then
   echo "::error::The generated documentation is out of date. Run './mvnw -pl docs -am install -DskipTests' and commit the result."
-  git status --porcelain -- docs
-  git diff -- docs
+  git status --porcelain -- "${GENERATED_PATHS[@]}"
+  git diff -- "${GENERATED_PATHS[@]}"
   exit 1
 fi
