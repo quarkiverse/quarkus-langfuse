@@ -1,4 +1,4 @@
-[![Version](https://img.shields.io/maven-central/v/io.quarkiverse.langfuse/quarkus-langfuse?logo=apache-maven&style=flat-square)](https://central.sonatype.com/artifact/io.quarkiverse/langfuse/quarkus-langfuse-parent)
+[![Version](https://img.shields.io/maven-central/v/io.quarkiverse.aitelemetry/quarkus-ai-telemetry-langfuse?logo=apache-maven&style=flat-square)](https://central.sonatype.com/artifact/io.quarkiverse.aitelemetry/quarkus-ai-telemetry-langfuse)
 
 <!-- ALL-CONTRIBUTORS-BADGE:START - Do not remove or modify this section -->
 [![All Contributors](https://img.shields.io/badge/all_contributors-3-orange.svg?style=flat-square)](#contributors-)
@@ -36,11 +36,23 @@ The **0.10.0 and later** releases of the extension require **Java 21 or later**,
 
 ### OpenAPI spec validation
 
-The Langfuse v4 OpenAPI spec uses the `const` keyword (an OpenAPI 3.1 feature) while declaring version 3.0.1. The `openapi-generator-maven-plugin` cannot validate the spec with this incompatibility, so `skipValidateSpec` is set to `true` in the `langfuse-client` module's POM. This does not affect code generation -- only the upfront validation check is bypassed. This is tracked upstream as [openapi-generator#10445](https://github.com/OpenAPITools/openapi-generator/issues/10445).
+The Langfuse v4 OpenAPI spec uses the `const` keyword (an OpenAPI 3.1 feature) while declaring version 3.0.1. The `openapi-generator-maven-plugin` cannot validate the spec with this incompatibility, so `skipValidateSpec` is set to `true` in the `quarkus-ai-telemetry-langfuse-client` module's POM (`providers/langfuse/client/pom.xml`). This does not affect code generation -- only the upfront validation check is bypassed. This is tracked upstream as [openapi-generator#10445](https://github.com/OpenAPITools/openapi-generator/issues/10445).
+
+### Artifact and configuration migration
+
+Releases up to 0.10.0 were published as `io.quarkiverse.langfuse:quarkus-langfuse`. The extension is now published as `io.quarkiverse.aitelemetry:quarkus-ai-telemetry-langfuse`, so update the dependency coordinates when upgrading.
+
+The configuration prefix moved from `quarkus.langfuse.*` to `quarkus.ai-telemetry.langfuse.*` (environment variables from `QUARKUS_LANGFUSE_*` to `QUARKUS_AI_TELEMETRY_LANGFUSE_*`). Rename every Langfuse property when upgrading.
 
 ### Java package migration
 
-When upgrading from a version that uses the `com.langfuse` namespace, replace the import prefixes `com.langfuse.api` and `com.langfuse.testcontainers` with `io.quarkiverse.langfuse.api` and `io.quarkiverse.langfuse.testcontainers`, respectively. Recompile with your existing extension dependency.
+The Java packages moved to `io.quarkiverse.aitelemetry.langfuse`. When upgrading from 0.10.0 or earlier, replace these import prefixes:
+
+- `com.langfuse.api` → `io.quarkiverse.aitelemetry.langfuse.api`
+- `com.langfuse.testcontainers` → `io.quarkiverse.aitelemetry.langfuse.testcontainers`
+- `io.quarkiverse.langfuse` → `io.quarkiverse.aitelemetry.langfuse`
+
+The extension capability is now `io.quarkiverse.aitelemetry.langfuse`. The extension still provides the old `io.quarkiverse.langfuse` capability for compatibility, but it is deprecated and will be removed in a future release.
 
 ## Installation
 
@@ -50,16 +62,16 @@ Add the extension dependency to your project:
 
 ```xml
 <dependency>
-    <groupId>io.quarkiverse.langfuse</groupId>
-    <artifactId>quarkus-langfuse</artifactId>
-    <version>${quarkus-langfuse.version}</version>
+    <groupId>io.quarkiverse.aitelemetry</groupId>
+    <artifactId>quarkus-ai-telemetry-langfuse</artifactId>
+    <version>${quarkus-ai-telemetry.version}</version>
 </dependency>
 ```
 
 ### Gradle
 
 ```groovy
-implementation 'io.quarkiverse.langfuse:quarkus-langfuse:${quarkus-langfuse.version}'
+implementation 'io.quarkiverse.aitelemetry:quarkus-ai-telemetry-langfuse:${quarkus-ai-telemetry.version}'
 ```
 
 ## Configuration
@@ -67,9 +79,9 @@ implementation 'io.quarkiverse.langfuse:quarkus-langfuse:${quarkus-langfuse.vers
 Configure your Langfuse connection in `application.properties`:
 
 ```properties
-quarkus.langfuse.base-url=https://cloud.langfuse.com
-quarkus.langfuse.public-key=pk-lf-...
-quarkus.langfuse.secret-key=sk-lf-...
+quarkus.ai-telemetry.langfuse.base-url=https://cloud.langfuse.com
+quarkus.ai-telemetry.langfuse.public-key=pk-lf-...
+quarkus.ai-telemetry.langfuse.secret-key=sk-lf-...
 ```
 
 > **Note:** When DevServices is enabled (the default in dev/test mode), `base-url`, `username`, and `password` are automatically configured for you. You only need to set these properties when connecting to an external Langfuse instance or in production.
@@ -78,32 +90,32 @@ quarkus.langfuse.secret-key=sk-lf-...
 
 | Property | Type | Default | Description |
 |---|---|---|---|
-| `quarkus.langfuse.base-url` | `String` | _required_ | Base URL of the Langfuse server |
-| `quarkus.langfuse.public-key` | `String` | _required_ | Langfuse project public key |
-| `quarkus.langfuse.secret-key` | `String` | _required_ | Langfuse project secret key |
-| `quarkus.langfuse.timeout` | `Duration` | `1m` | Default timeout for Langfuse API calls |
-| `quarkus.langfuse.connect-timeout` | `Duration` | `${quarkus.langfuse.timeout}` | Timeout to establish a connection |
-| `quarkus.langfuse.read-timeout` | `Duration` | `${quarkus.langfuse.timeout}` | Timeout for receiving a response |
-| `quarkus.langfuse.log-requests` | `boolean` | `false` | Log outgoing requests |
-| `quarkus.langfuse.log-responses` | `boolean` | `false` | Log incoming responses |
-| `quarkus.langfuse.pretty-print` | `boolean` | `false` | Pretty-print JSON bodies in logs |
-| `quarkus.langfuse.otel.enabled` | `boolean` | `true` | Enable/disable OpenTelemetry integration (build time, defaults to `quarkus.otel.enabled`) |
-| `quarkus.langfuse.otel.export-target` | `String` | `ALL` | Export target (build time): `ALL` (Langfuse + other OTLP backends) or `LANGFUSE_ONLY` |
-| `quarkus.langfuse.otel.trace-ingestion-url` | `String` | `<base-url>/api/public/otel/v1/traces` | Override the OTLP trace ingestion endpoint (applies when `export-target=ALL`) |
-| `quarkus.langfuse.otel.span-filter` | `String` | `AI_ONLY` | Span filter: `AI_ONLY` (AI spans + ancestors; a span is an AI span if it has `gen_ai.*` or `langfuse.observation.*` attributes) or `ALL` (applies when `export-target=ALL`) |
-| `quarkus.langfuse.otel.tls-configuration-name` | `String` | `${quarkus.otel.exporter.otlp.traces.tls-configuration-name:}` | Named TLS configuration (`quarkus.tls.<name>.*`) for HTTPS export (applies when `export-target=ALL`) |
-| `quarkus.langfuse.otel.proxy-options.enabled` | `boolean` | `false` | Enable/disable proxy for OTel export (applies when `export-target=ALL`) |
-| `quarkus.langfuse.otel.proxy-options.host` | `String` | _none_ | Proxy host (falls back to `https.proxyHost`/`http.proxyHost` JDK system properties) |
-| `quarkus.langfuse.otel.proxy-options.port` | `int` | `3128` | Proxy port (falls back to `https.proxyPort`/`http.proxyPort` JDK system properties) |
-| `quarkus.langfuse.otel.proxy-options.username` | `String` | _none_ | Proxy username (falls back to `https.proxyUser`/`http.proxyUser` JDK system properties) |
-| `quarkus.langfuse.otel.proxy-options.password` | `String` | _none_ | Proxy password (falls back to `https.proxyPassword`/`http.proxyPassword` JDK system properties) |
+| `quarkus.ai-telemetry.langfuse.base-url` | `String` | _required_ | Base URL of the Langfuse server |
+| `quarkus.ai-telemetry.langfuse.public-key` | `String` | _required_ | Langfuse project public key |
+| `quarkus.ai-telemetry.langfuse.secret-key` | `String` | _required_ | Langfuse project secret key |
+| `quarkus.ai-telemetry.langfuse.timeout` | `Duration` | `1m` | Default timeout for Langfuse API calls |
+| `quarkus.ai-telemetry.langfuse.connect-timeout` | `Duration` | `${quarkus.ai-telemetry.langfuse.timeout}` | Timeout to establish a connection |
+| `quarkus.ai-telemetry.langfuse.read-timeout` | `Duration` | `${quarkus.ai-telemetry.langfuse.timeout}` | Timeout for receiving a response |
+| `quarkus.ai-telemetry.langfuse.log-requests` | `boolean` | `false` | Log outgoing requests |
+| `quarkus.ai-telemetry.langfuse.log-responses` | `boolean` | `false` | Log incoming responses |
+| `quarkus.ai-telemetry.langfuse.pretty-print` | `boolean` | `false` | Pretty-print JSON bodies in logs |
+| `quarkus.ai-telemetry.langfuse.otel.enabled` | `boolean` | `true` | Enable/disable OpenTelemetry integration (build time, defaults to `quarkus.otel.enabled`) |
+| `quarkus.ai-telemetry.langfuse.otel.export-target` | `String` | `ALL` | Export target (build time): `ALL` (Langfuse + other OTLP backends) or `LANGFUSE_ONLY` |
+| `quarkus.ai-telemetry.langfuse.otel.trace-ingestion-url` | `String` | `<base-url>/api/public/otel/v1/traces` | Override the OTLP trace ingestion endpoint (applies when `export-target=ALL`) |
+| `quarkus.ai-telemetry.langfuse.otel.span-filter` | `String` | `AI_ONLY` | Span filter: `AI_ONLY` (AI spans + ancestors; a span is an AI span if it has `gen_ai.*` or `langfuse.observation.*` attributes) or `ALL` (applies when `export-target=ALL`) |
+| `quarkus.ai-telemetry.langfuse.otel.tls-configuration-name` | `String` | `${quarkus.otel.exporter.otlp.traces.tls-configuration-name:}` | Named TLS configuration (`quarkus.tls.<name>.*`) for HTTPS export (applies when `export-target=ALL`) |
+| `quarkus.ai-telemetry.langfuse.otel.proxy-options.enabled` | `boolean` | `false` | Enable/disable proxy for OTel export (applies when `export-target=ALL`) |
+| `quarkus.ai-telemetry.langfuse.otel.proxy-options.host` | `String` | _none_ | Proxy host (falls back to `https.proxyHost`/`http.proxyHost` JDK system properties) |
+| `quarkus.ai-telemetry.langfuse.otel.proxy-options.port` | `int` | `3128` | Proxy port (falls back to `https.proxyPort`/`http.proxyPort` JDK system properties) |
+| `quarkus.ai-telemetry.langfuse.otel.proxy-options.username` | `String` | _none_ | Proxy username (falls back to `https.proxyUser`/`http.proxyUser` JDK system properties) |
+| `quarkus.ai-telemetry.langfuse.otel.proxy-options.password` | `String` | _none_ | Proxy password (falls back to `https.proxyPassword`/`http.proxyPassword` JDK system properties) |
 
 ## Usage
 
 Simply inject `LangfuseApi` into your CDI beans. The extension automatically configures and provides the implementation:
 
 ```java
-import io.quarkiverse.langfuse.api.LangfuseApi;
+import io.quarkiverse.aitelemetry.langfuse.api.LangfuseApi;
 
 @ApplicationScoped
 public class MyService {
@@ -169,7 +181,7 @@ The `LangfuseApi` bean provides access to the full [Langfuse public API](https:/
 
 ## OpenTelemetry Integration
 
-When the `quarkus-opentelemetry` extension is on the classpath, the Langfuse extension automatically exports OpenTelemetry span data to Langfuse. No additional configuration is needed -- authentication is derived from your existing `quarkus.langfuse.username` and `quarkus.langfuse.password` settings.
+When the `quarkus-opentelemetry` extension is on the classpath, the Langfuse extension automatically exports OpenTelemetry span data to Langfuse. No additional configuration is needed -- authentication is derived from your existing `quarkus.ai-telemetry.langfuse.username` and `quarkus.ai-telemetry.langfuse.password` settings.
 
 ### Trace Sampling
 
@@ -183,27 +195,27 @@ This is a standard Quarkus OpenTelemetry setting and applies to all exporters, n
 
 ### Export Target
 
-The `quarkus.langfuse.otel.export-target` property (build time) controls how spans are exported:
+The `quarkus.ai-telemetry.langfuse.otel.export-target` property (build time) controls how spans are exported:
 
 - **`ALL`** (default) -- The extension registers a dedicated Langfuse span processor that runs alongside any other OpenTelemetry exporters you have configured. Spans are exported to both Langfuse and your standard OTLP backend (Jaeger, Zipkin, or any other collector). In this mode, only AI-related spans are sent to Langfuse by default (see [AI Span Filtering](#ai-span-filtering) below), and the GenAI semantic convention message attributes are automatically mapped to the Langfuse trace input and output.
 
 - **`LANGFUSE_ONLY`** -- The standard OpenTelemetry OTLP exporter is configured to send directly to Langfuse. No separate span processor is registered and no additional OTLP backend receives spans. All spans are exported to Langfuse without filtering. This is equivalent to the [manual configuration described in the Quarkus LangChain4j docs](https://docs.quarkiverse.io/quarkus-langchain4j/dev/observability.html#_manual_configuration_without_quarkus_langfuse), but handled automatically by the extension.
 
 ```properties
-quarkus.langfuse.otel.export-target=LANGFUSE_ONLY
+quarkus.ai-telemetry.langfuse.otel.export-target=LANGFUSE_ONLY
 ```
 
 ### HTTPS / TLS
 
-When `quarkus.langfuse.base-url` (or `trace-ingestion-url`) uses `https://` and `export-target=ALL` (the default), the dedicated Langfuse OTel exporter automatically connects over TLS with ALPN enabled.
+When `quarkus.ai-telemetry.langfuse.base-url` (or `trace-ingestion-url`) uses `https://` and `export-target=ALL` (the default), the dedicated Langfuse OTel exporter automatically connects over TLS with ALPN enabled.
 
-By default, the exporter uses the Quarkus TLS registry and honours the TLS configuration specified in `quarkus.langfuse.otel.tls-configuration-name`. This setting defaults to `${quarkus.otel.exporter.otlp.traces.tls-configuration-name:}` (the OTel traces exporter's TLS configuration), falling back to the default `quarkus.tls.*` configuration if neither is explicitly set.
+By default, the exporter uses the Quarkus TLS registry and honours the TLS configuration specified in `quarkus.ai-telemetry.langfuse.otel.tls-configuration-name`. This setting defaults to `${quarkus.otel.exporter.otlp.traces.tls-configuration-name:}` (the OTel traces exporter's TLS configuration), falling back to the default `quarkus.tls.*` configuration if neither is explicitly set.
 
 For example, to configure a custom CA certificate or mTLS for the Langfuse exporter:
 
 ```properties
-quarkus.langfuse.base-url=https://langfuse.internal.corp
-quarkus.langfuse.otel.tls-configuration-name=langfuse-tls
+quarkus.ai-telemetry.langfuse.base-url=https://langfuse.internal.corp
+quarkus.ai-telemetry.langfuse.otel.tls-configuration-name=langfuse-tls
 
 quarkus.tls.langfuse-tls.trust-store.pem.certs=/path/to/langfuse-ca.crt
 ```
@@ -212,12 +224,12 @@ quarkus.tls.langfuse-tls.trust-store.pem.certs=/path/to/langfuse-ca.crt
 
 ### Proxy Support
 
-When `export-target=ALL`, the dedicated Langfuse exporter can connect through an HTTP/HTTPS proxy via `quarkus.langfuse.otel.proxy-options.*`:
+When `export-target=ALL`, the dedicated Langfuse exporter can connect through an HTTP/HTTPS proxy via `quarkus.ai-telemetry.langfuse.otel.proxy-options.*`:
 
 ```properties
-quarkus.langfuse.otel.proxy-options.enabled=true
-quarkus.langfuse.otel.proxy-options.host=proxy.internal.corp
-quarkus.langfuse.otel.proxy-options.port=8080
+quarkus.ai-telemetry.langfuse.otel.proxy-options.enabled=true
+quarkus.ai-telemetry.langfuse.otel.proxy-options.host=proxy.internal.corp
+quarkus.ai-telemetry.langfuse.otel.proxy-options.port=8080
 ```
 
 If `proxy-options.enabled=true` and `host` is omitted, the exporter automatically falls back to the standard JDK system properties (`https.proxyHost`/`https.proxyPort` for HTTPS, or `http.proxyHost`/`http.proxyPort` for HTTP).
@@ -244,7 +256,7 @@ A span that sets a `langfuse.observation.*` attribute (for example `langfuse.obs
 To export all spans instead, set:
 
 ```properties
-quarkus.langfuse.otel.span-filter=ALL
+quarkus.ai-telemetry.langfuse.otel.span-filter=ALL
 ```
 
 ### Quarkus LangChain4j Integration
@@ -262,7 +274,7 @@ When DevServices is running, the OTel integration works out of the box with no c
 To disable the OpenTelemetry integration entirely (for example, if you want to manage your own OTel exporters):
 
 ```properties
-quarkus.langfuse.otel.enabled=false
+quarkus.ai-telemetry.langfuse.otel.enabled=false
 ```
 
 When `quarkus-opentelemetry` is not on the classpath, the integration is automatically skipped.
@@ -278,27 +290,27 @@ In dev and test mode, the extension automatically starts a complete Langfuse sta
 - **MinIO** - Object storage (for media/blob storage)
 - **Worker** - Background job processing
 
-No configuration is needed - just add the extension and run `quarkus dev`. The extension automatically configures `quarkus.langfuse.base-url`, `quarkus.langfuse.username`, and `quarkus.langfuse.password` to point to the DevServices instance.
+No configuration is needed - just add the extension and run `quarkus dev`. The extension automatically configures `quarkus.ai-telemetry.langfuse.base-url`, `quarkus.ai-telemetry.langfuse.public-key`, and `quarkus.ai-telemetry.langfuse.secret-key` to point to the DevServices instance.
 
-The Langfuse server and worker images are pinned to the Langfuse release whose OpenAPI specification the client is generated from, so the DevServices server always serves the API the extension was built against. A weekly CI job moves both to newer Langfuse releases once the build passes against them. To run a different release, set `quarkus.langfuse.devservices.langfuse.image-version`. It applies to both the server and the worker, so they always stay on the same release. Set `image-name` on either one to use a custom image instead.
+The Langfuse server and worker images are pinned to the Langfuse release whose OpenAPI specification the client is generated from, so the DevServices server always serves the API the extension was built against. A weekly CI job moves both to newer Langfuse releases once the build passes against them. To run a different release, set `quarkus.ai-telemetry.langfuse.devservices.langfuse.image-version`. It applies to both the server and the worker, so they always stay on the same release. Set `image-name` on either one to use a custom image instead.
 
 ### DevServices Configuration
 
-DevServices can be customized under `quarkus.langfuse.devservices`:
+DevServices can be customized under `quarkus.ai-telemetry.langfuse.devservices`:
 
 | Property | Type | Default | Description |
 |---|---|---|---|
-| `quarkus.langfuse.devservices.enabled` | `boolean` | `true` | Enable/disable DevServices |
-| `quarkus.langfuse.devservices.shared` | `boolean` | `true` | Share containers across applications |
-| `quarkus.langfuse.devservices.service-name` | `String` | `langfuse` | Label for container discovery |
-| `quarkus.langfuse.devservices.langfuse.image-version` | `String` | _(Langfuse release the client is generated from)_ | Langfuse release shared by the server and worker images |
-| `quarkus.langfuse.devservices.langfuse.image-name` | `String` | _(official image at `image-version`)_ | Langfuse server container image |
-| `quarkus.langfuse.devservices.langfuse.port` | `int` | `8080` | Langfuse server port |
-| `quarkus.langfuse.devservices.langfuse.username` | `String` | `quarkus` | Project public key |
-| `quarkus.langfuse.devservices.langfuse.password` | `String` | `quarkuslangfuse` | Project secret key |
-| `quarkus.langfuse.devservices.langfuse.startup-timeout` | `Duration` | `PT3M` | Container startup timeout |
+| `quarkus.ai-telemetry.langfuse.devservices.enabled` | `boolean` | `true` | Enable/disable DevServices |
+| `quarkus.ai-telemetry.langfuse.devservices.shared` | `boolean` | `true` | Share containers across applications |
+| `quarkus.ai-telemetry.langfuse.devservices.service-name` | `String` | `langfuse` | Label for container discovery |
+| `quarkus.ai-telemetry.langfuse.devservices.langfuse.image-version` | `String` | _(Langfuse release the client is generated from)_ | Langfuse release shared by the server and worker images |
+| `quarkus.ai-telemetry.langfuse.devservices.langfuse.image-name` | `String` | _(official image at `image-version`)_ | Langfuse server container image |
+| `quarkus.ai-telemetry.langfuse.devservices.langfuse.port` | `int` | `8080` | Langfuse server port |
+| `quarkus.ai-telemetry.langfuse.devservices.langfuse.username` | `String` | `quarkus` | Project public key |
+| `quarkus.ai-telemetry.langfuse.devservices.langfuse.password` | `String` | `quarkuslangfuse` | Project secret key |
+| `quarkus.ai-telemetry.langfuse.devservices.langfuse.startup-timeout` | `Duration` | `PT3M` | Container startup timeout |
 
-The Langfuse server also has properties to configure the initial organization, project, and user. See the [full configuration reference](https://docs.quarkiverse.io/quarkus-langfuse/dev/index.html) for details.
+The Langfuse server also has properties to configure the initial organization, project, and user. See the [full configuration reference](https://docs.quarkiverse.io/quarkus-ai-telemetry/dev/index.html) for details.
 
 ## Dev UI
 
@@ -306,7 +318,7 @@ When running in dev mode (`quarkus dev`), the extension adds a **Langfuse** card
 
 ## Documentation
 
-The full documentation is available at [https://docs.quarkiverse.io/quarkus-langfuse/dev/index.html](https://docs.quarkiverse.io/quarkus-langfuse/dev/index.html).
+The full documentation is available at [https://docs.quarkiverse.io/quarkus-ai-telemetry/dev/index.html](https://docs.quarkiverse.io/quarkus-ai-telemetry/dev/index.html).
 
 ## Contributors ✨
 
@@ -318,9 +330,9 @@ Thanks goes to these wonderful people ([emoji key](https://allcontributors.org/d
 <table>
   <tbody>
     <tr>
-      <td align="center" valign="top" width="14.28%"><a href="https://developers.redhat.com/author/eric-deandrea"><img src="https://avatars.githubusercontent.com/u/363447?v=4?s=100" width="100px;" alt="Eric Deandrea"/><br /><sub><b>Eric Deandrea</b></sub></a><br /><a href="https://github.com/quarkiverse/quarkus-langfuse/commits?author=edeandrea" title="Code">💻</a> <a href="#maintenance-edeandrea" title="Maintenance">🚧</a> <a href="https://github.com/quarkiverse/quarkus-langfuse/commits?author=edeandrea" title="Tests">⚠️</a> <a href="#ideas-edeandrea" title="Ideas, Planning, & Feedback">🤔</a> <a href="#content-edeandrea" title="Content">🖋</a> <a href="https://github.com/quarkiverse/quarkus-langfuse/commits?author=edeandrea" title="Documentation">📖</a></td>
-      <td align="center" valign="top" width="14.28%"><a href="http://bill.burkecentral.com"><img src="https://avatars.githubusercontent.com/u/704239?v=4?s=100" width="100px;" alt="Bill Burke"/><br /><sub><b>Bill Burke</b></sub></a><br /><a href="https://github.com/quarkiverse/quarkus-langfuse/commits?author=patriot1burke" title="Code">💻</a> <a href="#maintenance-patriot1burke" title="Maintenance">🚧</a> <a href="#content-patriot1burke" title="Content">🖋</a> <a href="https://github.com/quarkiverse/quarkus-langfuse/commits?author=patriot1burke" title="Documentation">📖</a> <a href="#ideas-patriot1burke" title="Ideas, Planning, & Feedback">🤔</a></td>
-      <td align="center" valign="top" width="14.28%"><a href="http://blog.omatheusmesmo.dev"><img src="https://avatars.githubusercontent.com/u/99829531?v=4?s=100" width="100px;" alt="Matheus Oliveira"/><br /><sub><b>Matheus Oliveira</b></sub></a><br /><a href="https://github.com/quarkiverse/quarkus-langfuse/commits?author=omatheusmesmo" title="Code">💻</a> <a href="#design-omatheusmesmo" title="Design">🎨</a> <a href="#maintenance-omatheusmesmo" title="Maintenance">🚧</a></td>
+      <td align="center" valign="top" width="14.28%"><a href="https://developers.redhat.com/author/eric-deandrea"><img src="https://avatars.githubusercontent.com/u/363447?v=4?s=100" width="100px;" alt="Eric Deandrea"/><br /><sub><b>Eric Deandrea</b></sub></a><br /><a href="https://github.com/quarkiverse/quarkus-ai-telemetry/commits?author=edeandrea" title="Code">💻</a> <a href="#maintenance-edeandrea" title="Maintenance">🚧</a> <a href="https://github.com/quarkiverse/quarkus-ai-telemetry/commits?author=edeandrea" title="Tests">⚠️</a> <a href="#ideas-edeandrea" title="Ideas, Planning, & Feedback">🤔</a> <a href="#content-edeandrea" title="Content">🖋</a> <a href="https://github.com/quarkiverse/quarkus-ai-telemetry/commits?author=edeandrea" title="Documentation">📖</a></td>
+      <td align="center" valign="top" width="14.28%"><a href="http://bill.burkecentral.com"><img src="https://avatars.githubusercontent.com/u/704239?v=4?s=100" width="100px;" alt="Bill Burke"/><br /><sub><b>Bill Burke</b></sub></a><br /><a href="https://github.com/quarkiverse/quarkus-ai-telemetry/commits?author=patriot1burke" title="Code">💻</a> <a href="#maintenance-patriot1burke" title="Maintenance">🚧</a> <a href="#content-patriot1burke" title="Content">🖋</a> <a href="https://github.com/quarkiverse/quarkus-ai-telemetry/commits?author=patriot1burke" title="Documentation">📖</a> <a href="#ideas-patriot1burke" title="Ideas, Planning, & Feedback">🤔</a></td>
+      <td align="center" valign="top" width="14.28%"><a href="http://blog.omatheusmesmo.dev"><img src="https://avatars.githubusercontent.com/u/99829531?v=4?s=100" width="100px;" alt="Matheus Oliveira"/><br /><sub><b>Matheus Oliveira</b></sub></a><br /><a href="https://github.com/quarkiverse/quarkus-ai-telemetry/commits?author=omatheusmesmo" title="Code">💻</a> <a href="#design-omatheusmesmo" title="Design">🎨</a> <a href="#maintenance-omatheusmesmo" title="Maintenance">🚧</a></td>
     </tr>
   </tbody>
 </table>

@@ -1,15 +1,15 @@
 = Higher-Level API Operations
 include::./includes/attributes.adoc[]
 
-The generated `LangfuseApi` client mirrors the Langfuse REST API one endpoint at a time. For common tasks - looking things up by id or by name, checking whether they exist, ensuring resources are created idempotently at startup, restricting a collection to the items you care about, deleting them in batches, and walking paginated collections without hand-rolling page arithmetic - the extension provides a curated, higher-level layer in `io.quarkiverse.langfuse.api`.
+The generated `LangfuseApi` client mirrors the Langfuse REST API one endpoint at a time. For common tasks - looking things up by id or by name, checking whether they exist, ensuring resources are created idempotently at startup, restricting a collection to the items you care about, deleting them in batches, and walking paginated collections without hand-rolling page arithmetic - the extension provides a curated, higher-level layer in `io.quarkiverse.aitelemetry.langfuse.api`.
 
-Three subpackages hold the vocabularies every domain shares: `io.quarkiverse.langfuse.api.paging` (`Page`, `PageSelection`, `PagedResult`), `io.quarkiverse.langfuse.api.cursor` (`Cursor`, `CursorSelection`, `CursorResult`) and `io.quarkiverse.langfuse.api.deletion` (`DeletionResult`, `DeletionOutcome`). Per-domain filter types stay beside their domain interface in `io.quarkiverse.langfuse.api`: unlike a page or a cursor, a `CommentFilter` means nothing away from comments.
+Three subpackages hold the vocabularies every domain shares: `io.quarkiverse.aitelemetry.langfuse.api.paging` (`Page`, `PageSelection`, `PagedResult`), `io.quarkiverse.aitelemetry.langfuse.api.cursor` (`Cursor`, `CursorSelection`, `CursorResult`) and `io.quarkiverse.aitelemetry.langfuse.api.deletion` (`DeletionResult`, `DeletionOutcome`). Per-domain filter types stay beside their domain interface in `io.quarkiverse.aitelemetry.langfuse.api`: unlike a page or a cursor, a `CommentFilter` means nothing away from comments.
 
 Anything not covered by this layer remains one call away through `api()`, which returns the underlying `LangfuseApi`.
 
 == Dependency and Injection
 
-The operations layer is included automatically with the `quarkus-langfuse` dependency. No extra dependencies are required.
+The operations layer is included automatically with the `quarkus-ai-telemetry-langfuse` dependency. No extra dependencies are required.
 
 Two injection styles are supported:
 
@@ -18,8 +18,8 @@ Two injection styles are supported:
 import jakarta.enterprise.context.ApplicationScoped;
 import jakarta.inject.Inject;
 
-import io.quarkiverse.langfuse.api.AsyncLangfuseOperations;
-import io.quarkiverse.langfuse.api.LangfuseOperations;
+import io.quarkiverse.aitelemetry.langfuse.api.AsyncLangfuseOperations;
+import io.quarkiverse.aitelemetry.langfuse.api.LangfuseOperations;
 
 @ApplicationScoped
 public class TelemetryService {
@@ -305,7 +305,7 @@ Several Langfuse list endpoints accept query criteria. Where they do, the domain
 
 [source,java]
 ----
-import io.quarkiverse.langfuse.api.CommentFilter;
+import io.quarkiverse.aitelemetry.langfuse.api.CommentFilter;
 
 var filter = CommentFilter.builder()
         .objectType(CommentObjectType.TRACE)
@@ -410,8 +410,8 @@ A `Page` is a 1-based coordinate. A `PageSelection` describes the intent of a tr
 
 [source,java]
 ----
-import io.quarkiverse.langfuse.api.paging.Page;
-import io.quarkiverse.langfuse.api.paging.PageSelection;
+import io.quarkiverse.aitelemetry.langfuse.api.paging.Page;
+import io.quarkiverse.aitelemetry.langfuse.api.paging.PageSelection;
 
 // Coordinates
 Page.of(2, 75);                            // page 2, 75 items per page
@@ -434,8 +434,8 @@ A `Cursor` is an opaque token returned by Langfuse, never parsed by the extensio
 
 [source,java]
 ----
-import io.quarkiverse.langfuse.api.cursor.Cursor;
-import io.quarkiverse.langfuse.api.cursor.CursorSelection;
+import io.quarkiverse.aitelemetry.langfuse.api.cursor.Cursor;
+import io.quarkiverse.aitelemetry.langfuse.api.cursor.CursorSelection;
 
 Cursor.first(75);                          // start of the collection, 75 items per request
 Cursor.at("opaque-token", 75);             // resume from a previous response's cursor
@@ -476,7 +476,7 @@ Every failed request raises a `LangfuseApiException`, or one of its subtypes whe
 [source]
 ----
 RuntimeException
-└── LangfuseApiException                  (io.quarkiverse.langfuse.api)
+└── LangfuseApiException                  (io.quarkiverse.aitelemetry.langfuse.api)
     │                                     getStatusCode()    - the HTTP status
     │                                     getServerMessage() - the server's own words
     │                                     getErrorBody()     - the response body, typed
@@ -485,7 +485,7 @@ RuntimeException
     └── LangfuseNotFoundException         404
 ----
 
-The three subtypes live in `io.quarkiverse.langfuse.client`. Catching `LangfuseApiException` handles every failure, so code that does not care about the distinction never needs to name the subtypes.
+The three subtypes live in `io.quarkiverse.aitelemetry.langfuse.client`. Catching `LangfuseApiException` handles every failure, so code that does not care about the distinction never needs to name the subtypes.
 
 [cols="1,2,3",options="header"]
 |===
@@ -493,7 +493,7 @@ The three subtypes live in `io.quarkiverse.langfuse.client`. Catching `LangfuseA
 
 | `401`
 | `LangfuseAuthenticationException`
-| The credentials were rejected - no identity was established. Check `quarkus.langfuse.public-key` and `quarkus.langfuse.secret-key`, and that they belong to the project `quarkus.langfuse.base-url` points at.
+| The credentials were rejected - no identity was established. Check `quarkus.ai-telemetry.langfuse.public-key` and `quarkus.ai-telemetry.langfuse.secret-key`, and that they belong to the project `quarkus.ai-telemetry.langfuse.base-url` points at.
 
 | `403`
 | `LangfuseAuthorizationException`
@@ -564,7 +564,7 @@ When the failure carried no response body at all - a transport error that never 
 
 ==== The Full Body: `getErrorBody()`
 
-`getErrorBody()` answers a `io.quarkiverse.langfuse.api.LangfuseErrorBody` and **never returns `null`** - a failure that carried no body answers an empty one. The type is a sealed interface with three accessors:
+`getErrorBody()` answers a `io.quarkiverse.aitelemetry.langfuse.api.LangfuseErrorBody` and **never returns `null`** - a failure that carried no body answers an empty one. The type is a sealed interface with three accessors:
 
 [cols="1,3",options="header"]
 |===
@@ -666,9 +666,9 @@ Only `Failed` carries a cause, so a cause cannot be read off a success. Because 
 
 [source,java]
 ----
-import io.quarkiverse.langfuse.api.deletion.DeletionOutcome.Deleted;
-import io.quarkiverse.langfuse.api.deletion.DeletionOutcome.Failed;
-import io.quarkiverse.langfuse.api.deletion.DeletionOutcome.NotFound;
+import io.quarkiverse.aitelemetry.langfuse.api.deletion.DeletionOutcome.Deleted;
+import io.quarkiverse.aitelemetry.langfuse.api.deletion.DeletionOutcome.Failed;
+import io.quarkiverse.aitelemetry.langfuse.api.deletion.DeletionOutcome.NotFound;
 
 var message = switch (outcome) {
     case Deleted d -> "deleted %s".formatted(d.identifier());
@@ -831,17 +831,17 @@ Endpoints published by Langfuse under `/api/public/unstable/` - currently dashbo
 
 == Configuration Reference
 
-This layer is configured under `quarkus.langfuse.api`. Property names, types and defaults are listed in the xref:all-config.adoc[full configuration reference], which is generated from the extension itself; the guidance below covers what that table cannot express.
+This layer is configured under `quarkus.ai-telemetry.langfuse.api`. Property names, types and defaults are listed in the xref:all-config.adoc[full configuration reference], which is generated from the extension itself; the guidance below covers what that table cannot express.
 
 === Page and Batch Sizes
 
-`quarkus.langfuse.api.default-page-size` and `quarkus.langfuse.api.default-batch-size` control how many items each request asks for while traversing a collection - the former for page-addressed collections, the latter for cursor-addressed ones. They are only defaults: an explicit `PageSelection` or `CursorSelection` passed to `find(...)` or `stream(...)` overrides them for that call.
+`quarkus.ai-telemetry.langfuse.api.default-page-size` and `quarkus.ai-telemetry.langfuse.api.default-batch-size` control how many items each request asks for while traversing a collection - the former for page-addressed collections, the latter for cursor-addressed ones. They are only defaults: an explicit `PageSelection` or `CursorSelection` passed to `find(...)` or `stream(...)` overrides them for that call.
 
 Langfuse caps these per endpoint. A value above an endpoint's cap is rejected by the server rather than by the extension.
 
 === Delete Concurrency
 
-`quarkus.langfuse.api.delete-concurrency` bounds how many deletes from a **single** batch call are in flight at once. It is not a thread-pool size, and it does not limit how many identifiers you may pass.
+`quarkus.ai-telemetry.langfuse.api.delete-concurrency` bounds how many deletes from a **single** batch call are in flight at once. It is not a thread-pool size, and it does not limit how many identifiers you may pass.
 
 A ceiling exists because Langfuse rate-limits. Unbounded fan-out would produce `429` responses that surface as `Failed` outcomes - manufacturing the very failures the result reports.
 

@@ -4,7 +4,7 @@
 # to the newest one the build passes against.
 #
 # The vendored OpenAPI spec and the default Dev Services / Testcontainers images are pinned to the same
-# release (see langfuse-client/src/main/openapi/update-spec.sh). For every candidate release, newest
+# release (see providers/langfuse/client/src/main/openapi/update-spec.sh). For every candidate release, newest
 # first, this script refreshes both to that release and runs the full build, including the integration
 # tests against the candidate images:
 #
@@ -32,8 +32,8 @@ set -euo pipefail
 
 REPO_ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)"
 readonly REPO_ROOT
-readonly VERSION_FILE="langfuse-testcontainers/src/main/java/io/quarkiverse/langfuse/testcontainers/config/LangfuseConfig.java"
-readonly UPDATE_SPEC="langfuse-client/src/main/openapi/update-spec.sh"
+readonly VERSION_FILE="providers/langfuse/testcontainers/src/main/java/io/quarkiverse/aitelemetry/langfuse/testcontainers/config/LangfuseConfig.java"
+readonly UPDATE_SPEC="providers/langfuse/client/src/main/openapi/update-spec.sh"
 readonly BASE_BRANCH="${BASE_BRANCH:-main}"
 readonly MAX_ATTEMPTS="${MAX_ATTEMPTS:-5}"
 readonly RUN_URL="${RUN_URL:-}"
@@ -42,7 +42,7 @@ readonly MVN_ARGS="${MVN_ARGS:--B formatter:validate clean install}"
 readonly DRY_RUN="${DRY_RUN:-false}"
 readonly ISSUE_TITLE_PREFIX="Build fails against Langfuse server"
 readonly BRANCH_PREFIX="langfuse-server"
-readonly BUMPED_PATHS=(langfuse-client/src/main/openapi/langfuse.yml "${VERSION_FILE}" docs/modules/ROOT/pages/includes)
+readonly BUMPED_PATHS=(providers/langfuse/client/src/main/openapi/langfuse.yml "${VERSION_FILE}" docs/modules/ROOT/pages/includes)
 
 cd "${REPO_ROOT}"
 

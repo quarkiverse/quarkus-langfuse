@@ -1,0 +1,91 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
+	<modelVersion>4.0.0</modelVersion>
+
+	<!--
+		Deliberately parentless, so importing this BOM only manages this project's artifacts and never inherits
+		dependencyManagement or properties from a parent.
+	-->
+	<groupId>io.quarkiverse.aitelemetry</groupId>
+	<artifactId>quarkus-ai-telemetry-bom</artifactId>
+	<version>999-SNAPSHOT</version>
+	<packaging>pom</packaging>
+	<name>Quarkus AI Telemetry - BOM</name>
+	<description>Centralized dependencyManagement for the Quarkus AI Telemetry project</description>
+	<url>https://github.com/quarkiverse/quarkus-ai-telemetry</url>
+
+	<licenses>
+		<license>
+			<name>Apache License, Version 2.0</name>
+			<url>https://www.apache.org/licenses/LICENSE-2.0.txt</url>
+			<distribution>repo</distribution>
+		</license>
+	</licenses>
+
+	<scm>
+		<connection>scm:git:git@github.com:quarkiverse/quarkus-ai-telemetry.git</connection>
+		<developerConnection>scm:git:git@github.com:quarkiverse/quarkus-ai-telemetry.git</developerConnection>
+		<url>https://github.com/quarkiverse/quarkus-ai-telemetry</url>
+		<tag>HEAD</tag>
+	</scm>
+
+	<issueManagement>
+		<system>GitHub</system>
+		<url>https://github.com/quarkiverse/quarkus-ai-telemetry/issues/</url>
+	</issueManagement>
+
+	<developers>
+		<developer>
+			<name>Eric Deandrea</name>
+			<email>eric@ericdeandrea.dev</email>
+			<organization>IBM</organization>
+			<organizationUrl>https://www.ibm.com</organizationUrl>
+		</developer>
+		<developer>
+			<name>Bill Burke</name>
+			<organization>IBM</organization>
+			<organizationUrl>https://www.ibm.com</organizationUrl>
+			<url>https://bill.burkecentral.com</url>
+		</developer>
+	</developers>
+
+	<!--
+		Only published artifacts belong here. The Langfuse client and testcontainers modules set maven.deploy.skip
+		because they are unpacked into the runtime and deployment jars.
+	-->
+	<dependencyManagement>
+		<dependencies>
+			<dependency>
+				<groupId>io.quarkiverse.aitelemetry</groupId>
+				<artifactId>quarkus-ai-telemetry-langfuse</artifactId>
+				<version>${project.version}</version>
+			</dependency>
+			<dependency>
+				<groupId>io.quarkiverse.aitelemetry</groupId>
+				<artifactId>quarkus-ai-telemetry-langfuse-deployment</artifactId>
+				<version>${project.version}</version>
+			</dependency>
+		</dependencies>
+	</dependencyManagement>
+
+	<!--
+		Without a parent, CI's `formatter:validate` and `impsort:check` (run across the reactor) can't resolve the plugin
+		prefixes for this module. Declaring the plugins here is enough; there is nothing in this module to format.
+	-->
+	<build>
+		<pluginManagement>
+			<plugins>
+				<plugin>
+					<groupId>net.revelc.code.formatter</groupId>
+					<artifactId>formatter-maven-plugin</artifactId>
+					<version>2.29.0</version>
+				</plugin>
+				<plugin>
+					<groupId>net.revelc.code</groupId>
+					<artifactId>impsort-maven-plugin</artifactId>
+					<version>1.13.0</version>
+				</plugin>
+			</plugins>
+		</pluginManagement>
+	</build>
+</project>

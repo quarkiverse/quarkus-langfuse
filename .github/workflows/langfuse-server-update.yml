@@ -37,7 +37,7 @@ defaults:
 jobs:
   check:
     name: Check for a newer Langfuse server
-    if: github.repository == 'quarkiverse/quarkus-langfuse'
+    if: github.repository == 'quarkiverse/quarkus-ai-telemetry'
     runs-on: ubuntu-latest
     timeout-minutes: 300
     steps:

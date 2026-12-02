@@ -2,4 +2,4 @@
 
 include::./includes/attributes.adoc[]
 
-include::includes/quarkus-langfuse.adoc[leveloffset=+1, opts=optional]
+include::includes/quarkus-ai-telemetry-langfuse.adoc[leveloffset=+1, opts=optional]
