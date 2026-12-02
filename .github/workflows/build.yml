@@ -90,3 +90,7 @@ jobs:
 
       - name: Build with Maven
         run: ./mvnw -B formatter:validate clean install
+
+      - name: Verify the generated documentation is committed
+        working-directory: .github
+        run: scripts/ci-verify-generated-docs.sh

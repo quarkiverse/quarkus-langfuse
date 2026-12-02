@@ -8,8 +8,8 @@ import jakarta.inject.Inject;
 import org.eclipse.microprofile.config.ConfigProvider;
 import org.junit.jupiter.api.Test;
 
-import io.quarkiverse.aitelemetry.langfuse.runtime.otel.LangfuseOtelConfigSourceFactory;
-import io.quarkiverse.aitelemetry.langfuse.runtime.otel.LangfuseSpanProcessor;
+import io.quarkiverse.aitelemetry.langfuse.otel.LangfuseOtelConfigSourceFactory;
+import io.quarkiverse.aitelemetry.langfuse.otel.LangfuseSpanProcessor;
 
 abstract class BaseOtelDisabledTests {
     @Inject

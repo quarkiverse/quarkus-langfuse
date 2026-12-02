@@ -70,3 +70,6 @@ release.properties
 /AGENTS.md
 .tasks/
 /.junie/
+
+# jbang cache created while generating the docs
+docs/.jbang/

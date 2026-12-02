@@ -1,0 +1,55 @@
+= Langfuse
+
+include::../includes/attributes.adoc[]
+
+This is the Langfuse provider of xref:ROOT:index.adoc[Quarkus AI Telemetry]. It is a Quarkus extension for https://langfuse.com[Langfuse], the open-source LLM engineering platform, and provides a type-safe REST client generated from the Langfuse OpenAPI specification, Dev Services for zero-config local development, and a Dev UI card for quick access to the Langfuse dashboard.
+
+== What is Langfuse?
+
+https://langfuse.com[Langfuse] is an open-source LLM engineering platform that helps teams collaboratively debug, analyze, and iterate on their LLM applications. It provides:
+
+* **Observability** - Capture comprehensive traces covering LLM and non-LLM calls, including retrieval, embedding, API calls, and more. Track multi-turn conversations and multi-step agentic workflows with sessions. Surface quality, cost, and latency metrics at a glance.
+* **Prompt management** - Manage, version, and optimize prompts throughout development. Deploy prompts to production or other environments without any code changes. Compare latency, cost, and evaluation metrics across different versions.
+* **Evaluation** - Attach numeric, boolean, or categorical evaluation scores to traces. Create dataset collections for systematic testing. Run LLM-as-a-judge evaluations on production or development traces.
+
+== Features
+
+This extension integrates Langfuse into the Quarkus ecosystem with the following features:
+
+* **Type-safe Langfuse API client** - Synchronous and asynchronous clients covering the full https://langfuse.com/docs[Langfuse public API] (traces, prompts, scores, datasets, observations, skills, and more), built on the Quarkus REST Client Reactive.
+* **Higher-level API operations** - Curated `LangfuseOperations` and `AsyncLangfuseOperations` beans over seventeen domains, offering lookup by id or name, existence checks, filtered views, lazy pagination, idempotent initialization and batch deletes that report an outcome per identifier. See xref:langfuse/api-operations.adoc[Higher-Level API Operations].
+* **CDI integration** - Inject `LangfuseApi` directly into your beans. No Quarkus-specific types needed.
+* **DevServices** - Automatically starts a complete Langfuse stack (Langfuse server, PostgreSQL, ClickHouse, Redis, MinIO, and Worker) in dev and test mode using Testcontainers. No manual setup required.
+* **Dev UI** - Provides a Dev UI card with a direct link to the Langfuse dashboard running in your local DevServices instance.
+* **Native image support** - Compatible with GraalVM native image compilation.
+* **OpenTelemetry integration** - When `quarkus-opentelemetry` is on the classpath, automatically exports AI-related spans to Langfuse via OTLP. Zero configuration needed with xref:langfuse/development.adoc#devservices[DevServices].
+
+== Installation
+
+Add the `io.quarkiverse.aitelemetry:quarkus-ai-telemetry-langfuse` extension to your build file.
+
+=== Maven
+
+[source,xml,subs=attributes+]
+----
+<dependency>
+    <groupId>io.quarkiverse.aitelemetry</groupId>
+    <artifactId>quarkus-ai-telemetry-langfuse</artifactId>
+    <version>{project-version}</version>
+</dependency>
+----
+
+=== Gradle
+
+[source,groovy,subs=attributes+]
+----
+implementation 'io.quarkiverse.aitelemetry:quarkus-ai-telemetry-langfuse:{project-version}'
+----
+
+== Next Steps
+
+* xref:langfuse/usage.adoc[Configuration and Usage] - connect to Langfuse and inject the clients.
+* xref:langfuse/api-operations.adoc[Higher-Level API Operations] - lookups, filters, pagination and batch deletes.
+* xref:langfuse/opentelemetry.adoc[OpenTelemetry Integration] - export AI spans to Langfuse.
+* xref:langfuse/development.adoc[Dev Services, Dev UI and Debugging] - develop and test without setting up Langfuse.
+* xref:langfuse/compatibility.adoc[Compatibility] - supported Langfuse, Quarkus and Java versions, and migration notes.

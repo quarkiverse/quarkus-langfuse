@@ -11,8 +11,8 @@ import org.jboss.shrinkwrap.api.spec.JavaArchive;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.RegisterExtension;
 
-import io.quarkiverse.aitelemetry.langfuse.runtime.otel.LangfuseOtelConfigSourceFactory;
-import io.quarkiverse.aitelemetry.langfuse.runtime.otel.LangfuseSpanProcessor;
+import io.quarkiverse.aitelemetry.langfuse.otel.LangfuseOtelConfigSourceFactory;
+import io.quarkiverse.aitelemetry.langfuse.otel.LangfuseSpanProcessor;
 import io.quarkus.test.QuarkusExtensionTest;
 
 /**

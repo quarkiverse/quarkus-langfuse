@@ -24,7 +24,7 @@ import io.opentelemetry.semconv.incubating.GenAiIncubatingAttributes;
 import io.quarkiverse.aitelemetry.langfuse.config.LangfuseConfig;
 import io.quarkiverse.aitelemetry.langfuse.config.LangfuseOtelConfig.ProxyOptionsConfig;
 import io.quarkiverse.aitelemetry.langfuse.deployment.WiremockAware;
-import io.quarkiverse.aitelemetry.langfuse.runtime.otel.LangfuseSpanProcessor;
+import io.quarkiverse.aitelemetry.langfuse.otel.LangfuseSpanProcessor;
 import io.quarkus.test.QuarkusExtensionTest;
 
 /**

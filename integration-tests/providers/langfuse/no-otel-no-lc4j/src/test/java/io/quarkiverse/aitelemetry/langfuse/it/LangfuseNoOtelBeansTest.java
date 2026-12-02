@@ -11,7 +11,7 @@ import org.junit.jupiter.api.Test;
 import io.quarkiverse.aitelemetry.langfuse.api.LangfuseApi;
 import io.quarkiverse.aitelemetry.langfuse.client.QuarkusLangfuseAsyncClient;
 import io.quarkiverse.aitelemetry.langfuse.client.QuarkusLangfuseClient;
-import io.quarkiverse.aitelemetry.langfuse.runtime.langchain4j.LangfuseLangchain4jConfigSourceFactory;
+import io.quarkiverse.aitelemetry.langfuse.langchain4j.LangfuseLangchain4jConfigSourceFactory;
 import io.quarkus.test.junit.QuarkusTest;
 
 @QuarkusTest
@@ -49,7 +49,7 @@ class LangfuseNoOtelBeansTest {
 
     @Test
     void langfuseSpanProcessorNotLoadable() {
-        assertThat(isClassLoadable("io.quarkiverse.aitelemetry.langfuse.runtime.otel.LangfuseSpanProcessor"))
+        assertThat(isClassLoadable("io.quarkiverse.aitelemetry.langfuse.otel.LangfuseSpanProcessor"))
                 .as("LangfuseSpanProcessor should not be loadable when OTel is absent")
                 .isFalse();
     }

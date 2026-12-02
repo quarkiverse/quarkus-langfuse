@@ -2,4 +2,6 @@
 
 include::./includes/attributes.adoc[]
 
-include::includes/quarkus-ai-telemetry-langfuse.adoc[leveloffset=+1, opts=optional]
+Every configuration property of every provider in Quarkus AI Telemetry. Each provider's documentation also has a reference that lists only its own properties.
+
+include::./includes/quarkus-all-config.adoc[leveloffset=+1, opts=optional]

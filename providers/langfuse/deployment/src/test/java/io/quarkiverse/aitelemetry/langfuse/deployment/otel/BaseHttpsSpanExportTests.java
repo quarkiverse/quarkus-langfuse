@@ -19,7 +19,7 @@ import org.junit.jupiter.api.Test;
 import io.opentelemetry.api.trace.Tracer;
 import io.opentelemetry.semconv.incubating.GenAiIncubatingAttributes;
 import io.quarkiverse.aitelemetry.langfuse.config.LangfuseConfig;
-import io.quarkiverse.aitelemetry.langfuse.runtime.otel.LangfuseSpanProcessor;
+import io.quarkiverse.aitelemetry.langfuse.otel.LangfuseSpanProcessor;
 import io.quarkus.test.QuarkusExtensionTest;
 
 /**
@@ -28,7 +28,7 @@ import io.quarkus.test.QuarkusExtensionTest;
  */
 abstract class BaseHttpsSpanExportTests {
     static final String TLS_CONFIGURATION_NAME = "langfuse-test";
-    static final String FAILURE_LOGGER = "io.quarkiverse.aitelemetry.langfuse.runtime.otel.FailureLoggingSpanExporter";
+    static final String FAILURE_LOGGER = "io.quarkiverse.aitelemetry.langfuse.otel.FailureLoggingSpanExporter";
 
     private static final String PUBLIC_KEY = "pk-lf-test";
     private static final String SECRET_KEY = "sk-lf-test";

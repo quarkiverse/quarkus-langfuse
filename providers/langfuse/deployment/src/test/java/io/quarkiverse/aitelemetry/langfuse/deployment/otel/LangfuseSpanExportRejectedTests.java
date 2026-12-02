@@ -18,7 +18,7 @@ import org.junit.jupiter.api.extension.RegisterExtension;
 import io.opentelemetry.api.trace.Tracer;
 import io.opentelemetry.semconv.incubating.GenAiIncubatingAttributes;
 import io.quarkiverse.aitelemetry.langfuse.config.LangfuseConfig;
-import io.quarkiverse.aitelemetry.langfuse.runtime.otel.LangfuseSpanProcessor;
+import io.quarkiverse.aitelemetry.langfuse.otel.LangfuseSpanProcessor;
 import io.quarkus.test.QuarkusExtensionTest;
 
 /**
@@ -26,7 +26,7 @@ import io.quarkus.test.QuarkusExtensionTest;
  * (the symptom reported in issue #158): exactly one warning naming the target URL must be logged.
  */
 class LangfuseSpanExportRejectedTests {
-    private static final String FAILURE_LOGGER = "io.quarkiverse.aitelemetry.langfuse.runtime.otel.FailureLoggingSpanExporter";
+    private static final String FAILURE_LOGGER = "io.quarkiverse.aitelemetry.langfuse.otel.FailureLoggingSpanExporter";
     private static final String TLS_CONFIGURATION_NAME = "langfuse-test";
     private static final HttpsLangfuseServer LANGFUSE = new HttpsLangfuseServer(400);
 

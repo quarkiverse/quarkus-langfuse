@@ -1,504 +1,73 @@
-= Quarkus Langfuse
+= Quarkus AI Telemetry
 
 include::./includes/attributes.adoc[]
 
-A Quarkus extension for https://langfuse.com[Langfuse], the open-source LLM engineering platform. This extension provides a type-safe REST client generated from the Langfuse OpenAPI specification, Dev Services for zero-config local development, and a Dev UI card for quick access to the Langfuse dashboard.
+Quarkus AI Telemetry hosts Quarkus extensions for AI observability, tracing and evaluation. Each observability platform is a *provider*: one extension, one set of configuration properties and one documentation section per platform.
 
-== What is Langfuse?
+== Providers
 
-https://langfuse.com[Langfuse] is an open-source LLM engineering platform that helps teams collaboratively debug, analyze, and iterate on their LLM applications. It provides:
+[cols="1,1,3,3",options="header"]
+|===
+| Provider | Status | Artifact | Documentation
 
-* **Observability** - Capture comprehensive traces covering LLM and non-LLM calls, including retrieval, embedding, API calls, and more. Track multi-turn conversations and multi-step agentic workflows with sessions. Surface quality, cost, and latency metrics at a glance.
-* **Prompt management** - Manage, version, and optimize prompts throughout development. Deploy prompts to production or other environments without any code changes. Compare latency, cost, and evaluation metrics across different versions.
-* **Evaluation** - Attach numeric, boolean, or categorical evaluation scores to traces. Create dataset collections for systematic testing. Run LLM-as-a-judge evaluations on production or development traces.
+| https://langfuse.com[Langfuse]
+| Available
+| `io.quarkiverse.aitelemetry:quarkus-ai-telemetry-langfuse`
+| xref:langfuse/index.adoc[Langfuse documentation]
 
-== Features
+| https://www.langchain.com/langsmith[LangSmith]
+| Planned
+| Not available yet
+| Not available yet
 
-This extension integrates Langfuse into the Quarkus ecosystem with the following features:
+| https://arize.com[Arize]
+| Planned
+| Not available yet
+| Not available yet
+|===
 
-* **Type-safe Langfuse API client** - Synchronous and asynchronous clients covering the full https://langfuse.com/docs[Langfuse public API] (traces, prompts, scores, datasets, observations, skills, and more), built on the Quarkus REST Client Reactive.
-* **Higher-level API operations** - Curated `LangfuseOperations` and `AsyncLangfuseOperations` beans over seventeen domains, offering lookup by id or name, existence checks, filtered views, lazy pagination, idempotent initialization and batch deletes that report an outcome per identifier. See xref:api-operations.adoc[Higher-Level API Operations].
-* **CDI integration** - Inject `LangfuseApi` directly into your beans. No Quarkus-specific types needed.
-* **DevServices** - Automatically starts a complete Langfuse stack (Langfuse server, PostgreSQL, ClickHouse, Redis, MinIO, and Worker) in dev and test mode using Testcontainers. No manual setup required.
-* **Dev UI** - Provides a Dev UI card with a direct link to the Langfuse dashboard running in your local DevServices instance.
-* **Native image support** - Compatible with GraalVM native image compilation.
-* **OpenTelemetry integration** - When `quarkus-opentelemetry` is on the classpath, automatically exports AI-related spans to Langfuse via OTLP. Zero configuration needed with <<devservices,DevServices>>.
+== Shared Concepts
 
-== Compatibility
+The providers follow the same conventions, so what you learn with one carries over to the others.
 
-=== Langfuse v4
+OpenTelemetry export::
+When `quarkus-opentelemetry` is on the classpath, a provider exports AI-related spans that follow the https://opentelemetry.io/docs/specs/semconv/gen-ai/gen-ai-spans/[OpenTelemetry GenAI semantic conventions] (`gen_ai.*` attributes) to its platform. Spans that are not AI-related can be filtered out. See, for example, xref:langfuse/opentelemetry.adoc[the Langfuse OpenTelemetry integration].
 
-This version of the extension requires **Langfuse v4**. If you are upgrading from a previous version of the extension that targeted Langfuse v3, complete the https://langfuse.com/changelog/2025-05-14-langfuse-v4[Langfuse v4 migration] before upgrading the extension.
+Quarkus LangChain4j integration::
+When `quarkus-langchain4j` is also on the classpath, a provider enables the LangChain4j prompt tracing it needs, so chat model calls show up as AI spans.
 
-=== Quarkus
+DevServices::
+In dev and test mode, a provider can start a local instance of its platform and configure the extension to use it, so no manual setup is required.
 
-The **0.10.0 and later** releases of the extension require **Quarkus 4.0 or later**. The 0.9.x line is the last to support Quarkus 3: applications on Quarkus 3.40 LTS should stay on the 0.9.x releases of the extension, and applications still on Quarkus 3.33 LTS should stay on the 0.8.x releases.
+Dev UI::
+A provider can contribute a Dev UI card with a link to its platform's dashboard.
 
-=== Java
-
-The **0.10.0 and later** releases of the extension require **Java 21 or later**, matching the Quarkus 4 baseline. Applications on Java 17 should stay on the 0.9.x releases of the extension.
-
-=== OpenAPI spec validation
-
-The Langfuse v4 OpenAPI spec uses the `const` keyword (an OpenAPI 3.1 feature) while declaring version 3.0.1. The `openapi-generator-maven-plugin` cannot validate the spec with this incompatibility, so `skipValidateSpec` is set to `true` in the `quarkus-ai-telemetry-langfuse-client` module's POM (`providers/langfuse/client/pom.xml`). This does not affect code generation -- only the upfront validation check is bypassed. This is tracked upstream as https://github.com/OpenAPITools/openapi-generator/issues/10445[openapi-generator#10445].
-
-=== Artifact and configuration migration
-
-Releases up to 0.10.0 were published as `io.quarkiverse.langfuse:quarkus-langfuse`. The extension is now published as `io.quarkiverse.aitelemetry:quarkus-ai-telemetry-langfuse`, so update the dependency coordinates when upgrading.
-
-The configuration prefix moved from `quarkus.langfuse.*` to `quarkus.ai-telemetry.langfuse.*` (environment variables from `QUARKUS_LANGFUSE_*` to `QUARKUS_AI_TELEMETRY_LANGFUSE_*`). Rename every Langfuse property when upgrading.
-
-=== Java package migration
-
-The Java packages moved to `io.quarkiverse.aitelemetry.langfuse`. When upgrading from 0.10.0 or earlier, replace these import prefixes:
-
-* `com.langfuse.api` → `io.quarkiverse.aitelemetry.langfuse.api`
-* `com.langfuse.testcontainers` → `io.quarkiverse.aitelemetry.langfuse.testcontainers`
-* `io.quarkiverse.langfuse` → `io.quarkiverse.aitelemetry.langfuse`
-
-The extension capability is now `io.quarkiverse.aitelemetry.langfuse`. The extension still provides the old `io.quarkiverse.langfuse` capability for compatibility, but it is deprecated and will be removed in a future release.
+Configuration prefix::
+All provider configuration lives under `quarkus.ai-telemetry.<provider>.*`, for example `quarkus.ai-telemetry.langfuse.*`.
 
 == Installation
 
-Add the `io.quarkiverse.aitelemetry:quarkus-ai-telemetry-langfuse` extension to your build file.
-
-=== Maven
+Import the `quarkus-ai-telemetry-bom` to manage the versions of every provider artifact, then add the extension of the provider you want:
 
 [source,xml,subs=attributes+]
 ----
-<dependency>
-    <groupId>io.quarkiverse.aitelemetry</groupId>
-    <artifactId>quarkus-ai-telemetry-langfuse</artifactId>
-    <version>{project-version}</version>
-</dependency>
+<dependencyManagement>
+    <dependencies>
+        <dependency>
+            <groupId>io.quarkiverse.aitelemetry</groupId>
+            <artifactId>quarkus-ai-telemetry-bom</artifactId>
+            <version>{project-version}</version>
+            <type>pom</type>
+            <scope>import</scope>
+        </dependency>
+    </dependencies>
+</dependencyManagement>
 ----
 
-=== Gradle
+Provider-specific installation, configuration and usage are described in each provider's documentation, for example xref:langfuse/index.adoc#_installation[Langfuse].
 
-[source,groovy,subs=attributes+]
-----
-implementation 'io.quarkiverse.aitelemetry:quarkus-ai-telemetry-langfuse:{project-version}'
-----
+NOTE: Releases up to 0.10.0 were published as `io.quarkiverse.langfuse:quarkus-langfuse`. See xref:langfuse/compatibility.adoc#_artifact_and_configuration_migration[the Langfuse migration notes] when upgrading.
 
-== Configuration
+== Contributing a Provider
 
-Configure your Langfuse connection in `application.properties`:
-
-[source,properties]
-----
-quarkus.ai-telemetry.langfuse.base-url=https://cloud.langfuse.com
-quarkus.ai-telemetry.langfuse.public-key=pk-lf-...
-quarkus.ai-telemetry.langfuse.secret-key=sk-lf-...
-----
-
-TIP: When <<devservices,DevServices>> is enabled (the default in dev/test mode), `base-url`, `public-key`, and `secret-key` are automatically configured for you. You only need to set these properties when connecting to an external Langfuse instance or in production.
-
-The `public-key` and `secret-key` properties correspond to the Langfuse **project public key** and **project secret key**, respectively. You can find these in the Langfuse dashboard under **Settings > API Keys**.
-
-For a complete list of configuration properties, see the <<extension-configuration-reference,Extension Configuration Reference>>.
-
-== Usage
-
-Simply inject `LangfuseApi` into your CDI beans for raw REST API access, or inject `LangfuseOperations` / `AsyncLangfuseOperations` for higher-level operations such as finding resources by id or name, checking existence, restricting a collection with a filter, deleting in batches, and walking paginated collections (see xref:api-operations.adoc[Higher-Level API Operations]).
-
-The extension automatically configures and provides the implementations:
-
-[source,java]
-----
-import jakarta.enterprise.context.ApplicationScoped;
-import jakarta.inject.Inject;
-
-import io.quarkiverse.aitelemetry.langfuse.api.LangfuseApi;
-
-@ApplicationScoped
-public class MyService {
-
-    @Inject
-    LangfuseApi langfuseApi;
-
-    public void listObservations() {
-        // Synchronous call
-        var observations = langfuseApi.observations().observationsGetMany(/* parameters */);
-
-        // Asynchronous call
-        var asyncObservations = langfuseApi.asyncObservations().observationsGetMany(/* parameters */);
-    }
-
-    public void listPrompts() {
-        var prompts = langfuseApi.prompts().promptsList(/* parameters */);
-    }
-
-    public void listScores() {
-        var scores = langfuseApi.scores().scoresGetMany(/* parameters */);
-    }
-
-    public void checkHealth() {
-        var health = langfuseApi.health().healthHealth();
-    }
-}
-----
-
-=== Available API Groups
-
-The `LangfuseApi` bean provides access to the full https://langfuse.com/docs[Langfuse public API]. Each API group is available as a method, with both synchronous and asynchronous variants (e.g., `trace()` / `asyncTrace()`):
-
-[cols="2,3",options="header"]
-|===
-| API Group | Description
-
-| `health()`
-| Health check endpoints
-
-| `opentelemetry()`
-| OpenTelemetry trace ingestion (recommended for v4)
-
-| `observations()`
-| Query observations with selective fields and cursor pagination (v2)
-
-| `scores()`
-| Create scores (batch, `POST /api/public/scores`), query scores with cursor pagination (v3), and delete scores
-
-| `experiments()`
-| List experiments and experiment items (dataset runs)
-
-| `prompts()`
-| Manage, version, and retrieve prompts
-
-| `promptVersion()`
-| Manage individual prompt versions
-
-| `scoreConfigs()`
-| Manage score configurations
-
-| `datasets()`
-| Create and manage datasets
-
-| `datasetItems()`
-| Manage dataset items
-
-| `models()`
-| Create, upsert, and manage model definitions and pricing
-
-| `evaluators()`
-| Create and manage evaluators (v2)
-
-| `evaluationRules()`
-| Create and manage evaluation rules (v2)
-
-| `projects()`
-| Manage projects and API keys
-
-| `organizations()`
-| Manage organization memberships
-
-| `comments()`
-| Manage comments on traces
-
-| `media()`
-| Upload and manage media attachments
-
-| `metrics()`
-| Query usage metrics (v2)
-
-| `annotationQueues()`
-| Manage annotation queues for human review
-
-| `llmConnections()`
-| Manage LLM provider connections (project scope)
-
-| `blobStorageIntegrations()`
-| Manage blob storage integrations
-
-| `scim()`
-| SCIM user provisioning
-
-| `feedback()`
-| Submit feedback about Langfuse features
-
-| `unstableDashboardWidgets()`
-| Create, list, update, and delete dashboard widgets (unstable)
-
-| `unstableDashboards()`
-| Create, list, update, and delete dashboards with placements (unstable)
-
-| `skills()`
-| Manage skills, their versions, labels and file contents
-
-| `trace()`
-| Trace delete endpoints (reads are unavailable in v4 events_only mode; use `observations()`)
-|===
-
-=== Example: Listing Prompts
-
-[source,java]
-----
-import jakarta.enterprise.context.ApplicationScoped;
-import jakarta.inject.Inject;
-
-import io.quarkiverse.aitelemetry.langfuse.api.LangfuseApi;
-
-@ApplicationScoped
-public class PromptService {
-
-    @Inject
-    LangfuseApi langfuseApi;
-
-    public void listAllPrompts() {
-        var prompts = langfuseApi.prompts().promptsList(APIPromptsListRequest.newBuilder().build());
-
-        prompts.getData().forEach(prompt ->
-            System.out.println(prompt.getName() + " (v" + prompt.getVersion() + ")")
-        );
-    }
-}
-----
-
-[[opentelemetry]]
-== OpenTelemetry Integration
-
-When the `quarkus-opentelemetry` extension is present in your project, the Langfuse extension automatically exports OpenTelemetry span data to Langfuse. No additional configuration is needed -- the extension uses your existing `quarkus.ai-telemetry.langfuse.public-key` and `quarkus.ai-telemetry.langfuse.secret-key` for authentication.
-
-=== Trace Sampling
-
-Quarkus 4 samples **10% of traces by default**. Sampling happens before any exporter runs, so an application that does not configure a sampler sends only a tenth of its LLM traces to Langfuse. To capture every trace:
-
-[source,properties]
-----
-quarkus.otel.traces.sampler=always_on
-----
-
-This is a standard Quarkus OpenTelemetry setting and applies to all exporters, not just Langfuse. If you keep the default ratio-based sampler, expect the traces in Langfuse to be a sample rather than a complete record.
-
-=== Export Target
-
-The `quarkus.ai-telemetry.langfuse.otel.export-target` property (build time) controls how spans are exported:
-
-* **`ALL`** (default) -- The extension registers a dedicated Langfuse span processor that runs alongside any other OpenTelemetry exporters you have configured. Spans are exported to both Langfuse and your standard OTLP backend (Jaeger, Zipkin, or any other collector). In this mode, only AI-related spans are sent to Langfuse by default (see <<ai-span-filtering>> below), and the GenAI semantic convention message attributes are automatically mapped to the Langfuse trace input and output.
-
-* **`LANGFUSE_ONLY`** -- The standard OpenTelemetry OTLP exporter is configured to send directly to Langfuse. No separate span processor is registered and no additional OTLP backend receives spans. All spans are exported to Langfuse without filtering. This is equivalent to the https://docs.quarkiverse.io/quarkus-langchain4j/dev/observability.html#_manual_configuration_without_quarkus_langfuse[manual configuration described in the Quarkus LangChain4j docs], but handled automatically by the extension.
-
-[source,properties]
-----
-quarkus.ai-telemetry.langfuse.otel.export-target=LANGFUSE_ONLY
-----
-
-[[https-tls]]
-=== HTTPS / TLS
-
-When `quarkus.ai-telemetry.langfuse.base-url` (or `trace-ingestion-url`) uses `https://` and `export-target=ALL` (the default), the dedicated Langfuse OTel exporter automatically connects over TLS with ALPN enabled.
-
-By default, the exporter uses the Quarkus TLS registry and honours the TLS configuration specified in `quarkus.ai-telemetry.langfuse.otel.tls-configuration-name`. This setting defaults to `${quarkus.otel.exporter.otlp.traces.tls-configuration-name:}` (the OTel traces exporter's TLS configuration), falling back to the default `quarkus.tls.*` configuration if neither is explicitly set.
-
-For example, to configure a custom CA certificate or mTLS for the Langfuse exporter:
-
-[source,properties]
-----
-quarkus.ai-telemetry.langfuse.base-url=https://langfuse.internal.corp
-quarkus.ai-telemetry.langfuse.otel.tls-configuration-name=langfuse-tls
-
-quarkus.tls.langfuse-tls.trust-store.pem.certs=/path/to/langfuse-ca.crt
-----
-
-NOTE: When using `export-target=LANGFUSE_ONLY`, the standard Quarkus OpenTelemetry exporter is used instead, and TLS is configured using the standard `quarkus.otel.exporter.otlp.*` TLS configuration properties.
-
-[[proxy-support]]
-=== Proxy Support
-
-When `export-target=ALL`, the dedicated Langfuse exporter can connect through an HTTP/HTTPS proxy via `quarkus.ai-telemetry.langfuse.otel.proxy-options.*`:
-
-[source,properties]
-----
-quarkus.ai-telemetry.langfuse.otel.proxy-options.enabled=true
-quarkus.ai-telemetry.langfuse.otel.proxy-options.host=proxy.internal.corp
-quarkus.ai-telemetry.langfuse.otel.proxy-options.port=8080
-----
-
-If `proxy-options.enabled=true` and `host` is omitted, the exporter automatically falls back to the standard JDK system properties (`https.proxyHost`/`https.proxyPort` for HTTPS, or `http.proxyHost`/`http.proxyPort` for HTTP).
-
-[[export-failure-logging]]
-=== Export Failure Logging
-
-When span exports to Langfuse fail (for instance due to TLS handshake errors, network issues, or HTTP error responses), the dedicated exporter logs a concise warning at `WARN` level indicating the target URL and root cause (or HTTP status). The full exception stack trace is logged at `DEBUG` level to keep logs readable during outages.
-
-[[ai-span-filtering]]
-=== AI Span Filtering
-
-When `export-target=ALL` (the default), only AI-related spans and their ancestor spans are exported to Langfuse. A span is considered AI-related if it carries any `gen_ai.*` https://opentelemetry.io/docs/specs/semconv/gen-ai/[OpenTelemetry Semantic Convention] attributes (such as `gen_ai.system`, `gen_ai.request.model`, `gen_ai.response.finish_reasons`, etc.). A span is also considered AI-related if it carries any `langfuse.observation.*` attribute (such as `langfuse.observation.type=chain`), which lets instrumentation request a Langfuse observation type without adding a made-up `gen_ai.*` attribute. Ancestor spans -- the parent chain leading up to an AI span -- are included to preserve trace structure.
-
-This filtering prevents infrastructure noise (HTTP server spans, database queries, framework internals) from cluttering your Langfuse dashboard while still giving you full context around AI operations.
-
-Additionally, the https://opentelemetry.io/docs/specs/semconv/gen-ai/gen-ai-spans/[GenAI semantic convention] message attributes are automatically mapped to the Langfuse trace input and output fields, so you get immediate visibility into what was sent to and received from the LLM:
-
-* `langfuse.trace.input` comes from `gen_ai.input.messages`, with `gen_ai.system_instructions` prepended as a `system` message for providers that send the system prompt separately from the chat history.
-* `langfuse.trace.output` comes from `gen_ai.output.messages`.
-
-Both are resolved independently, so a span carrying only one of them still gets it mapped. When the message attributes are recorded as structured OpenTelemetry values (as Quarkus LangChain4j does), they are rendered as JSON, because Langfuse does not decode structured attribute payloads.
-
-The deprecated `gen_ai.prompt` and `gen_ai.completion` attributes are used as a fallback, so older Quarkus LangChain4j versions keep working.
-
-To export all spans instead of only AI-related ones:
-
-[source,properties]
-----
-quarkus.ai-telemetry.langfuse.otel.span-filter=ALL
-----
-
-=== Quarkus LangChain4j Integration
-
-When both `quarkus-opentelemetry` and `quarkus-langchain4j` are on the classpath, the extension automatically enables https://docs.quarkiverse.io/quarkus-langchain4j/dev/observability.html#_configure_langchain4j_prompt_tracing[LangChain4j prompt tracing] by setting the following properties to `true`:
-
-* `quarkus.langchain4j.tracing.include-prompt`
-* `quarkus.langchain4j.tracing.include-completion`
-* `quarkus.langchain4j.tracing.include-tool-arguments`
-* `quarkus.langchain4j.tracing.include-tool-result`
-
-This means prompt content, LLM responses, tool arguments, and tool results are all included in the OpenTelemetry spans emitted by LangChain4j -- and therefore visible in Langfuse traces -- without any manual configuration.
-
-These defaults are set at a low priority, so you can override any of them in `application.properties` or via environment variables if needed.
-
-==== Example
-
-With a simple AI Service
-
-[source,java]
-----
-import jakarta.enterprise.context.ApplicationScoped;
-
-import dev.langchain4j.service.SystemMessage;
-import dev.langchain4j.service.UserMessage;
-
-import io.quarkiverse.langchain4j.RegisterAiService;
-
-@RegisterAiService
-@ApplicationScoped
-public interface ChatService {
-    @SystemMessage("You are a helpful assistant.")
-    String chat(@UserMessage String prompt);
-}
-----
-
-It will automatically send traces to Langfuse:
-
-image::trace-1.png[Trace Dashboard,2035,489]
-
-image::trace-2.png[Trace Details,1232,1080]
-
-=== Zero-Config with DevServices
-
-When <<devservices,DevServices>> is running, the OpenTelemetry integration works out of the box with no configuration at all. The Langfuse base URL, public key, and secret key are all provided automatically by DevServices, and the span processor uses those values to connect to the local Langfuse instance.
-
-=== Disabling the Integration
-
-To disable the automatic OpenTelemetry integration (for example, if you want to manage your own OTel exporters or send spans to a different backend):
-
-[source,properties]
-----
-quarkus.ai-telemetry.langfuse.otel.enabled=false
-----
-
-TIP: When `quarkus-opentelemetry` is not on the classpath, the integration is automatically skipped regardless of this setting.
-
-For the full list of OpenTelemetry configuration properties, see the <<extension-configuration-reference,Extension Configuration Reference>>.
-
-[[devservices]]
-== DevServices
-
-In dev and test mode, the extension automatically starts a complete Langfuse stack using https://www.testcontainers.org[Testcontainers]. This means you can start building and testing against Langfuse immediately with **zero configuration** - just add the extension and run:
-
-[source,bash]
-----
-mvn quarkus:dev
-----
-
-The DevServices stack includes:
-
-[cols="1,3",options="header"]
-|===
-| Service | Purpose
-
-| **Langfuse server**
-| The main Langfuse application with web UI and API
-
-| **PostgreSQL**
-| Primary database for Langfuse data
-
-| **ClickHouse**
-| Analytics database for high-performance queries
-
-| **Redis**
-| Cache and queue management
-
-| **MinIO**
-| S3-compatible object storage for media and blobs
-
-| **Worker**
-| Background job processing
-|===
-
-The extension automatically configures the `quarkus.ai-telemetry.langfuse.base-url`, `quarkus.ai-telemetry.langfuse.public-key`, and `quarkus.ai-telemetry.langfuse.secret-key` properties to point to the DevServices instance.
-
-=== Langfuse Server Version
-
-The Langfuse server and worker images are pinned to the Langfuse release whose OpenAPI specification the client is generated from, so the DevServices server always serves the API the extension was built against. The extension moves both images to newer Langfuse releases only after its build, including the integration tests, passes against them.
-
-To run a different Langfuse release, set one property. It applies to both the server and the worker, so they always stay on the same release:
-
-[source,properties]
-----
-quarkus.ai-telemetry.langfuse.devservices.langfuse.image-version=<version>
-----
-
-To use a custom image instead, set `quarkus.ai-telemetry.langfuse.devservices.langfuse.image-name` and/or `quarkus.ai-telemetry.langfuse.devservices.worker.image-name`. An explicit `image-name` takes precedence over `image-version` for that container.
-
-=== Container Sharing
-
-By default, DevServices containers are **shared** across multiple Quarkus applications running on the same machine. This is useful when developing microservices that all connect to the same Langfuse instance. Sharing uses label-based container discovery with the `quarkus-dev-service-langfuse` label.
-
-To disable sharing or use separate containers per application:
-
-[source,properties]
-----
-quarkus.ai-telemetry.langfuse.devservices.shared=false
-----
-
-DevServices can be customized under the `quarkus.ai-telemetry.langfuse.devservices` prefix. DevServices automatically creates an organization, project, and user for local development. Each infrastructure service (PostgreSQL, ClickHouse, Redis, MinIO, Worker) can also be customized with its own image name, credentials, and container environment variables. For a complete list of DevServices configuration properties, see the <<extension-configuration-reference,Extension Configuration Reference>>.
-
-== Dev UI
-
-When running in dev mode (`quarkus dev`), the extension adds a **Langfuse** card to the Quarkus Dev UI (available at http://localhost:8080/q/dev-ui). The card provides a direct link to the Langfuse web dashboard running in your DevServices container.
-
-image::langfuse-devui.png[Langfuse Dev UI card,322,346]
-
-From the Langfuse dashboard you can:
-
-* Browse and inspect **traces** and their nested spans/generations
-* Manage and version **prompts**
-* View **sessions** for multi-turn conversation tracking
-* Review **scores** and evaluation results
-* Create and run **datasets** for systematic testing
-* Monitor **cost, latency, and quality metrics**
-
-The default credentials for logging into the DevServices Langfuse UI are:
-
-* **Email:** `quarkus@quarkus.io`
-* **secret-key:** `quarkuslangfuse`
-
-== Debugging and Logging
-
-Enable request and response logging for troubleshooting:
-
-[source,properties]
-----
-quarkus.ai-telemetry.langfuse.log-requests=true
-quarkus.ai-telemetry.langfuse.log-responses=true
-quarkus.ai-telemetry.langfuse.pretty-print=true
-----
-
-This logs all HTTP requests and responses exchanged with the Langfuse server. Authorization headers are automatically masked in the logs for security.
-
-For OpenTelemetry span exports (`export-target=ALL`), failed batch exports are automatically logged at `WARN` level with the target URL and root cause/HTTP status, while full exception stack traces are logged at `DEBUG` level.
-
-[[extension-configuration-reference]]
-== Extension Configuration Reference
-
-include::includes/quarkus-ai-telemetry-langfuse.adoc[leveloffset=+1, opts=optional]
+To add support for another platform, follow xref:adding-a-provider.adoc[Adding a Provider].
