@@ -1,4 +1,4 @@
-package io.quarkiverse.langfuse.api.paging;
+package io.quarkiverse.aitelemetry.langfuse.api.paging;
 
 import java.util.OptionalInt;
 import java.util.stream.IntStream;
@@ -33,7 +33,7 @@ public sealed interface PageSelection permits AllPages, FromPage, SinglePage, Pa
 
     /**
      * Every page, from the first to the last, using the page size configured by
-     * {@code quarkus.langfuse.api.default-page-size}.
+     * {@code quarkus.ai-telemetry.langfuse.api.default-page-size}.
      *
      * @return the selection
      */

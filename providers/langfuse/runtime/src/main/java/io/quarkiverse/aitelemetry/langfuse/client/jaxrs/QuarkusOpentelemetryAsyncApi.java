@@ -1,4 +1,4 @@
-package io.quarkiverse.langfuse.client.jaxrs;
+package io.quarkiverse.aitelemetry.langfuse.client.jaxrs;
 
 import java.util.concurrent.CompletionStage;
 
@@ -8,13 +8,14 @@ import jakarta.ws.rs.Path;
 import jakarta.ws.rs.Produces;
 import jakarta.ws.rs.core.MediaType;
 
-import io.quarkiverse.langfuse.api.model.OpentelemetryExportTracesRequest;
-import io.quarkiverse.langfuse.api.opentelemetry.OpentelemetryApi.APIOpentelemetryExportTracesRequest;
+import io.quarkiverse.aitelemetry.langfuse.api.model.OpentelemetryExportTracesRequest;
+import io.quarkiverse.aitelemetry.langfuse.api.opentelemetry.OpentelemetryApi.APIOpentelemetryExportTracesRequest;
 
 /**
  * Langfuse Opentelemetry Async API
  */
-public interface QuarkusOpentelemetryAsyncApi extends io.quarkiverse.langfuse.api.opentelemetry.async.OpentelemetryApi {
+public interface QuarkusOpentelemetryAsyncApi
+        extends io.quarkiverse.aitelemetry.langfuse.api.opentelemetry.async.OpentelemetryApi {
 
     /**
      * OpenTelemetry Traces Ingestion Endpoint

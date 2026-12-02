@@ -1,4 +1,4 @@
-package io.quarkiverse.langfuse.it;
+package io.quarkiverse.aitelemetry.langfuse.it;
 
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.assertThatThrownBy;
@@ -13,10 +13,10 @@ import org.junit.jupiter.api.Order;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.TestMethodOrder;
 
-import io.quarkiverse.langfuse.api.LangfuseApi;
-import io.quarkiverse.langfuse.api.evaluationRules.EvaluationRulesApi.APIEvaluationRulesDeleteRequest;
-import io.quarkiverse.langfuse.api.evaluationRules.EvaluationRulesApi.APIEvaluationRulesGetRequest;
-import io.quarkiverse.langfuse.api.evaluationRules.EvaluationRulesApi.APIEvaluationRulesListRequest;
+import io.quarkiverse.aitelemetry.langfuse.api.LangfuseApi;
+import io.quarkiverse.aitelemetry.langfuse.api.evaluationRules.EvaluationRulesApi.APIEvaluationRulesDeleteRequest;
+import io.quarkiverse.aitelemetry.langfuse.api.evaluationRules.EvaluationRulesApi.APIEvaluationRulesGetRequest;
+import io.quarkiverse.aitelemetry.langfuse.api.evaluationRules.EvaluationRulesApi.APIEvaluationRulesListRequest;
 import io.quarkus.test.junit.QuarkusTest;
 
 /**

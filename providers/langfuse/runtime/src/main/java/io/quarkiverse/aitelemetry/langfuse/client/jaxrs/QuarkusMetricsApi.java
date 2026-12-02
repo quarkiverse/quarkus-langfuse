@@ -1,4 +1,4 @@
-package io.quarkiverse.langfuse.client.jaxrs;
+package io.quarkiverse.aitelemetry.langfuse.client.jaxrs;
 
 import jakarta.ws.rs.GET;
 import jakarta.ws.rs.Path;
@@ -6,12 +6,12 @@ import jakarta.ws.rs.Produces;
 import jakarta.ws.rs.QueryParam;
 import jakarta.ws.rs.core.MediaType;
 
-import io.quarkiverse.langfuse.api.model.MetricsV2Response;
+import io.quarkiverse.aitelemetry.langfuse.api.model.MetricsV2Response;
 
 /**
  * Langfuse Metrics API
  */
-public interface QuarkusMetricsApi extends io.quarkiverse.langfuse.api.metrics.MetricsApi {
+public interface QuarkusMetricsApi extends io.quarkiverse.aitelemetry.langfuse.api.metrics.MetricsApi {
 
     /**
      * Get metrics from the Langfuse project

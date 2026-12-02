@@ -1,4 +1,4 @@
-package io.quarkiverse.langfuse.it;
+package io.quarkiverse.aitelemetry.langfuse.it;
 
 import static org.assertj.core.api.Assertions.assertThat;
 
@@ -14,27 +14,27 @@ import org.junit.jupiter.api.Order;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.TestMethodOrder;
 
-import io.quarkiverse.langfuse.api.LangfuseApi;
-import io.quarkiverse.langfuse.api.annotationQueues.AnnotationQueuesApi.APIAnnotationQueuesCreateQueueAssignmentRequest;
-import io.quarkiverse.langfuse.api.annotationQueues.AnnotationQueuesApi.APIAnnotationQueuesCreateQueueItemRequest;
-import io.quarkiverse.langfuse.api.annotationQueues.AnnotationQueuesApi.APIAnnotationQueuesCreateQueueRequest;
-import io.quarkiverse.langfuse.api.annotationQueues.AnnotationQueuesApi.APIAnnotationQueuesDeleteQueueAssignmentRequest;
-import io.quarkiverse.langfuse.api.annotationQueues.AnnotationQueuesApi.APIAnnotationQueuesDeleteQueueItemRequest;
-import io.quarkiverse.langfuse.api.annotationQueues.AnnotationQueuesApi.APIAnnotationQueuesGetQueueItemRequest;
-import io.quarkiverse.langfuse.api.annotationQueues.AnnotationQueuesApi.APIAnnotationQueuesGetQueueRequest;
-import io.quarkiverse.langfuse.api.annotationQueues.AnnotationQueuesApi.APIAnnotationQueuesListQueueItemsRequest;
-import io.quarkiverse.langfuse.api.annotationQueues.AnnotationQueuesApi.APIAnnotationQueuesListQueuesRequest;
-import io.quarkiverse.langfuse.api.annotationQueues.AnnotationQueuesApi.APIAnnotationQueuesUpdateQueueItemRequest;
-import io.quarkiverse.langfuse.api.model.AnnotationQueue;
-import io.quarkiverse.langfuse.api.model.AnnotationQueueAssignmentRequest;
-import io.quarkiverse.langfuse.api.model.AnnotationQueueObjectType;
-import io.quarkiverse.langfuse.api.model.AnnotationQueueStatus;
-import io.quarkiverse.langfuse.api.model.CreateAnnotationQueueItemRequest;
-import io.quarkiverse.langfuse.api.model.CreateAnnotationQueueRequest;
-import io.quarkiverse.langfuse.api.model.CreateScoreConfigRequest;
-import io.quarkiverse.langfuse.api.model.ScoreConfigDataType;
-import io.quarkiverse.langfuse.api.model.UpdateAnnotationQueueItemRequest;
-import io.quarkiverse.langfuse.api.scoreConfigs.ScoreConfigsApi.APIScoreConfigsCreateRequest;
+import io.quarkiverse.aitelemetry.langfuse.api.LangfuseApi;
+import io.quarkiverse.aitelemetry.langfuse.api.annotationQueues.AnnotationQueuesApi.APIAnnotationQueuesCreateQueueAssignmentRequest;
+import io.quarkiverse.aitelemetry.langfuse.api.annotationQueues.AnnotationQueuesApi.APIAnnotationQueuesCreateQueueItemRequest;
+import io.quarkiverse.aitelemetry.langfuse.api.annotationQueues.AnnotationQueuesApi.APIAnnotationQueuesCreateQueueRequest;
+import io.quarkiverse.aitelemetry.langfuse.api.annotationQueues.AnnotationQueuesApi.APIAnnotationQueuesDeleteQueueAssignmentRequest;
+import io.quarkiverse.aitelemetry.langfuse.api.annotationQueues.AnnotationQueuesApi.APIAnnotationQueuesDeleteQueueItemRequest;
+import io.quarkiverse.aitelemetry.langfuse.api.annotationQueues.AnnotationQueuesApi.APIAnnotationQueuesGetQueueItemRequest;
+import io.quarkiverse.aitelemetry.langfuse.api.annotationQueues.AnnotationQueuesApi.APIAnnotationQueuesGetQueueRequest;
+import io.quarkiverse.aitelemetry.langfuse.api.annotationQueues.AnnotationQueuesApi.APIAnnotationQueuesListQueueItemsRequest;
+import io.quarkiverse.aitelemetry.langfuse.api.annotationQueues.AnnotationQueuesApi.APIAnnotationQueuesListQueuesRequest;
+import io.quarkiverse.aitelemetry.langfuse.api.annotationQueues.AnnotationQueuesApi.APIAnnotationQueuesUpdateQueueItemRequest;
+import io.quarkiverse.aitelemetry.langfuse.api.model.AnnotationQueue;
+import io.quarkiverse.aitelemetry.langfuse.api.model.AnnotationQueueAssignmentRequest;
+import io.quarkiverse.aitelemetry.langfuse.api.model.AnnotationQueueObjectType;
+import io.quarkiverse.aitelemetry.langfuse.api.model.AnnotationQueueStatus;
+import io.quarkiverse.aitelemetry.langfuse.api.model.CreateAnnotationQueueItemRequest;
+import io.quarkiverse.aitelemetry.langfuse.api.model.CreateAnnotationQueueRequest;
+import io.quarkiverse.aitelemetry.langfuse.api.model.CreateScoreConfigRequest;
+import io.quarkiverse.aitelemetry.langfuse.api.model.ScoreConfigDataType;
+import io.quarkiverse.aitelemetry.langfuse.api.model.UpdateAnnotationQueueItemRequest;
+import io.quarkiverse.aitelemetry.langfuse.api.scoreConfigs.ScoreConfigsApi.APIScoreConfigsCreateRequest;
 import io.quarkus.test.junit.QuarkusTest;
 
 @TestMethodOrder(MethodOrderer.OrderAnnotation.class)

@@ -7,30 +7,28 @@
 		<artifactId>quarkiverse-parent</artifactId>
 		<version>26</version>
 	</parent>
-	<groupId>io.quarkiverse.langfuse</groupId>
-	<artifactId>quarkus-langfuse-parent</artifactId>
+	<groupId>io.quarkiverse.aitelemetry</groupId>
+	<artifactId>quarkus-ai-telemetry-parent</artifactId>
 	<version>999-SNAPSHOT</version>
 	<packaging>pom</packaging>
-	<name>Quarkus Langfuse - Parent</name>
+	<name>Quarkus AI Telemetry - Parent</name>
 
 	<modules>
-		<module>langfuse-client</module>
-		<module>langfuse-testcontainers</module>
-		<module>deployment</module>
-		<module>runtime</module>
+		<module>bom</module>
+		<module>providers</module>
 		<module>integration-tests</module>
 	</modules>
 
 	<scm>
-		<connection>scm:git:git@github.com:quarkiverse/quarkus-langfuse.git</connection>
-		<developerConnection>scm:git:git@github.com:quarkiverse/quarkus-langfuse.git</developerConnection>
-		<url>https://github.com/quarkiverse/quarkus-langfuse</url>
+		<connection>scm:git:git@github.com:quarkiverse/quarkus-ai-telemetry.git</connection>
+		<developerConnection>scm:git:git@github.com:quarkiverse/quarkus-ai-telemetry.git</developerConnection>
+		<url>https://github.com/quarkiverse/quarkus-ai-telemetry</url>
 	  <tag>HEAD</tag>
   </scm>
 
 	<issueManagement>
 		<system>GitHub</system>
-		<url>https://github.com/quarkiverse/quarkus-langfuse/issues/</url>
+		<url>https://github.com/quarkiverse/quarkus-ai-telemetry/issues/</url>
 	</issueManagement>
 
 	<properties>

@@ -1,4 +1,4 @@
-package io.quarkiverse.langfuse.deployment.api;
+package io.quarkiverse.aitelemetry.langfuse.deployment.api;
 
 import static com.github.tomakehurst.wiremock.client.WireMock.okJson;
 import static com.github.tomakehurst.wiremock.client.WireMock.put;

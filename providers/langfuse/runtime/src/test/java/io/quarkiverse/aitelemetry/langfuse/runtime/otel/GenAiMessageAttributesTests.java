@@ -1,4 +1,4 @@
-package io.quarkiverse.langfuse.runtime.otel;
+package io.quarkiverse.aitelemetry.langfuse.runtime.otel;
 
 import static org.assertj.core.api.Assertions.assertThat;
 

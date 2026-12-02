@@ -1,9 +1,9 @@
-package io.quarkiverse.langfuse.api.cursor;
+package io.quarkiverse.aitelemetry.langfuse.api.cursor;
 
 import java.util.List;
 import java.util.Optional;
 
-import io.quarkiverse.langfuse.api.paging.PagedResult;
+import io.quarkiverse.aitelemetry.langfuse.api.paging.PagedResult;
 
 /**
  * A single batch of results from a cursor-addressed collection, together with the cursor needed to

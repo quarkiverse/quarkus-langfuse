@@ -1,4 +1,4 @@
-package io.quarkiverse.langfuse.api;
+package io.quarkiverse.aitelemetry.langfuse.api;
 
 import java.util.Collection;
 import java.util.List;
@@ -7,19 +7,19 @@ import java.util.Optional;
 import java.util.Set;
 import java.util.stream.Collectors;
 
-import io.quarkiverse.langfuse.api.cursor.Cursor;
-import io.quarkiverse.langfuse.api.cursor.CursorResult;
-import io.quarkiverse.langfuse.api.deletion.DeletionResult;
-import io.quarkiverse.langfuse.api.model.CreateScoreRequest;
-import io.quarkiverse.langfuse.api.model.CreateScoresResponse;
-import io.quarkiverse.langfuse.api.model.GetScoresV3Meta;
-import io.quarkiverse.langfuse.api.model.ScoreV3;
-import io.quarkiverse.langfuse.api.scores.ScoresApi;
-import io.quarkiverse.langfuse.api.scores.ScoresApi.APIScoresCreateRequest;
-import io.quarkiverse.langfuse.api.scores.ScoresApi.APIScoresDeleteRequest;
-import io.quarkiverse.langfuse.api.scores.ScoresApi.APIScoresGetManyRequest;
-import io.quarkiverse.langfuse.config.LangfuseConfig;
-import io.quarkiverse.langfuse.util.ValidationUtils;
+import io.quarkiverse.aitelemetry.langfuse.api.cursor.Cursor;
+import io.quarkiverse.aitelemetry.langfuse.api.cursor.CursorResult;
+import io.quarkiverse.aitelemetry.langfuse.api.deletion.DeletionResult;
+import io.quarkiverse.aitelemetry.langfuse.api.model.CreateScoreRequest;
+import io.quarkiverse.aitelemetry.langfuse.api.model.CreateScoresResponse;
+import io.quarkiverse.aitelemetry.langfuse.api.model.GetScoresV3Meta;
+import io.quarkiverse.aitelemetry.langfuse.api.model.ScoreV3;
+import io.quarkiverse.aitelemetry.langfuse.api.scores.ScoresApi;
+import io.quarkiverse.aitelemetry.langfuse.api.scores.ScoresApi.APIScoresCreateRequest;
+import io.quarkiverse.aitelemetry.langfuse.api.scores.ScoresApi.APIScoresDeleteRequest;
+import io.quarkiverse.aitelemetry.langfuse.api.scores.ScoresApi.APIScoresGetManyRequest;
+import io.quarkiverse.aitelemetry.langfuse.config.LangfuseConfig;
+import io.quarkiverse.aitelemetry.langfuse.util.ValidationUtils;
 
 // A single generated API backs all three operations, even though Langfuse does not version them
 // alike: the listing is v3, the create and the delete are unversioned.
@@ -87,7 +87,7 @@ final class DefaultScoreOperations extends AbstractCursorOperations<ScoreV3> imp
     // to match the generated one.
     //
     // Langfuse caps limit at 100 and answers HTTP 400 above it. The cursor's limit comes from
-    // quarkus.langfuse.api.default-batch-size, which defaults to 50; a caller raising it past 100 gets
+    // quarkus.ai-telemetry.langfuse.api.default-batch-size, which defaults to 50; a caller raising it past 100 gets
     // that 400 rather than a silently clamped request.
     private static APIScoresGetManyRequest request(Cursor cursor, ScoreFilter filter) {
         var builder = APIScoresGetManyRequest.newBuilder()

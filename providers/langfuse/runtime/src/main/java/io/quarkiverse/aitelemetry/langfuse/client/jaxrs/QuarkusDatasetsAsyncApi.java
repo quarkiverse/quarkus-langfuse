@@ -1,4 +1,4 @@
-package io.quarkiverse.langfuse.client.jaxrs;
+package io.quarkiverse.aitelemetry.langfuse.client.jaxrs;
 
 import java.util.concurrent.CompletionStage;
 
@@ -11,17 +11,17 @@ import jakarta.ws.rs.Produces;
 import jakarta.ws.rs.QueryParam;
 import jakarta.ws.rs.core.MediaType;
 
-import io.quarkiverse.langfuse.api.datasets.DatasetsApi.APIDatasetsCreateRequest;
-import io.quarkiverse.langfuse.api.datasets.DatasetsApi.APIDatasetsGetRequest;
-import io.quarkiverse.langfuse.api.datasets.DatasetsApi.APIDatasetsListRequest;
-import io.quarkiverse.langfuse.api.model.CreateDatasetRequest;
-import io.quarkiverse.langfuse.api.model.Dataset;
-import io.quarkiverse.langfuse.api.model.PaginatedDatasets;
+import io.quarkiverse.aitelemetry.langfuse.api.datasets.DatasetsApi.APIDatasetsCreateRequest;
+import io.quarkiverse.aitelemetry.langfuse.api.datasets.DatasetsApi.APIDatasetsGetRequest;
+import io.quarkiverse.aitelemetry.langfuse.api.datasets.DatasetsApi.APIDatasetsListRequest;
+import io.quarkiverse.aitelemetry.langfuse.api.model.CreateDatasetRequest;
+import io.quarkiverse.aitelemetry.langfuse.api.model.Dataset;
+import io.quarkiverse.aitelemetry.langfuse.api.model.PaginatedDatasets;
 
 /**
  * Langfuse Datasets Async API
  */
-public interface QuarkusDatasetsAsyncApi extends io.quarkiverse.langfuse.api.datasets.async.DatasetsApi {
+public interface QuarkusDatasetsAsyncApi extends io.quarkiverse.aitelemetry.langfuse.api.datasets.async.DatasetsApi {
 
     /**
      * Create a dataset

@@ -1,4 +1,4 @@
-package io.quarkiverse.langfuse.api.cursor;
+package io.quarkiverse.aitelemetry.langfuse.api.cursor;
 
 import java.util.Optional;
 import java.util.OptionalInt;

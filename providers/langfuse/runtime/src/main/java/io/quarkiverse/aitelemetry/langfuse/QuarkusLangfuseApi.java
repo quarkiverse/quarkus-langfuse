@@ -1,38 +1,38 @@
-package io.quarkiverse.langfuse;
+package io.quarkiverse.aitelemetry.langfuse;
 
 import java.time.Duration;
 
-import io.quarkiverse.langfuse.api.LangfuseApi;
-import io.quarkiverse.langfuse.api.annotationQueues.AnnotationQueuesApi;
-import io.quarkiverse.langfuse.api.blobStorageIntegrations.BlobStorageIntegrationsApi;
-import io.quarkiverse.langfuse.api.comments.CommentsApi;
-import io.quarkiverse.langfuse.api.datasetItems.DatasetItemsApi;
-import io.quarkiverse.langfuse.api.datasets.DatasetsApi;
-import io.quarkiverse.langfuse.api.evaluationRules.EvaluationRulesApi;
-import io.quarkiverse.langfuse.api.evaluators.EvaluatorsApi;
-import io.quarkiverse.langfuse.api.experiments.ExperimentsApi;
-import io.quarkiverse.langfuse.api.feedback.FeedbackApi;
-import io.quarkiverse.langfuse.api.health.HealthApi;
-import io.quarkiverse.langfuse.api.llmConnections.LlmConnectionsApi;
-import io.quarkiverse.langfuse.api.media.MediaApi;
-import io.quarkiverse.langfuse.api.metrics.MetricsApi;
-import io.quarkiverse.langfuse.api.models.ModelsApi;
-import io.quarkiverse.langfuse.api.observations.ObservationsApi;
-import io.quarkiverse.langfuse.api.opentelemetry.OpentelemetryApi;
-import io.quarkiverse.langfuse.api.organizations.OrganizationsApi;
-import io.quarkiverse.langfuse.api.projects.ProjectsApi;
-import io.quarkiverse.langfuse.api.promptVersion.PromptVersionApi;
-import io.quarkiverse.langfuse.api.prompts.PromptsApi;
-import io.quarkiverse.langfuse.api.scim.ScimApi;
-import io.quarkiverse.langfuse.api.scoreConfigs.ScoreConfigsApi;
-import io.quarkiverse.langfuse.api.scores.ScoresApi;
-import io.quarkiverse.langfuse.api.skills.SkillsApi;
-import io.quarkiverse.langfuse.api.trace.TraceApi;
-import io.quarkiverse.langfuse.api.unstableDashboardWidgets.UnstableDashboardWidgetsApi;
-import io.quarkiverse.langfuse.api.unstableDashboards.UnstableDashboardsApi;
-import io.quarkiverse.langfuse.client.QuarkusLangfuseAsyncClient;
-import io.quarkiverse.langfuse.client.QuarkusLangfuseClient;
-import io.quarkiverse.langfuse.config.LangfuseConfig;
+import io.quarkiverse.aitelemetry.langfuse.api.LangfuseApi;
+import io.quarkiverse.aitelemetry.langfuse.api.annotationQueues.AnnotationQueuesApi;
+import io.quarkiverse.aitelemetry.langfuse.api.blobStorageIntegrations.BlobStorageIntegrationsApi;
+import io.quarkiverse.aitelemetry.langfuse.api.comments.CommentsApi;
+import io.quarkiverse.aitelemetry.langfuse.api.datasetItems.DatasetItemsApi;
+import io.quarkiverse.aitelemetry.langfuse.api.datasets.DatasetsApi;
+import io.quarkiverse.aitelemetry.langfuse.api.evaluationRules.EvaluationRulesApi;
+import io.quarkiverse.aitelemetry.langfuse.api.evaluators.EvaluatorsApi;
+import io.quarkiverse.aitelemetry.langfuse.api.experiments.ExperimentsApi;
+import io.quarkiverse.aitelemetry.langfuse.api.feedback.FeedbackApi;
+import io.quarkiverse.aitelemetry.langfuse.api.health.HealthApi;
+import io.quarkiverse.aitelemetry.langfuse.api.llmConnections.LlmConnectionsApi;
+import io.quarkiverse.aitelemetry.langfuse.api.media.MediaApi;
+import io.quarkiverse.aitelemetry.langfuse.api.metrics.MetricsApi;
+import io.quarkiverse.aitelemetry.langfuse.api.models.ModelsApi;
+import io.quarkiverse.aitelemetry.langfuse.api.observations.ObservationsApi;
+import io.quarkiverse.aitelemetry.langfuse.api.opentelemetry.OpentelemetryApi;
+import io.quarkiverse.aitelemetry.langfuse.api.organizations.OrganizationsApi;
+import io.quarkiverse.aitelemetry.langfuse.api.projects.ProjectsApi;
+import io.quarkiverse.aitelemetry.langfuse.api.promptVersion.PromptVersionApi;
+import io.quarkiverse.aitelemetry.langfuse.api.prompts.PromptsApi;
+import io.quarkiverse.aitelemetry.langfuse.api.scim.ScimApi;
+import io.quarkiverse.aitelemetry.langfuse.api.scoreConfigs.ScoreConfigsApi;
+import io.quarkiverse.aitelemetry.langfuse.api.scores.ScoresApi;
+import io.quarkiverse.aitelemetry.langfuse.api.skills.SkillsApi;
+import io.quarkiverse.aitelemetry.langfuse.api.trace.TraceApi;
+import io.quarkiverse.aitelemetry.langfuse.api.unstableDashboardWidgets.UnstableDashboardWidgetsApi;
+import io.quarkiverse.aitelemetry.langfuse.api.unstableDashboards.UnstableDashboardsApi;
+import io.quarkiverse.aitelemetry.langfuse.client.QuarkusLangfuseAsyncClient;
+import io.quarkiverse.aitelemetry.langfuse.client.QuarkusLangfuseClient;
+import io.quarkiverse.aitelemetry.langfuse.config.LangfuseConfig;
 
 public class QuarkusLangfuseApi implements LangfuseApi {
     private final QuarkusLangfuseClient client;
@@ -55,7 +55,7 @@ public class QuarkusLangfuseApi implements LangfuseApi {
     }
 
     @Override
-    public io.quarkiverse.langfuse.api.health.async.HealthApi asyncHealth() {
+    public io.quarkiverse.aitelemetry.langfuse.api.health.async.HealthApi asyncHealth() {
         return this.asyncClient;
     }
 
@@ -65,7 +65,7 @@ public class QuarkusLangfuseApi implements LangfuseApi {
     }
 
     @Override
-    public io.quarkiverse.langfuse.api.annotationQueues.async.AnnotationQueuesApi asyncAnnotationQueues() {
+    public io.quarkiverse.aitelemetry.langfuse.api.annotationQueues.async.AnnotationQueuesApi asyncAnnotationQueues() {
         return this.asyncClient;
     }
 
@@ -75,7 +75,7 @@ public class QuarkusLangfuseApi implements LangfuseApi {
     }
 
     @Override
-    public io.quarkiverse.langfuse.api.blobStorageIntegrations.async.BlobStorageIntegrationsApi asyncBlobStorageIntegrations() {
+    public io.quarkiverse.aitelemetry.langfuse.api.blobStorageIntegrations.async.BlobStorageIntegrationsApi asyncBlobStorageIntegrations() {
         return this.asyncClient;
     }
 
@@ -85,7 +85,7 @@ public class QuarkusLangfuseApi implements LangfuseApi {
     }
 
     @Override
-    public io.quarkiverse.langfuse.api.comments.async.CommentsApi asyncComments() {
+    public io.quarkiverse.aitelemetry.langfuse.api.comments.async.CommentsApi asyncComments() {
         return this.asyncClient;
     }
 
@@ -95,7 +95,7 @@ public class QuarkusLangfuseApi implements LangfuseApi {
     }
 
     @Override
-    public io.quarkiverse.langfuse.api.datasetItems.async.DatasetItemsApi asyncDatasetItems() {
+    public io.quarkiverse.aitelemetry.langfuse.api.datasetItems.async.DatasetItemsApi asyncDatasetItems() {
         return this.asyncClient;
     }
 
@@ -105,7 +105,7 @@ public class QuarkusLangfuseApi implements LangfuseApi {
     }
 
     @Override
-    public io.quarkiverse.langfuse.api.datasets.async.DatasetsApi asyncDatasets() {
+    public io.quarkiverse.aitelemetry.langfuse.api.datasets.async.DatasetsApi asyncDatasets() {
         return this.asyncClient;
     }
 
@@ -115,7 +115,7 @@ public class QuarkusLangfuseApi implements LangfuseApi {
     }
 
     @Override
-    public io.quarkiverse.langfuse.api.evaluationRules.async.EvaluationRulesApi asyncEvaluationRules() {
+    public io.quarkiverse.aitelemetry.langfuse.api.evaluationRules.async.EvaluationRulesApi asyncEvaluationRules() {
         return this.asyncClient;
     }
 
@@ -125,7 +125,7 @@ public class QuarkusLangfuseApi implements LangfuseApi {
     }
 
     @Override
-    public io.quarkiverse.langfuse.api.evaluators.async.EvaluatorsApi asyncEvaluators() {
+    public io.quarkiverse.aitelemetry.langfuse.api.evaluators.async.EvaluatorsApi asyncEvaluators() {
         return this.asyncClient;
     }
 
@@ -135,7 +135,7 @@ public class QuarkusLangfuseApi implements LangfuseApi {
     }
 
     @Override
-    public io.quarkiverse.langfuse.api.experiments.async.ExperimentsApi asyncExperiments() {
+    public io.quarkiverse.aitelemetry.langfuse.api.experiments.async.ExperimentsApi asyncExperiments() {
         return this.asyncClient;
     }
 
@@ -145,7 +145,7 @@ public class QuarkusLangfuseApi implements LangfuseApi {
     }
 
     @Override
-    public io.quarkiverse.langfuse.api.feedback.async.FeedbackApi asyncFeedback() {
+    public io.quarkiverse.aitelemetry.langfuse.api.feedback.async.FeedbackApi asyncFeedback() {
         return this.asyncClient;
     }
 
@@ -155,7 +155,7 @@ public class QuarkusLangfuseApi implements LangfuseApi {
     }
 
     @Override
-    public io.quarkiverse.langfuse.api.llmConnections.async.LlmConnectionsApi asyncLlmConnections() {
+    public io.quarkiverse.aitelemetry.langfuse.api.llmConnections.async.LlmConnectionsApi asyncLlmConnections() {
         return this.asyncClient;
     }
 
@@ -165,7 +165,7 @@ public class QuarkusLangfuseApi implements LangfuseApi {
     }
 
     @Override
-    public io.quarkiverse.langfuse.api.media.async.MediaApi asyncMedia() {
+    public io.quarkiverse.aitelemetry.langfuse.api.media.async.MediaApi asyncMedia() {
         return this.asyncClient;
     }
 
@@ -175,7 +175,7 @@ public class QuarkusLangfuseApi implements LangfuseApi {
     }
 
     @Override
-    public io.quarkiverse.langfuse.api.metrics.async.MetricsApi asyncMetrics() {
+    public io.quarkiverse.aitelemetry.langfuse.api.metrics.async.MetricsApi asyncMetrics() {
         return this.asyncClient;
     }
 
@@ -185,7 +185,7 @@ public class QuarkusLangfuseApi implements LangfuseApi {
     }
 
     @Override
-    public io.quarkiverse.langfuse.api.models.async.ModelsApi asyncModels() {
+    public io.quarkiverse.aitelemetry.langfuse.api.models.async.ModelsApi asyncModels() {
         return this.asyncClient;
     }
 
@@ -195,7 +195,7 @@ public class QuarkusLangfuseApi implements LangfuseApi {
     }
 
     @Override
-    public io.quarkiverse.langfuse.api.observations.async.ObservationsApi asyncObservations() {
+    public io.quarkiverse.aitelemetry.langfuse.api.observations.async.ObservationsApi asyncObservations() {
         return this.asyncClient;
     }
 
@@ -205,7 +205,7 @@ public class QuarkusLangfuseApi implements LangfuseApi {
     }
 
     @Override
-    public io.quarkiverse.langfuse.api.opentelemetry.async.OpentelemetryApi asyncOpentelemetry() {
+    public io.quarkiverse.aitelemetry.langfuse.api.opentelemetry.async.OpentelemetryApi asyncOpentelemetry() {
         return this.asyncClient;
     }
 
@@ -215,7 +215,7 @@ public class QuarkusLangfuseApi implements LangfuseApi {
     }
 
     @Override
-    public io.quarkiverse.langfuse.api.organizations.async.OrganizationsApi asyncOrganizations() {
+    public io.quarkiverse.aitelemetry.langfuse.api.organizations.async.OrganizationsApi asyncOrganizations() {
         return this.asyncClient;
     }
 
@@ -225,7 +225,7 @@ public class QuarkusLangfuseApi implements LangfuseApi {
     }
 
     @Override
-    public io.quarkiverse.langfuse.api.projects.async.ProjectsApi asyncProjects() {
+    public io.quarkiverse.aitelemetry.langfuse.api.projects.async.ProjectsApi asyncProjects() {
         return this.asyncClient;
     }
 
@@ -235,7 +235,7 @@ public class QuarkusLangfuseApi implements LangfuseApi {
     }
 
     @Override
-    public io.quarkiverse.langfuse.api.promptVersion.async.PromptVersionApi asyncPromptVersion() {
+    public io.quarkiverse.aitelemetry.langfuse.api.promptVersion.async.PromptVersionApi asyncPromptVersion() {
         return this.asyncClient;
     }
 
@@ -245,7 +245,7 @@ public class QuarkusLangfuseApi implements LangfuseApi {
     }
 
     @Override
-    public io.quarkiverse.langfuse.api.prompts.async.PromptsApi asyncPrompts() {
+    public io.quarkiverse.aitelemetry.langfuse.api.prompts.async.PromptsApi asyncPrompts() {
         return this.asyncClient;
     }
 
@@ -255,7 +255,7 @@ public class QuarkusLangfuseApi implements LangfuseApi {
     }
 
     @Override
-    public io.quarkiverse.langfuse.api.scim.async.ScimApi asyncScim() {
+    public io.quarkiverse.aitelemetry.langfuse.api.scim.async.ScimApi asyncScim() {
         return this.asyncClient;
     }
 
@@ -265,7 +265,7 @@ public class QuarkusLangfuseApi implements LangfuseApi {
     }
 
     @Override
-    public io.quarkiverse.langfuse.api.scoreConfigs.async.ScoreConfigsApi asyncScoreConfigs() {
+    public io.quarkiverse.aitelemetry.langfuse.api.scoreConfigs.async.ScoreConfigsApi asyncScoreConfigs() {
         return this.asyncClient;
     }
 
@@ -275,7 +275,7 @@ public class QuarkusLangfuseApi implements LangfuseApi {
     }
 
     @Override
-    public io.quarkiverse.langfuse.api.scores.async.ScoresApi asyncScores() {
+    public io.quarkiverse.aitelemetry.langfuse.api.scores.async.ScoresApi asyncScores() {
         return this.asyncClient;
     }
 
@@ -285,7 +285,7 @@ public class QuarkusLangfuseApi implements LangfuseApi {
     }
 
     @Override
-    public io.quarkiverse.langfuse.api.skills.async.SkillsApi asyncSkills() {
+    public io.quarkiverse.aitelemetry.langfuse.api.skills.async.SkillsApi asyncSkills() {
         return this.asyncClient;
     }
 
@@ -295,7 +295,7 @@ public class QuarkusLangfuseApi implements LangfuseApi {
     }
 
     @Override
-    public io.quarkiverse.langfuse.api.trace.async.TraceApi asyncTrace() {
+    public io.quarkiverse.aitelemetry.langfuse.api.trace.async.TraceApi asyncTrace() {
         return this.asyncClient;
     }
 
@@ -305,7 +305,7 @@ public class QuarkusLangfuseApi implements LangfuseApi {
     }
 
     @Override
-    public io.quarkiverse.langfuse.api.unstableDashboardWidgets.async.UnstableDashboardWidgetsApi asyncUnstableDashboardWidgets() {
+    public io.quarkiverse.aitelemetry.langfuse.api.unstableDashboardWidgets.async.UnstableDashboardWidgetsApi asyncUnstableDashboardWidgets() {
         return this.asyncClient;
     }
 
@@ -315,7 +315,7 @@ public class QuarkusLangfuseApi implements LangfuseApi {
     }
 
     @Override
-    public io.quarkiverse.langfuse.api.unstableDashboards.async.UnstableDashboardsApi asyncUnstableDashboards() {
+    public io.quarkiverse.aitelemetry.langfuse.api.unstableDashboards.async.UnstableDashboardsApi asyncUnstableDashboards() {
         return this.asyncClient;
     }
 

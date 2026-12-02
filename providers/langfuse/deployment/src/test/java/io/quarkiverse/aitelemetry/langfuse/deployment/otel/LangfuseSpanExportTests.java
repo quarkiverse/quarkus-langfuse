@@ -1,4 +1,4 @@
-package io.quarkiverse.langfuse.deployment.otel;
+package io.quarkiverse.aitelemetry.langfuse.deployment.otel;
 
 import static com.github.tomakehurst.wiremock.client.WireMock.equalTo;
 import static com.github.tomakehurst.wiremock.client.WireMock.postRequestedFor;
@@ -21,10 +21,10 @@ import org.junit.jupiter.api.extension.RegisterExtension;
 
 import io.opentelemetry.api.trace.Tracer;
 import io.opentelemetry.semconv.incubating.GenAiIncubatingAttributes;
-import io.quarkiverse.langfuse.config.LangfuseConfig;
-import io.quarkiverse.langfuse.config.LangfuseOtelConfig.ProxyOptionsConfig;
-import io.quarkiverse.langfuse.deployment.WiremockAware;
-import io.quarkiverse.langfuse.runtime.otel.LangfuseSpanProcessor;
+import io.quarkiverse.aitelemetry.langfuse.config.LangfuseConfig;
+import io.quarkiverse.aitelemetry.langfuse.config.LangfuseOtelConfig.ProxyOptionsConfig;
+import io.quarkiverse.aitelemetry.langfuse.deployment.WiremockAware;
+import io.quarkiverse.aitelemetry.langfuse.runtime.otel.LangfuseSpanProcessor;
 import io.quarkus.test.QuarkusExtensionTest;
 
 /**
@@ -41,7 +41,7 @@ class LangfuseSpanExportTests extends WiremockAware {
     @RegisterExtension
     static final QuarkusExtensionTest extensionTest = new QuarkusExtensionTest()
             .setArchiveProducer(() -> ShrinkWrap.create(JavaArchive.class))
-            .overrideConfigKey("quarkus.langfuse.devservices.enabled", "false")
+            .overrideConfigKey("quarkus.ai-telemetry.langfuse.devservices.enabled", "false")
             .overrideRuntimeConfigKey(LangfuseConfig.BASE_URL_KEY, wiremockUrlForConfig())
             .overrideRuntimeConfigKey(LangfuseConfig.PUBLIC_KEY, PUBLIC_KEY)
             .overrideRuntimeConfigKey(LangfuseConfig.SECRET_KEY, SECRET_KEY)

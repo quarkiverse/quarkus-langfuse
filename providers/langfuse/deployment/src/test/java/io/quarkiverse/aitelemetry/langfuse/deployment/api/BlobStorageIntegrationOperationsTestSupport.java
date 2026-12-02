@@ -1,4 +1,4 @@
-package io.quarkiverse.langfuse.deployment.api;
+package io.quarkiverse.aitelemetry.langfuse.deployment.api;
 
 import static com.github.tomakehurst.wiremock.client.WireMock.aResponse;
 import static com.github.tomakehurst.wiremock.client.WireMock.delete;
@@ -15,7 +15,7 @@ import java.util.stream.IntStream;
 import com.github.tomakehurst.wiremock.client.ResponseDefinitionBuilder;
 import com.github.tomakehurst.wiremock.client.WireMock;
 
-import io.quarkiverse.langfuse.deployment.WiremockAware;
+import io.quarkiverse.aitelemetry.langfuse.deployment.WiremockAware;
 
 /**
  * Serves a fake {@code /api/public/integrations/blob-storage} collection.

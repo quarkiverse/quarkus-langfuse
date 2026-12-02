@@ -1,4 +1,4 @@
-package io.quarkiverse.langfuse.api.deletion;
+package io.quarkiverse.aitelemetry.langfuse.api.deletion;
 
 import java.util.Collection;
 import java.util.Collections;
@@ -6,7 +6,7 @@ import java.util.LinkedHashMap;
 import java.util.Map;
 import java.util.Optional;
 
-import io.quarkiverse.langfuse.util.ValidationUtils;
+import io.quarkiverse.aitelemetry.langfuse.util.ValidationUtils;
 
 record DefaultDeletionResult(Map<String, DeletionOutcome> outcomes) implements DeletionResult {
 

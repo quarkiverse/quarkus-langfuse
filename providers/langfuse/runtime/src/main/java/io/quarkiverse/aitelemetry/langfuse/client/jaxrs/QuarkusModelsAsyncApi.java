@@ -1,4 +1,4 @@
-package io.quarkiverse.langfuse.client.jaxrs;
+package io.quarkiverse.aitelemetry.langfuse.client.jaxrs;
 
 import java.util.concurrent.CompletionStage;
 
@@ -13,19 +13,19 @@ import jakarta.ws.rs.Produces;
 import jakarta.ws.rs.QueryParam;
 import jakarta.ws.rs.core.MediaType;
 
-import io.quarkiverse.langfuse.api.model.CreateModelRequest;
-import io.quarkiverse.langfuse.api.model.Model;
-import io.quarkiverse.langfuse.api.model.PaginatedModels;
-import io.quarkiverse.langfuse.api.models.ModelsApi.APIModelsCreateRequest;
-import io.quarkiverse.langfuse.api.models.ModelsApi.APIModelsDeleteRequest;
-import io.quarkiverse.langfuse.api.models.ModelsApi.APIModelsGetRequest;
-import io.quarkiverse.langfuse.api.models.ModelsApi.APIModelsListRequest;
-import io.quarkiverse.langfuse.api.models.ModelsApi.APIModelsUpsertRequest;
+import io.quarkiverse.aitelemetry.langfuse.api.model.CreateModelRequest;
+import io.quarkiverse.aitelemetry.langfuse.api.model.Model;
+import io.quarkiverse.aitelemetry.langfuse.api.model.PaginatedModels;
+import io.quarkiverse.aitelemetry.langfuse.api.models.ModelsApi.APIModelsCreateRequest;
+import io.quarkiverse.aitelemetry.langfuse.api.models.ModelsApi.APIModelsDeleteRequest;
+import io.quarkiverse.aitelemetry.langfuse.api.models.ModelsApi.APIModelsGetRequest;
+import io.quarkiverse.aitelemetry.langfuse.api.models.ModelsApi.APIModelsListRequest;
+import io.quarkiverse.aitelemetry.langfuse.api.models.ModelsApi.APIModelsUpsertRequest;
 
 /**
  * Langfuse Models Async API
  */
-public interface QuarkusModelsAsyncApi extends io.quarkiverse.langfuse.api.models.async.ModelsApi {
+public interface QuarkusModelsAsyncApi extends io.quarkiverse.aitelemetry.langfuse.api.models.async.ModelsApi {
 
     /**
      * Create a model

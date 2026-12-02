@@ -1,10 +1,10 @@
-package io.quarkiverse.langfuse.deployment.devservices.config;
+package io.quarkiverse.aitelemetry.langfuse.deployment.devservices.config;
 
 import java.time.Duration;
 import java.util.Map;
 import java.util.Optional;
 
-import io.quarkiverse.langfuse.testcontainers.config.LangfuseConfig;
+import io.quarkiverse.aitelemetry.langfuse.testcontainers.config.LangfuseConfig;
 import io.quarkus.runtime.annotations.ConfigGroup;
 import io.smallrye.config.WithDefault;
 
@@ -15,7 +15,7 @@ public interface LangfuseServerDevServicesConfig {
      * <p>
      * Both containers must run the same release, so this is the only property needed to move them.
      * It is used by the default value of {@code image-name} here and of
-     * {@code quarkus.langfuse.devservices.worker.image-name}. Setting either {@code image-name}
+     * {@code quarkus.ai-telemetry.langfuse.devservices.worker.image-name}. Setting either {@code image-name}
      * explicitly takes precedence over this property for that container.
      * <p>
      * The default is the release whose OpenAPI specification the client was generated from.
@@ -28,7 +28,7 @@ public interface LangfuseServerDevServicesConfig {
      * <p>
      * Defaults to the official image at the release set by {@code image-version}.
      */
-    @WithDefault(LangfuseConfig.IMAGE_REPOSITORY + ":${quarkus.langfuse.devservices.langfuse.image-version}")
+    @WithDefault(LangfuseConfig.IMAGE_REPOSITORY + ":${quarkus.ai-telemetry.langfuse.devservices.langfuse.image-version}")
     String imageName();
 
     /**

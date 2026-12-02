@@ -1,6 +1,6 @@
-package io.quarkiverse.langfuse.deployment.devservices.config;
+package io.quarkiverse.aitelemetry.langfuse.deployment.devservices.config;
 
-import io.quarkiverse.langfuse.testcontainers.config.LangfuseContainerConfig;
+import io.quarkiverse.aitelemetry.langfuse.testcontainers.config.LangfuseContainerConfig;
 import io.quarkus.runtime.annotations.ConfigGroup;
 import io.smallrye.config.WithDefault;
 

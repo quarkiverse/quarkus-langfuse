@@ -1,4 +1,4 @@
-package io.quarkiverse.langfuse.runtime.otel;
+package io.quarkiverse.aitelemetry.langfuse.runtime.otel;
 
 import java.net.URI;
 import java.util.Collection;

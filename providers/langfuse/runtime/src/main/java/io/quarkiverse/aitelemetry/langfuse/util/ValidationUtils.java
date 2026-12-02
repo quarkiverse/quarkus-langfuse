@@ -1,4 +1,4 @@
-package io.quarkiverse.langfuse.util;
+package io.quarkiverse.aitelemetry.langfuse.util;
 
 /**
  * Utility class for validating method arguments.

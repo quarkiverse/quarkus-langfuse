@@ -1,4 +1,4 @@
-package io.quarkiverse.langfuse.deployment;
+package io.quarkiverse.aitelemetry.langfuse.deployment;
 
 import static com.github.tomakehurst.wiremock.client.WireMock.equalTo;
 import static com.github.tomakehurst.wiremock.client.WireMock.get;
@@ -15,18 +15,18 @@ import org.jboss.shrinkwrap.api.spec.JavaArchive;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.RegisterExtension;
 
-import io.quarkiverse.langfuse.api.LangfuseApi;
-import io.quarkiverse.langfuse.api.model.HealthResponse;
-import io.quarkiverse.langfuse.config.LangfuseConfig;
+import io.quarkiverse.aitelemetry.langfuse.api.LangfuseApi;
+import io.quarkiverse.aitelemetry.langfuse.api.model.HealthResponse;
+import io.quarkiverse.aitelemetry.langfuse.config.LangfuseConfig;
 import io.quarkus.test.QuarkusExtensionTest;
 
 public class QuarkusLangfuseApiAvailableTests extends RequestResponseLoggingTests {
     @RegisterExtension
     static final QuarkusExtensionTest extensionTest = new QuarkusExtensionTest()
             .setArchiveProducer(() -> ShrinkWrap.create(JavaArchive.class))
-            .overrideConfigKey("quarkus.langfuse.devservices.enabled", "false")
-            .overrideRuntimeConfigKey("quarkus.langfuse.public-key", "quarkus")
-            .overrideRuntimeConfigKey("quarkus.langfuse.secret-key", "quarkus")
+            .overrideConfigKey("quarkus.ai-telemetry.langfuse.devservices.enabled", "false")
+            .overrideRuntimeConfigKey("quarkus.ai-telemetry.langfuse.public-key", "quarkus")
+            .overrideRuntimeConfigKey("quarkus.ai-telemetry.langfuse.secret-key", "quarkus")
             .overrideRuntimeConfigKey(LangfuseConfig.BASE_URL_KEY, wiremockUrlForConfig());
 
     @Inject

@@ -1,4 +1,4 @@
-package io.quarkiverse.langfuse.api;
+package io.quarkiverse.aitelemetry.langfuse.api;
 
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.assertThatIllegalArgumentException;
@@ -7,14 +7,14 @@ import java.util.List;
 
 import org.junit.jupiter.api.Test;
 
-import io.quarkiverse.langfuse.api.model.ChatPrompt1;
-import io.quarkiverse.langfuse.api.model.CreateChatPromptRequest;
-import io.quarkiverse.langfuse.api.model.CreateChatPromptType;
-import io.quarkiverse.langfuse.api.model.CreatePromptRequest;
-import io.quarkiverse.langfuse.api.model.CreateTextPromptRequest;
-import io.quarkiverse.langfuse.api.model.CreateTextPromptType;
-import io.quarkiverse.langfuse.api.model.Prompt;
-import io.quarkiverse.langfuse.api.model.TextPrompt1;
+import io.quarkiverse.aitelemetry.langfuse.api.model.ChatPrompt1;
+import io.quarkiverse.aitelemetry.langfuse.api.model.CreateChatPromptRequest;
+import io.quarkiverse.aitelemetry.langfuse.api.model.CreateChatPromptType;
+import io.quarkiverse.aitelemetry.langfuse.api.model.CreatePromptRequest;
+import io.quarkiverse.aitelemetry.langfuse.api.model.CreateTextPromptRequest;
+import io.quarkiverse.aitelemetry.langfuse.api.model.CreateTextPromptType;
+import io.quarkiverse.aitelemetry.langfuse.api.model.Prompt;
+import io.quarkiverse.aitelemetry.langfuse.api.model.TextPrompt1;
 import tools.jackson.databind.json.JsonMapper;
 
 class PromptNamesTests {

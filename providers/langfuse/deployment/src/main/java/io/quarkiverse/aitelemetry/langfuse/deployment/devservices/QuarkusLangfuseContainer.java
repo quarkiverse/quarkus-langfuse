@@ -1,4 +1,4 @@
-package io.quarkiverse.langfuse.deployment.devservices;
+package io.quarkiverse.aitelemetry.langfuse.deployment.devservices;
 
 import java.util.Map;
 import java.util.Objects;
@@ -6,9 +6,9 @@ import java.util.function.Function;
 
 import org.jboss.logging.Logger;
 
-import io.quarkiverse.langfuse.config.LangfuseConfig;
-import io.quarkiverse.langfuse.deployment.devservices.config.LangfuseDevServicesConfig;
-import io.quarkiverse.langfuse.testcontainers.LangfuseContainer;
+import io.quarkiverse.aitelemetry.langfuse.config.LangfuseConfig;
+import io.quarkiverse.aitelemetry.langfuse.deployment.devservices.config.LangfuseDevServicesConfig;
+import io.quarkiverse.aitelemetry.langfuse.testcontainers.LangfuseContainer;
 import io.quarkus.deployment.builditem.Startable;
 
 public class QuarkusLangfuseContainer extends LangfuseContainer implements Startable {

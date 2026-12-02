@@ -1,4 +1,4 @@
-package io.quarkiverse.langfuse.testcontainers.config;
+package io.quarkiverse.aitelemetry.langfuse.testcontainers.config;
 
 import java.util.HashMap;
 import java.util.Map;

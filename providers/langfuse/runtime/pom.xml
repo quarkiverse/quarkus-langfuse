@@ -3,12 +3,12 @@
 	<modelVersion>4.0.0</modelVersion>
 
 	<parent>
-		<groupId>io.quarkiverse.langfuse</groupId>
-		<artifactId>quarkus-langfuse-parent</artifactId>
+		<groupId>io.quarkiverse.aitelemetry</groupId>
+		<artifactId>quarkus-ai-telemetry-langfuse-parent</artifactId>
 		<version>999-SNAPSHOT</version>
 	</parent>
-	<artifactId>quarkus-langfuse</artifactId>
-	<name>Quarkus Langfuse - Runtime</name>
+	<artifactId>quarkus-ai-telemetry-langfuse</artifactId>
+	<name>Quarkus AI Telemetry - Langfuse - Runtime</name>
 	<description>Langfuse helps you ship AI Agents/Products from prototype to production and beyond.</description>
 
 	<dependencies>
@@ -50,8 +50,8 @@
 			<optional>true</optional>
 		</dependency>
 		<dependency>
-			<groupId>io.quarkiverse.langfuse</groupId>
-			<artifactId>quarkus-langfuse-client</artifactId>
+			<groupId>io.quarkiverse.aitelemetry</groupId>
+			<artifactId>quarkus-ai-telemetry-langfuse-client</artifactId>
 			<version>${project.version}</version>
 			<optional>true</optional>
 		</dependency>
@@ -105,12 +105,12 @@
 						<configuration>
 							<artifactItems>
 								<artifactItem>
-									<groupId>io.quarkiverse.langfuse</groupId>
-									<artifactId>quarkus-langfuse-client</artifactId>
+									<groupId>io.quarkiverse.aitelemetry</groupId>
+									<artifactId>quarkus-ai-telemetry-langfuse-client</artifactId>
 									<version>${project.version}</version>
 									<outputDirectory>${project.build.outputDirectory}</outputDirectory>
 									<!-- module-info.class is excluded because it declares the client's own JPMS module
-											 (io.quarkiverse.langfuse.api). Unpacking it here would both mislabel this jar's module and,
+											 (io.quarkiverse.aitelemetry.langfuse.api). Unpacking it here would both mislabel this jar's module and,
 											 because it lands in target/classes, make javac treat this module as modular on any
 											 subsequent incremental build, failing with "module not found" for every requires -->
 									<excludes>META-INF/MANIFEST.MF,META-INF/maven/**,module-info.class</excludes>
@@ -133,6 +133,9 @@
 						<configuration>
 							<deployment>${project.groupId}:${project.artifactId}-deployment:${project.version}</deployment>
 							<capabilities>
+								<provides>io.quarkiverse.aitelemetry.langfuse</provides>
+								<!-- Deprecated capability from releases up to 0.10.0, kept for compatibility (like quarkus-rest
+										 still providing io.quarkus.resteasy.reactive). Remove together with the old config keys (#132) -->
 								<provides>io.quarkiverse.langfuse</provides>
 							</capabilities>
 						</configuration>

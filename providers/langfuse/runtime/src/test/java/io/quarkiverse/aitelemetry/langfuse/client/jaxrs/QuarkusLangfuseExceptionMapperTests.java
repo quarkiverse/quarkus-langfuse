@@ -1,4 +1,4 @@
-package io.quarkiverse.langfuse.client.jaxrs;
+package io.quarkiverse.aitelemetry.langfuse.client.jaxrs;
 
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.mockito.Mockito.mock;
@@ -16,11 +16,11 @@ import org.junit.jupiter.api.Test;
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.ValueSource;
 
-import io.quarkiverse.langfuse.api.LangfuseApiException;
-import io.quarkiverse.langfuse.api.LangfuseErrorBody;
-import io.quarkiverse.langfuse.client.LangfuseAuthenticationException;
-import io.quarkiverse.langfuse.client.LangfuseAuthorizationException;
-import io.quarkiverse.langfuse.client.LangfuseNotFoundException;
+import io.quarkiverse.aitelemetry.langfuse.api.LangfuseApiException;
+import io.quarkiverse.aitelemetry.langfuse.api.LangfuseErrorBody;
+import io.quarkiverse.aitelemetry.langfuse.client.LangfuseAuthenticationException;
+import io.quarkiverse.aitelemetry.langfuse.client.LangfuseAuthorizationException;
+import io.quarkiverse.aitelemetry.langfuse.client.LangfuseNotFoundException;
 
 class QuarkusLangfuseExceptionMapperTests {
 

@@ -1,4 +1,4 @@
-package io.quarkiverse.langfuse.client.jaxrs;
+package io.quarkiverse.aitelemetry.langfuse.client.jaxrs;
 
 import java.time.OffsetDateTime;
 import java.util.concurrent.CompletionStage;
@@ -14,25 +14,25 @@ import jakarta.ws.rs.Produces;
 import jakarta.ws.rs.QueryParam;
 import jakarta.ws.rs.core.MediaType;
 
-import io.quarkiverse.langfuse.api.model.CreateSkillVersionRequest;
-import io.quarkiverse.langfuse.api.model.DeleteSkillVersionResponse;
-import io.quarkiverse.langfuse.api.model.SkillFileContentsResponse;
-import io.quarkiverse.langfuse.api.model.SkillMetaListResponse;
-import io.quarkiverse.langfuse.api.model.SkillVersion;
-import io.quarkiverse.langfuse.api.model.UpdateSkillLabelsRequest;
-import io.quarkiverse.langfuse.api.model.UpdateSkillRequest;
-import io.quarkiverse.langfuse.api.skills.SkillsApi.APISkillsCreateVersionRequest;
-import io.quarkiverse.langfuse.api.skills.SkillsApi.APISkillsDeleteVersionRequest;
-import io.quarkiverse.langfuse.api.skills.SkillsApi.APISkillsGetFileContentsRequest;
-import io.quarkiverse.langfuse.api.skills.SkillsApi.APISkillsGetRequest;
-import io.quarkiverse.langfuse.api.skills.SkillsApi.APISkillsListRequest;
-import io.quarkiverse.langfuse.api.skills.SkillsApi.APISkillsSetLabelsRequest;
-import io.quarkiverse.langfuse.api.skills.SkillsApi.APISkillsUpdateRequest;
+import io.quarkiverse.aitelemetry.langfuse.api.model.CreateSkillVersionRequest;
+import io.quarkiverse.aitelemetry.langfuse.api.model.DeleteSkillVersionResponse;
+import io.quarkiverse.aitelemetry.langfuse.api.model.SkillFileContentsResponse;
+import io.quarkiverse.aitelemetry.langfuse.api.model.SkillMetaListResponse;
+import io.quarkiverse.aitelemetry.langfuse.api.model.SkillVersion;
+import io.quarkiverse.aitelemetry.langfuse.api.model.UpdateSkillLabelsRequest;
+import io.quarkiverse.aitelemetry.langfuse.api.model.UpdateSkillRequest;
+import io.quarkiverse.aitelemetry.langfuse.api.skills.SkillsApi.APISkillsCreateVersionRequest;
+import io.quarkiverse.aitelemetry.langfuse.api.skills.SkillsApi.APISkillsDeleteVersionRequest;
+import io.quarkiverse.aitelemetry.langfuse.api.skills.SkillsApi.APISkillsGetFileContentsRequest;
+import io.quarkiverse.aitelemetry.langfuse.api.skills.SkillsApi.APISkillsGetRequest;
+import io.quarkiverse.aitelemetry.langfuse.api.skills.SkillsApi.APISkillsListRequest;
+import io.quarkiverse.aitelemetry.langfuse.api.skills.SkillsApi.APISkillsSetLabelsRequest;
+import io.quarkiverse.aitelemetry.langfuse.api.skills.SkillsApi.APISkillsUpdateRequest;
 
 /**
  * Langfuse Skills Async API
  */
-public interface QuarkusSkillsAsyncApi extends io.quarkiverse.langfuse.api.skills.async.SkillsApi {
+public interface QuarkusSkillsAsyncApi extends io.quarkiverse.aitelemetry.langfuse.api.skills.async.SkillsApi {
 
     /**
      * List skills with metadata and timestamps from their latest version

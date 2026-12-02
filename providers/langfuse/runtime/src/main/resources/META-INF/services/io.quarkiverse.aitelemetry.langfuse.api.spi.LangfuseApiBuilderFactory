@@ -1,1 +1,1 @@
-io.quarkiverse.langfuse.client.QuarkusLangfuseApiBuilderFactory
+io.quarkiverse.aitelemetry.langfuse.client.QuarkusLangfuseApiBuilderFactory

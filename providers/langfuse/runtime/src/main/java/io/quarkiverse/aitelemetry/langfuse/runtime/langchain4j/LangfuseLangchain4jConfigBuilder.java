@@ -1,4 +1,4 @@
-package io.quarkiverse.langfuse.runtime.langchain4j;
+package io.quarkiverse.aitelemetry.langfuse.runtime.langchain4j;
 
 import io.quarkus.runtime.configuration.ConfigBuilder;
 import io.smallrye.config.SmallRyeConfigBuilder;

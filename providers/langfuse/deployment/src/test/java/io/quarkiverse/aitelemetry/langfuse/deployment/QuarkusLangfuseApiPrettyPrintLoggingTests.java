@@ -1,4 +1,4 @@
-package io.quarkiverse.langfuse.deployment;
+package io.quarkiverse.aitelemetry.langfuse.deployment;
 
 import static com.github.tomakehurst.wiremock.client.WireMock.okJson;
 import static com.github.tomakehurst.wiremock.client.WireMock.post;
@@ -16,11 +16,11 @@ import org.jboss.shrinkwrap.api.spec.JavaArchive;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.RegisterExtension;
 
-import io.quarkiverse.langfuse.api.LangfuseApi;
-import io.quarkiverse.langfuse.api.model.CreateScoreRequest;
-import io.quarkiverse.langfuse.api.model.CreateScoreValue;
-import io.quarkiverse.langfuse.api.scores.ScoresApi.APIScoresCreateRequest;
-import io.quarkiverse.langfuse.config.LangfuseConfig;
+import io.quarkiverse.aitelemetry.langfuse.api.LangfuseApi;
+import io.quarkiverse.aitelemetry.langfuse.api.model.CreateScoreRequest;
+import io.quarkiverse.aitelemetry.langfuse.api.model.CreateScoreValue;
+import io.quarkiverse.aitelemetry.langfuse.api.scores.ScoresApi.APIScoresCreateRequest;
+import io.quarkiverse.aitelemetry.langfuse.config.LangfuseConfig;
 import io.quarkus.test.QuarkusExtensionTest;
 
 class QuarkusLangfuseApiPrettyPrintLoggingTests extends RequestResponseLoggingTests {
@@ -29,13 +29,13 @@ class QuarkusLangfuseApiPrettyPrintLoggingTests extends RequestResponseLoggingTe
     @RegisterExtension
     static final QuarkusExtensionTest extensionTest = new QuarkusExtensionTest()
             .setArchiveProducer(() -> ShrinkWrap.create(JavaArchive.class))
-            .overrideConfigKey("quarkus.langfuse.devservices.enabled", "false")
+            .overrideConfigKey("quarkus.ai-telemetry.langfuse.devservices.enabled", "false")
             .overrideRuntimeConfigKey(LangfuseConfig.BASE_URL_KEY, wiremockUrlForConfig())
-            .overrideRuntimeConfigKey("quarkus.langfuse.log-requests", "true")
-            .overrideRuntimeConfigKey("quarkus.langfuse.log-responses", "true")
-            .overrideRuntimeConfigKey("quarkus.langfuse.pretty-print", "true")
-            .overrideRuntimeConfigKey("quarkus.langfuse.public-key", "quarkus")
-            .overrideRuntimeConfigKey("quarkus.langfuse.secret-key", "quarkus");
+            .overrideRuntimeConfigKey("quarkus.ai-telemetry.langfuse.log-requests", "true")
+            .overrideRuntimeConfigKey("quarkus.ai-telemetry.langfuse.log-responses", "true")
+            .overrideRuntimeConfigKey("quarkus.ai-telemetry.langfuse.pretty-print", "true")
+            .overrideRuntimeConfigKey("quarkus.ai-telemetry.langfuse.public-key", "quarkus")
+            .overrideRuntimeConfigKey("quarkus.ai-telemetry.langfuse.secret-key", "quarkus");
 
     @Inject
     LangfuseApi langfuseApi;

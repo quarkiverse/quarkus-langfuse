@@ -1,6 +1,6 @@
-package io.quarkiverse.langfuse.api;
+package io.quarkiverse.aitelemetry.langfuse.api;
 
-import io.quarkiverse.langfuse.api.model.ObservationV2;
+import io.quarkiverse.aitelemetry.langfuse.api.model.ObservationV2;
 
 /**
  * Higher-level operations over Langfuse observations, returning Mutiny types.

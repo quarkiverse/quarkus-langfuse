@@ -3,12 +3,12 @@
 	<modelVersion>4.0.0</modelVersion>
 
 	<parent>
-		<groupId>io.quarkiverse.langfuse</groupId>
-		<artifactId>quarkus-langfuse-parent</artifactId>
+		<groupId>io.quarkiverse.aitelemetry</groupId>
+		<artifactId>quarkus-ai-telemetry-langfuse-parent</artifactId>
 		<version>999-SNAPSHOT</version>
 	</parent>
-	<artifactId>quarkus-langfuse-deployment</artifactId>
-	<name>Quarkus Langfuse - Deployment</name>
+	<artifactId>quarkus-ai-telemetry-langfuse-deployment</artifactId>
+	<name>Quarkus AI Telemetry - Langfuse - Deployment</name>
 	<properties>
 		<quarkus-rag.guide>docs/modules/ROOT/pages/index.adoc</quarkus-rag.guide>
 	</properties>
@@ -49,21 +49,21 @@
 			<artifactId>quarkus-devui-deployment-spi</artifactId>
 		</dependency>
 		<dependency>
-			<groupId>io.quarkiverse.langfuse</groupId>
-			<artifactId>quarkus-langfuse</artifactId>
+			<groupId>io.quarkiverse.aitelemetry</groupId>
+			<artifactId>quarkus-ai-telemetry-langfuse</artifactId>
 			<version>${project.version}</version>
 		</dependency>
 		<!-- Provided for IDE builds, which do not unpack the client classes from the runtime dependency. -->
 		<dependency>
-			<groupId>io.quarkiverse.langfuse</groupId>
-			<artifactId>quarkus-langfuse-client</artifactId>
+			<groupId>io.quarkiverse.aitelemetry</groupId>
+			<artifactId>quarkus-ai-telemetry-langfuse-client</artifactId>
 			<version>${project.version}</version>
 			<scope>provided</scope>
 		</dependency>
 		<!-- The deployment JAR embeds the Testcontainers helper for Dev Services. -->
 		<dependency>
-			<groupId>io.quarkiverse.langfuse</groupId>
-			<artifactId>quarkus-langfuse-testcontainers</artifactId>
+			<groupId>io.quarkiverse.aitelemetry</groupId>
+			<artifactId>quarkus-ai-telemetry-langfuse-testcontainers</artifactId>
 			<version>${project.version}</version>
 			<optional>true</optional>
 		</dependency>
@@ -137,8 +137,8 @@
 						<configuration>
 							<artifactItems>
 								<artifactItem>
-									<groupId>io.quarkiverse.langfuse</groupId>
-									<artifactId>quarkus-langfuse-testcontainers</artifactId>
+									<groupId>io.quarkiverse.aitelemetry</groupId>
+									<artifactId>quarkus-ai-telemetry-langfuse-testcontainers</artifactId>
 									<version>${project.version}</version>
 									<outputDirectory>${project.build.outputDirectory}</outputDirectory>
 									<excludes>META-INF/MANIFEST.MF,META-INF/maven/**</excludes>

@@ -1,4 +1,4 @@
-package io.quarkiverse.langfuse.api;
+package io.quarkiverse.aitelemetry.langfuse.api;
 
 /**
  * An optional group of score fields Langfuse returns in addition to the core ones.

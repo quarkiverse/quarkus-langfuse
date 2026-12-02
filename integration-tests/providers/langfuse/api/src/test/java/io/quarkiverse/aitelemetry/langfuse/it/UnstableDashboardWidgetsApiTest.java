@@ -1,4 +1,4 @@
-package io.quarkiverse.langfuse.it;
+package io.quarkiverse.aitelemetry.langfuse.it;
 
 import static org.assertj.core.api.Assertions.assertThat;
 
@@ -12,19 +12,19 @@ import org.junit.jupiter.api.Order;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.TestMethodOrder;
 
-import io.quarkiverse.langfuse.api.LangfuseApi;
-import io.quarkiverse.langfuse.api.model.UnstableCreateDashboardWidgetRequest;
-import io.quarkiverse.langfuse.api.model.UnstableDashboardWidget;
-import io.quarkiverse.langfuse.api.model.UnstableDashboardWidgetChartType;
-import io.quarkiverse.langfuse.api.model.UnstableDashboardWidgetMetric;
-import io.quarkiverse.langfuse.api.model.UnstableDashboardWidgetMetricAggregation;
-import io.quarkiverse.langfuse.api.model.UnstableDashboardWidgetView;
-import io.quarkiverse.langfuse.api.model.UnstableUpdateDashboardWidgetRequest;
-import io.quarkiverse.langfuse.api.unstableDashboardWidgets.UnstableDashboardWidgetsApi.APIUnstableDashboardWidgetsCreateRequest;
-import io.quarkiverse.langfuse.api.unstableDashboardWidgets.UnstableDashboardWidgetsApi.APIUnstableDashboardWidgetsDeleteRequest;
-import io.quarkiverse.langfuse.api.unstableDashboardWidgets.UnstableDashboardWidgetsApi.APIUnstableDashboardWidgetsGetRequest;
-import io.quarkiverse.langfuse.api.unstableDashboardWidgets.UnstableDashboardWidgetsApi.APIUnstableDashboardWidgetsListRequest;
-import io.quarkiverse.langfuse.api.unstableDashboardWidgets.UnstableDashboardWidgetsApi.APIUnstableDashboardWidgetsUpdateRequest;
+import io.quarkiverse.aitelemetry.langfuse.api.LangfuseApi;
+import io.quarkiverse.aitelemetry.langfuse.api.model.UnstableCreateDashboardWidgetRequest;
+import io.quarkiverse.aitelemetry.langfuse.api.model.UnstableDashboardWidget;
+import io.quarkiverse.aitelemetry.langfuse.api.model.UnstableDashboardWidgetChartType;
+import io.quarkiverse.aitelemetry.langfuse.api.model.UnstableDashboardWidgetMetric;
+import io.quarkiverse.aitelemetry.langfuse.api.model.UnstableDashboardWidgetMetricAggregation;
+import io.quarkiverse.aitelemetry.langfuse.api.model.UnstableDashboardWidgetView;
+import io.quarkiverse.aitelemetry.langfuse.api.model.UnstableUpdateDashboardWidgetRequest;
+import io.quarkiverse.aitelemetry.langfuse.api.unstableDashboardWidgets.UnstableDashboardWidgetsApi.APIUnstableDashboardWidgetsCreateRequest;
+import io.quarkiverse.aitelemetry.langfuse.api.unstableDashboardWidgets.UnstableDashboardWidgetsApi.APIUnstableDashboardWidgetsDeleteRequest;
+import io.quarkiverse.aitelemetry.langfuse.api.unstableDashboardWidgets.UnstableDashboardWidgetsApi.APIUnstableDashboardWidgetsGetRequest;
+import io.quarkiverse.aitelemetry.langfuse.api.unstableDashboardWidgets.UnstableDashboardWidgetsApi.APIUnstableDashboardWidgetsListRequest;
+import io.quarkiverse.aitelemetry.langfuse.api.unstableDashboardWidgets.UnstableDashboardWidgetsApi.APIUnstableDashboardWidgetsUpdateRequest;
 import io.quarkus.test.junit.QuarkusTest;
 
 @TestMethodOrder(MethodOrderer.OrderAnnotation.class)

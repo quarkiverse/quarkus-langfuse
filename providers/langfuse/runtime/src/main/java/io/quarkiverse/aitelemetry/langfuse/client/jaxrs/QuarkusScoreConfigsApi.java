@@ -1,4 +1,4 @@
-package io.quarkiverse.langfuse.client.jaxrs;
+package io.quarkiverse.aitelemetry.langfuse.client.jaxrs;
 
 import jakarta.ws.rs.Consumes;
 import jakarta.ws.rs.GET;
@@ -10,15 +10,15 @@ import jakarta.ws.rs.Produces;
 import jakarta.ws.rs.QueryParam;
 import jakarta.ws.rs.core.MediaType;
 
-import io.quarkiverse.langfuse.api.model.CreateScoreConfigRequest;
-import io.quarkiverse.langfuse.api.model.ScoreConfig;
-import io.quarkiverse.langfuse.api.model.ScoreConfigs;
-import io.quarkiverse.langfuse.api.model.UpdateScoreConfigRequest;
+import io.quarkiverse.aitelemetry.langfuse.api.model.CreateScoreConfigRequest;
+import io.quarkiverse.aitelemetry.langfuse.api.model.ScoreConfig;
+import io.quarkiverse.aitelemetry.langfuse.api.model.ScoreConfigs;
+import io.quarkiverse.aitelemetry.langfuse.api.model.UpdateScoreConfigRequest;
 
 /**
  * Langfuse ScoreConfigs API
  */
-public interface QuarkusScoreConfigsApi extends io.quarkiverse.langfuse.api.scoreConfigs.ScoreConfigsApi {
+public interface QuarkusScoreConfigsApi extends io.quarkiverse.aitelemetry.langfuse.api.scoreConfigs.ScoreConfigsApi {
 
     /**
      * Create a score configuration (config).

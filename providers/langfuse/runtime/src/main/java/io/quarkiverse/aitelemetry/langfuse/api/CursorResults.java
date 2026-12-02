@@ -1,11 +1,11 @@
-package io.quarkiverse.langfuse.api;
+package io.quarkiverse.aitelemetry.langfuse.api;
 
 import java.util.List;
 import java.util.Optional;
 import java.util.function.Function;
 
-import io.quarkiverse.langfuse.api.cursor.Cursor;
-import io.quarkiverse.langfuse.api.cursor.CursorResult;
+import io.quarkiverse.aitelemetry.langfuse.api.cursor.Cursor;
+import io.quarkiverse.aitelemetry.langfuse.api.cursor.CursorResult;
 
 /**
  * Maps a generated cursor-paginated response onto a {@link CursorResult}.

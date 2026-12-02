@@ -1,4 +1,4 @@
-package io.quarkiverse.langfuse.deployment.api;
+package io.quarkiverse.aitelemetry.langfuse.deployment.api;
 
 import static com.github.tomakehurst.wiremock.client.WireMock.aResponse;
 import static com.github.tomakehurst.wiremock.client.WireMock.absent;
@@ -12,7 +12,7 @@ import static com.github.tomakehurst.wiremock.client.WireMock.urlPathEqualTo;
 import java.util.function.IntFunction;
 import java.util.stream.IntStream;
 
-import io.quarkiverse.langfuse.deployment.WiremockAware;
+import io.quarkiverse.aitelemetry.langfuse.deployment.WiremockAware;
 
 /**
  * Serves a fake, cursor-addressed Langfuse collection, whose batches are reached with an opaque

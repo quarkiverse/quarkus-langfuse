@@ -1,15 +1,15 @@
-package io.quarkiverse.langfuse.client;
+package io.quarkiverse.aitelemetry.langfuse.client;
 
-import io.quarkiverse.langfuse.api.LangfuseApiException;
-import io.quarkiverse.langfuse.api.LangfuseErrorBody;
+import io.quarkiverse.aitelemetry.langfuse.api.LangfuseApiException;
+import io.quarkiverse.aitelemetry.langfuse.api.LangfuseErrorBody;
 
 /**
  * Thrown when Langfuse rejects the request credentials, corresponding to HTTP {@code 401}.
  *
  * <p>
  * No identity was established: the API keys were missing, malformed, or not recognised. Check
- * {@code quarkus.langfuse.public-key} and {@code quarkus.langfuse.secret-key}, and that they belong
- * to the project the configured {@code quarkus.langfuse.base-url} points at.
+ * {@code quarkus.ai-telemetry.langfuse.public-key} and {@code quarkus.ai-telemetry.langfuse.secret-key}, and that
+ * they belong to the project the configured {@code quarkus.ai-telemetry.langfuse.base-url} points at.
  *
  * <p>
  * This is distinct from {@link LangfuseAuthorizationException}, which means the credentials were

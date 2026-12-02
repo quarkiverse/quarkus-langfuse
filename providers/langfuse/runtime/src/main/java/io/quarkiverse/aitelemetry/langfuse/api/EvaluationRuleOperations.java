@@ -1,16 +1,16 @@
-package io.quarkiverse.langfuse.api;
+package io.quarkiverse.aitelemetry.langfuse.api;
 
 import java.util.Arrays;
 import java.util.Collection;
 import java.util.Collections;
 import java.util.Optional;
 
-import io.quarkiverse.langfuse.api.cursor.Cursor;
-import io.quarkiverse.langfuse.api.cursor.CursorSelection;
-import io.quarkiverse.langfuse.api.deletion.DeletionOutcome;
-import io.quarkiverse.langfuse.api.deletion.DeletionResult;
-import io.quarkiverse.langfuse.api.model.CreateEvaluationRuleRequest;
-import io.quarkiverse.langfuse.api.model.EvaluationRule;
+import io.quarkiverse.aitelemetry.langfuse.api.cursor.Cursor;
+import io.quarkiverse.aitelemetry.langfuse.api.cursor.CursorSelection;
+import io.quarkiverse.aitelemetry.langfuse.api.deletion.DeletionOutcome;
+import io.quarkiverse.aitelemetry.langfuse.api.deletion.DeletionResult;
+import io.quarkiverse.aitelemetry.langfuse.api.model.CreateEvaluationRuleRequest;
+import io.quarkiverse.aitelemetry.langfuse.api.model.EvaluationRule;
 
 /**
  * Higher-level operations over Langfuse evaluation rules.
@@ -38,7 +38,7 @@ public sealed interface EvaluationRuleOperations extends CursorOperations<Evalua
      * @param id the rule id to look for, must not be {@code null} or blank
      * @return the matching rule, or empty if no rule has that id
      * @throws IllegalArgumentException if {@code id} is {@code null} or blank
-     * @throws io.quarkiverse.langfuse.api.LangfuseApiException if the request fails for any reason other than the
+     * @throws io.quarkiverse.aitelemetry.langfuse.api.LangfuseApiException if the request fails for any reason other than the
      *         rule not existing
      */
     Optional<EvaluationRule> findById(String id);
@@ -53,7 +53,7 @@ public sealed interface EvaluationRuleOperations extends CursorOperations<Evalua
      * @param ruleName the rule name to look for, must not be {@code null} or blank
      * @return the matching rule, or empty if no rule has that name
      * @throws IllegalArgumentException if {@code ruleName} is {@code null} or blank
-     * @throws io.quarkiverse.langfuse.api.LangfuseApiException if the request fails for any reason other than the
+     * @throws io.quarkiverse.aitelemetry.langfuse.api.LangfuseApiException if the request fails for any reason other than the
      *         rule not existing
      */
     Optional<EvaluationRule> findByName(String ruleName);
@@ -64,7 +64,7 @@ public sealed interface EvaluationRuleOperations extends CursorOperations<Evalua
      * @param ruleName the rule name to look for, must not be {@code null} or blank
      * @return {@code true} if a rule with that name exists
      * @throws IllegalArgumentException if {@code ruleName} is {@code null} or blank
-     * @throws io.quarkiverse.langfuse.api.LangfuseApiException if the request fails for any reason other than the
+     * @throws io.quarkiverse.aitelemetry.langfuse.api.LangfuseApiException if the request fails for any reason other than the
      *         rule not existing
      */
     default boolean exists(String ruleName) {

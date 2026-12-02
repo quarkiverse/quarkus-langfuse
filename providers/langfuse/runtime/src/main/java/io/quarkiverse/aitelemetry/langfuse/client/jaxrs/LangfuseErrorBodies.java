@@ -1,4 +1,4 @@
-package io.quarkiverse.langfuse.client.jaxrs;
+package io.quarkiverse.aitelemetry.langfuse.client.jaxrs;
 
 import java.util.Locale;
 import java.util.Map;
@@ -8,7 +8,7 @@ import java.util.stream.Collectors;
 
 import jakarta.ws.rs.core.MediaType;
 
-import io.quarkiverse.langfuse.api.LangfuseErrorBody;
+import io.quarkiverse.aitelemetry.langfuse.api.LangfuseErrorBody;
 import io.vertx.core.json.JsonObject;
 
 /**

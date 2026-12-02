@@ -1,4 +1,4 @@
-package io.quarkiverse.langfuse.it;
+package io.quarkiverse.aitelemetry.langfuse.it;
 
 import static org.assertj.core.api.Assertions.assertThat;
 
@@ -10,12 +10,12 @@ import org.junit.jupiter.api.Order;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.TestMethodOrder;
 
-import io.quarkiverse.langfuse.api.LangfuseApi;
-import io.quarkiverse.langfuse.api.llmConnections.LlmConnectionsApi.APILlmConnectionsDeleteOrganizationRequest;
-import io.quarkiverse.langfuse.api.llmConnections.LlmConnectionsApi.APILlmConnectionsListOrganizationRequest;
-import io.quarkiverse.langfuse.api.llmConnections.LlmConnectionsApi.APILlmConnectionsUpsertOrganizationRequest;
-import io.quarkiverse.langfuse.api.model.LlmAdapter;
-import io.quarkiverse.langfuse.api.model.UpsertLlmConnectionRequest;
+import io.quarkiverse.aitelemetry.langfuse.api.LangfuseApi;
+import io.quarkiverse.aitelemetry.langfuse.api.llmConnections.LlmConnectionsApi.APILlmConnectionsDeleteOrganizationRequest;
+import io.quarkiverse.aitelemetry.langfuse.api.llmConnections.LlmConnectionsApi.APILlmConnectionsListOrganizationRequest;
+import io.quarkiverse.aitelemetry.langfuse.api.llmConnections.LlmConnectionsApi.APILlmConnectionsUpsertOrganizationRequest;
+import io.quarkiverse.aitelemetry.langfuse.api.model.LlmAdapter;
+import io.quarkiverse.aitelemetry.langfuse.api.model.UpsertLlmConnectionRequest;
 import io.quarkus.test.junit.QuarkusTest;
 
 @Disabled("Requires an organization-scoped API key")

@@ -1,4 +1,4 @@
-package io.quarkiverse.langfuse.deployment.api;
+package io.quarkiverse.aitelemetry.langfuse.deployment.api;
 
 import static com.github.tomakehurst.wiremock.client.WireMock.equalTo;
 import static com.github.tomakehurst.wiremock.client.WireMock.getRequestedFor;
@@ -17,15 +17,15 @@ import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.RegisterExtension;
 
-import io.quarkiverse.langfuse.api.AsyncLangfuseOperations;
-import io.quarkiverse.langfuse.api.cursor.Cursor;
-import io.quarkiverse.langfuse.api.cursor.CursorResult;
-import io.quarkiverse.langfuse.api.cursor.CursorSelection;
-import io.quarkiverse.langfuse.api.model.CodeEvaluatorVersion1;
-import io.quarkiverse.langfuse.api.model.EvaluatorVersion;
-import io.quarkiverse.langfuse.client.LangfuseAuthenticationException;
-import io.quarkiverse.langfuse.client.LangfuseNotFoundException;
-import io.quarkiverse.langfuse.config.LangfuseConfig;
+import io.quarkiverse.aitelemetry.langfuse.api.AsyncLangfuseOperations;
+import io.quarkiverse.aitelemetry.langfuse.api.cursor.Cursor;
+import io.quarkiverse.aitelemetry.langfuse.api.cursor.CursorResult;
+import io.quarkiverse.aitelemetry.langfuse.api.cursor.CursorSelection;
+import io.quarkiverse.aitelemetry.langfuse.api.model.CodeEvaluatorVersion1;
+import io.quarkiverse.aitelemetry.langfuse.api.model.EvaluatorVersion;
+import io.quarkiverse.aitelemetry.langfuse.client.LangfuseAuthenticationException;
+import io.quarkiverse.aitelemetry.langfuse.client.LangfuseNotFoundException;
+import io.quarkiverse.aitelemetry.langfuse.config.LangfuseConfig;
 import io.quarkus.test.QuarkusExtensionTest;
 import io.smallrye.mutiny.Uni;
 
@@ -34,10 +34,10 @@ class AsyncEvaluatorVersionOperationsTests extends EvaluatorVersionOperationsTes
     @RegisterExtension
     static final QuarkusExtensionTest extensionTest = new QuarkusExtensionTest()
             .setArchiveProducer(() -> ShrinkWrap.create(JavaArchive.class))
-            .overrideConfigKey("quarkus.langfuse.devservices.enabled", "false")
-            .overrideRuntimeConfigKey("quarkus.langfuse.public-key", "quarkus")
-            .overrideRuntimeConfigKey("quarkus.langfuse.secret-key", "quarkus")
-            .overrideRuntimeConfigKey("quarkus.langfuse.api.default-batch-size", "3")
+            .overrideConfigKey("quarkus.ai-telemetry.langfuse.devservices.enabled", "false")
+            .overrideRuntimeConfigKey("quarkus.ai-telemetry.langfuse.public-key", "quarkus")
+            .overrideRuntimeConfigKey("quarkus.ai-telemetry.langfuse.secret-key", "quarkus")
+            .overrideRuntimeConfigKey("quarkus.ai-telemetry.langfuse.api.default-batch-size", "3")
             .overrideRuntimeConfigKey(LangfuseConfig.BASE_URL_KEY, wiremockUrlForConfig());
 
     @Inject

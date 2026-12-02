@@ -1,8 +1,8 @@
-package io.quarkiverse.langfuse.api;
+package io.quarkiverse.aitelemetry.langfuse.api;
 
 import jakarta.enterprise.context.ApplicationScoped;
 
-import io.quarkiverse.langfuse.config.LangfuseConfig;
+import io.quarkiverse.aitelemetry.langfuse.config.LangfuseConfig;
 
 /**
  * Higher-level operations over the Langfuse API.

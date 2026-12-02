@@ -1,4 +1,4 @@
-package io.quarkiverse.langfuse.api.deletion;
+package io.quarkiverse.aitelemetry.langfuse.api.deletion;
 
 import java.util.Collection;
 import java.util.Collections;

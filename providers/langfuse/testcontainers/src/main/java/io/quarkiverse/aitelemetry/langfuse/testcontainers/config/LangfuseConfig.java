@@ -1,4 +1,4 @@
-package io.quarkiverse.langfuse.testcontainers.config;
+package io.quarkiverse.aitelemetry.langfuse.testcontainers.config;
 
 import java.time.Duration;
 import java.util.HashMap;
@@ -14,7 +14,7 @@ public interface LangfuseConfig {
     /**
      * Langfuse server release the default web server and worker images are pinned to.
      * <p>
-     * This is the release whose OpenAPI specification is vendored in {@code langfuse-client}. It moves
+     * This is the release whose OpenAPI specification is vendored in {@code quarkus-ai-telemetry-langfuse-client}. It moves
      * only together with that specification, so the default images always serve the API the client was
      * generated from.
      */

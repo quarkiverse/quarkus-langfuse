@@ -1,4 +1,4 @@
-package io.quarkiverse.langfuse.client.jaxrs;
+package io.quarkiverse.aitelemetry.langfuse.client.jaxrs;
 
 import java.time.OffsetDateTime;
 
@@ -8,13 +8,13 @@ import jakarta.ws.rs.Produces;
 import jakarta.ws.rs.QueryParam;
 import jakarta.ws.rs.core.MediaType;
 
-import io.quarkiverse.langfuse.api.model.ExperimentItemsResponse;
-import io.quarkiverse.langfuse.api.model.ExperimentsResponse;
+import io.quarkiverse.aitelemetry.langfuse.api.model.ExperimentItemsResponse;
+import io.quarkiverse.aitelemetry.langfuse.api.model.ExperimentsResponse;
 
 /**
  * Langfuse Experiments API
  */
-public interface QuarkusExperimentsApi extends io.quarkiverse.langfuse.api.experiments.ExperimentsApi {
+public interface QuarkusExperimentsApi extends io.quarkiverse.aitelemetry.langfuse.api.experiments.ExperimentsApi {
 
     /**
      * List experiments with cursor-based pagination.

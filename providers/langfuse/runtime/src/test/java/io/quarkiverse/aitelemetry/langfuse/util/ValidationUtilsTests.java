@@ -1,4 +1,4 @@
-package io.quarkiverse.langfuse.util;
+package io.quarkiverse.aitelemetry.langfuse.util;
 
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.assertThatIllegalArgumentException;

@@ -1,20 +1,20 @@
-package io.quarkiverse.langfuse.api;
+package io.quarkiverse.aitelemetry.langfuse.api;
 
 import java.util.Arrays;
 import java.util.Collection;
 import java.util.Collections;
 import java.util.Optional;
 
-import io.quarkiverse.langfuse.api.deletion.DeletionOutcome;
-import io.quarkiverse.langfuse.api.deletion.DeletionResult;
-import io.quarkiverse.langfuse.api.model.CreateChatPromptRequest;
-import io.quarkiverse.langfuse.api.model.CreatePromptRequest;
-import io.quarkiverse.langfuse.api.model.CreateTextPromptRequest;
-import io.quarkiverse.langfuse.api.model.Prompt;
-import io.quarkiverse.langfuse.api.model.PromptMeta;
-import io.quarkiverse.langfuse.api.paging.Page;
-import io.quarkiverse.langfuse.api.paging.PageSelection;
-import io.quarkiverse.langfuse.util.ValidationUtils;
+import io.quarkiverse.aitelemetry.langfuse.api.deletion.DeletionOutcome;
+import io.quarkiverse.aitelemetry.langfuse.api.deletion.DeletionResult;
+import io.quarkiverse.aitelemetry.langfuse.api.model.CreateChatPromptRequest;
+import io.quarkiverse.aitelemetry.langfuse.api.model.CreatePromptRequest;
+import io.quarkiverse.aitelemetry.langfuse.api.model.CreateTextPromptRequest;
+import io.quarkiverse.aitelemetry.langfuse.api.model.Prompt;
+import io.quarkiverse.aitelemetry.langfuse.api.model.PromptMeta;
+import io.quarkiverse.aitelemetry.langfuse.api.paging.Page;
+import io.quarkiverse.aitelemetry.langfuse.api.paging.PageSelection;
+import io.quarkiverse.aitelemetry.langfuse.util.ValidationUtils;
 
 /**
  * Higher-level operations over Langfuse prompts.
@@ -49,7 +49,7 @@ public sealed interface PromptOperations extends PagedOperations<PromptMeta> per
      * @param promptName the prompt name to look for, must not be {@code null} or blank
      * @return the matching prompt, or empty if no prompt has that name
      * @throws IllegalArgumentException if {@code promptName} is {@code null} or blank
-     * @throws io.quarkiverse.langfuse.api.LangfuseApiException if the request fails for any reason other than the
+     * @throws io.quarkiverse.aitelemetry.langfuse.api.LangfuseApiException if the request fails for any reason other than the
      *         prompt not existing
      */
     Optional<Prompt> findByName(String promptName);
@@ -60,7 +60,7 @@ public sealed interface PromptOperations extends PagedOperations<PromptMeta> per
      * @param promptName the prompt name to look for, must not be {@code null} or blank
      * @return {@code true} if a prompt with that name exists
      * @throws IllegalArgumentException if {@code promptName} is {@code null} or blank
-     * @throws io.quarkiverse.langfuse.api.LangfuseApiException if the request fails for any reason other than the
+     * @throws io.quarkiverse.aitelemetry.langfuse.api.LangfuseApiException if the request fails for any reason other than the
      *         prompt not existing
      */
     default boolean exists(String promptName) {

@@ -1,4 +1,4 @@
-package io.quarkiverse.langfuse.it;
+package io.quarkiverse.aitelemetry.langfuse.it;
 
 import static org.assertj.core.api.Assertions.assertThat;
 
@@ -10,16 +10,16 @@ import jakarta.inject.Inject;
 
 import org.junit.jupiter.api.Test;
 
-import io.quarkiverse.langfuse.api.LangfuseApi;
-import io.quarkiverse.langfuse.api.model.OpentelemetryExportTracesRequest;
-import io.quarkiverse.langfuse.api.model.OtelAttribute;
-import io.quarkiverse.langfuse.api.model.OtelAttributeValue;
-import io.quarkiverse.langfuse.api.model.OtelResource;
-import io.quarkiverse.langfuse.api.model.OtelResourceSpan;
-import io.quarkiverse.langfuse.api.model.OtelScope;
-import io.quarkiverse.langfuse.api.model.OtelScopeSpan;
-import io.quarkiverse.langfuse.api.model.OtelSpan;
-import io.quarkiverse.langfuse.api.opentelemetry.OpentelemetryApi.APIOpentelemetryExportTracesRequest;
+import io.quarkiverse.aitelemetry.langfuse.api.LangfuseApi;
+import io.quarkiverse.aitelemetry.langfuse.api.model.OpentelemetryExportTracesRequest;
+import io.quarkiverse.aitelemetry.langfuse.api.model.OtelAttribute;
+import io.quarkiverse.aitelemetry.langfuse.api.model.OtelAttributeValue;
+import io.quarkiverse.aitelemetry.langfuse.api.model.OtelResource;
+import io.quarkiverse.aitelemetry.langfuse.api.model.OtelResourceSpan;
+import io.quarkiverse.aitelemetry.langfuse.api.model.OtelScope;
+import io.quarkiverse.aitelemetry.langfuse.api.model.OtelScopeSpan;
+import io.quarkiverse.aitelemetry.langfuse.api.model.OtelSpan;
+import io.quarkiverse.aitelemetry.langfuse.api.opentelemetry.OpentelemetryApi.APIOpentelemetryExportTracesRequest;
 import io.quarkus.test.junit.QuarkusTest;
 
 @QuarkusTest

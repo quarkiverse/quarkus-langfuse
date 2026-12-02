@@ -1,17 +1,17 @@
-package io.quarkiverse.langfuse.api;
+package io.quarkiverse.aitelemetry.langfuse.api;
 
 import java.util.Arrays;
 import java.util.Collection;
 import java.util.Collections;
 import java.util.Objects;
 
-import io.quarkiverse.langfuse.api.deletion.DeletionOutcome;
-import io.quarkiverse.langfuse.api.deletion.DeletionResult;
-import io.quarkiverse.langfuse.api.model.CreateCodeEvaluatorRequest1;
-import io.quarkiverse.langfuse.api.model.CreateEvaluatorRequest;
-import io.quarkiverse.langfuse.api.model.CreateLlmAsJudgeEvaluatorRequest1;
-import io.quarkiverse.langfuse.api.model.Evaluator;
-import io.quarkiverse.langfuse.util.ValidationUtils;
+import io.quarkiverse.aitelemetry.langfuse.api.deletion.DeletionOutcome;
+import io.quarkiverse.aitelemetry.langfuse.api.deletion.DeletionResult;
+import io.quarkiverse.aitelemetry.langfuse.api.model.CreateCodeEvaluatorRequest1;
+import io.quarkiverse.aitelemetry.langfuse.api.model.CreateEvaluatorRequest;
+import io.quarkiverse.aitelemetry.langfuse.api.model.CreateLlmAsJudgeEvaluatorRequest1;
+import io.quarkiverse.aitelemetry.langfuse.api.model.Evaluator;
+import io.quarkiverse.aitelemetry.langfuse.util.ValidationUtils;
 import io.smallrye.mutiny.Uni;
 
 /**

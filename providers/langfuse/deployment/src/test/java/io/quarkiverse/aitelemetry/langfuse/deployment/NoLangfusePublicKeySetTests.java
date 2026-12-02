@@ -1,4 +1,4 @@
-package io.quarkiverse.langfuse.deployment;
+package io.quarkiverse.aitelemetry.langfuse.deployment;
 
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.fail;
@@ -14,13 +14,13 @@ public class NoLangfusePublicKeySetTests {
     @RegisterExtension
     static final QuarkusExtensionTest extensionTest = new QuarkusExtensionTest()
             .setArchiveProducer(() -> ShrinkWrap.create(JavaArchive.class))
-            .overrideConfigKey("quarkus.langfuse.devservices.enabled", "false")
-            .overrideRuntimeConfigKey("quarkus.langfuse.base-url", "http://localhost:8080")
+            .overrideConfigKey("quarkus.ai-telemetry.langfuse.devservices.enabled", "false")
+            .overrideRuntimeConfigKey("quarkus.ai-telemetry.langfuse.base-url", "http://localhost:8080")
             .assertException(t -> assertThat(t)
                     .isNotNull()
                     .hasMessageContaining("Configuration validation failed")
                     .hasMessageContaining(
-                            "The config property quarkus.langfuse.public-key is required but it could not be found"));
+                            "The config property quarkus.ai-telemetry.langfuse.public-key is required but it could not be found"));
 
     @Test
     void test() {

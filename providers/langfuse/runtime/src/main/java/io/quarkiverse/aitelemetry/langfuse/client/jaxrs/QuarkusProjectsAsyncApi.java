@@ -1,4 +1,4 @@
-package io.quarkiverse.langfuse.client.jaxrs;
+package io.quarkiverse.aitelemetry.langfuse.client.jaxrs;
 
 import java.util.concurrent.CompletionStage;
 
@@ -12,23 +12,23 @@ import jakarta.ws.rs.PathParam;
 import jakarta.ws.rs.Produces;
 import jakarta.ws.rs.core.MediaType;
 
-import io.quarkiverse.langfuse.api.model.ApiKeyDeletionResponse;
-import io.quarkiverse.langfuse.api.model.ApiKeyList;
-import io.quarkiverse.langfuse.api.model.ApiKeyResponse;
-import io.quarkiverse.langfuse.api.model.Project;
-import io.quarkiverse.langfuse.api.model.ProjectDeletionResponse;
-import io.quarkiverse.langfuse.api.model.Projects;
-import io.quarkiverse.langfuse.api.model.ProjectsCreateApiKeyRequest;
-import io.quarkiverse.langfuse.api.model.ProjectsCreateRequest;
-import io.quarkiverse.langfuse.api.model.ProjectsUpdateRequest;
-import io.quarkiverse.langfuse.api.projects.ProjectsApi.APIProjectsCreateApiKeyRequest;
-import io.quarkiverse.langfuse.api.projects.ProjectsApi.APIProjectsCreateRequest;
-import io.quarkiverse.langfuse.api.projects.ProjectsApi.APIProjectsDeleteApiKeyRequest;
-import io.quarkiverse.langfuse.api.projects.ProjectsApi.APIProjectsDeleteRequest;
-import io.quarkiverse.langfuse.api.projects.ProjectsApi.APIProjectsGetApiKeysRequest;
-import io.quarkiverse.langfuse.api.projects.ProjectsApi.APIProjectsUpdateRequest;
+import io.quarkiverse.aitelemetry.langfuse.api.model.ApiKeyDeletionResponse;
+import io.quarkiverse.aitelemetry.langfuse.api.model.ApiKeyList;
+import io.quarkiverse.aitelemetry.langfuse.api.model.ApiKeyResponse;
+import io.quarkiverse.aitelemetry.langfuse.api.model.Project;
+import io.quarkiverse.aitelemetry.langfuse.api.model.ProjectDeletionResponse;
+import io.quarkiverse.aitelemetry.langfuse.api.model.Projects;
+import io.quarkiverse.aitelemetry.langfuse.api.model.ProjectsCreateApiKeyRequest;
+import io.quarkiverse.aitelemetry.langfuse.api.model.ProjectsCreateRequest;
+import io.quarkiverse.aitelemetry.langfuse.api.model.ProjectsUpdateRequest;
+import io.quarkiverse.aitelemetry.langfuse.api.projects.ProjectsApi.APIProjectsCreateApiKeyRequest;
+import io.quarkiverse.aitelemetry.langfuse.api.projects.ProjectsApi.APIProjectsCreateRequest;
+import io.quarkiverse.aitelemetry.langfuse.api.projects.ProjectsApi.APIProjectsDeleteApiKeyRequest;
+import io.quarkiverse.aitelemetry.langfuse.api.projects.ProjectsApi.APIProjectsDeleteRequest;
+import io.quarkiverse.aitelemetry.langfuse.api.projects.ProjectsApi.APIProjectsGetApiKeysRequest;
+import io.quarkiverse.aitelemetry.langfuse.api.projects.ProjectsApi.APIProjectsUpdateRequest;
 
-public interface QuarkusProjectsAsyncApi extends io.quarkiverse.langfuse.api.projects.async.ProjectsApi {
+public interface QuarkusProjectsAsyncApi extends io.quarkiverse.aitelemetry.langfuse.api.projects.async.ProjectsApi {
 
     /**
      * Create a new project

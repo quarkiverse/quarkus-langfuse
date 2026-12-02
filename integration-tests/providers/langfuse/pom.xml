@@ -3,18 +3,18 @@
 	<modelVersion>4.0.0</modelVersion>
 
 	<parent>
-		<groupId>io.quarkiverse.langfuse</groupId>
-		<artifactId>quarkus-langfuse-parent</artifactId>
+		<groupId>io.quarkiverse.aitelemetry</groupId>
+		<artifactId>quarkus-ai-telemetry-integration-tests-providers</artifactId>
 		<version>999-SNAPSHOT</version>
 	</parent>
-	<artifactId>quarkus-langfuse-integration-tests</artifactId>
+	<artifactId>quarkus-ai-telemetry-integration-tests-langfuse</artifactId>
 	<packaging>pom</packaging>
-	<name>Quarkus Langfuse - Integration Tests</name>
+	<name>Quarkus AI Telemetry - Integration Tests - Langfuse</name>
 
 	<modules>
-		<module>langfuse-api-tests</module>
-		<module>langfuse-otel-no-lc4j-tests</module>
-		<module>langfuse-no-otel-no-lc4j-tests</module>
+		<module>api</module>
+		<module>otel-no-lc4j</module>
+		<module>no-otel-no-lc4j</module>
 	</modules>
 
 	<properties>
@@ -23,8 +23,8 @@
 
 	<dependencies>
 		<dependency>
-			<groupId>io.quarkiverse.langfuse</groupId>
-			<artifactId>quarkus-langfuse-testcontainers</artifactId>
+			<groupId>io.quarkiverse.aitelemetry</groupId>
+			<artifactId>quarkus-ai-telemetry-langfuse-testcontainers</artifactId>
 			<version>${project.version}</version>
 			<scope>test</scope>
 		</dependency>

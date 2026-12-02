@@ -1,4 +1,4 @@
-package io.quarkiverse.langfuse.client.jaxrs;
+package io.quarkiverse.aitelemetry.langfuse.client.jaxrs;
 
 import java.util.concurrent.CompletionStage;
 
@@ -13,19 +13,19 @@ import jakarta.ws.rs.Produces;
 import jakarta.ws.rs.QueryParam;
 import jakarta.ws.rs.core.MediaType;
 
-import io.quarkiverse.langfuse.api.model.UnstableCreateDashboardWidgetRequest;
-import io.quarkiverse.langfuse.api.model.UnstableDashboardWidget;
-import io.quarkiverse.langfuse.api.model.UnstableDashboardWidgetList;
-import io.quarkiverse.langfuse.api.model.UnstableDeleteDashboardWidgetResponse;
-import io.quarkiverse.langfuse.api.model.UnstableUpdateDashboardWidgetRequest;
-import io.quarkiverse.langfuse.api.unstableDashboardWidgets.UnstableDashboardWidgetsApi.APIUnstableDashboardWidgetsCreateRequest;
-import io.quarkiverse.langfuse.api.unstableDashboardWidgets.UnstableDashboardWidgetsApi.APIUnstableDashboardWidgetsDeleteRequest;
-import io.quarkiverse.langfuse.api.unstableDashboardWidgets.UnstableDashboardWidgetsApi.APIUnstableDashboardWidgetsGetRequest;
-import io.quarkiverse.langfuse.api.unstableDashboardWidgets.UnstableDashboardWidgetsApi.APIUnstableDashboardWidgetsListRequest;
-import io.quarkiverse.langfuse.api.unstableDashboardWidgets.UnstableDashboardWidgetsApi.APIUnstableDashboardWidgetsUpdateRequest;
+import io.quarkiverse.aitelemetry.langfuse.api.model.UnstableCreateDashboardWidgetRequest;
+import io.quarkiverse.aitelemetry.langfuse.api.model.UnstableDashboardWidget;
+import io.quarkiverse.aitelemetry.langfuse.api.model.UnstableDashboardWidgetList;
+import io.quarkiverse.aitelemetry.langfuse.api.model.UnstableDeleteDashboardWidgetResponse;
+import io.quarkiverse.aitelemetry.langfuse.api.model.UnstableUpdateDashboardWidgetRequest;
+import io.quarkiverse.aitelemetry.langfuse.api.unstableDashboardWidgets.UnstableDashboardWidgetsApi.APIUnstableDashboardWidgetsCreateRequest;
+import io.quarkiverse.aitelemetry.langfuse.api.unstableDashboardWidgets.UnstableDashboardWidgetsApi.APIUnstableDashboardWidgetsDeleteRequest;
+import io.quarkiverse.aitelemetry.langfuse.api.unstableDashboardWidgets.UnstableDashboardWidgetsApi.APIUnstableDashboardWidgetsGetRequest;
+import io.quarkiverse.aitelemetry.langfuse.api.unstableDashboardWidgets.UnstableDashboardWidgetsApi.APIUnstableDashboardWidgetsListRequest;
+import io.quarkiverse.aitelemetry.langfuse.api.unstableDashboardWidgets.UnstableDashboardWidgetsApi.APIUnstableDashboardWidgetsUpdateRequest;
 
 public interface QuarkusUnstableDashboardWidgetsAsyncApi
-        extends io.quarkiverse.langfuse.api.unstableDashboardWidgets.async.UnstableDashboardWidgetsApi {
+        extends io.quarkiverse.aitelemetry.langfuse.api.unstableDashboardWidgets.async.UnstableDashboardWidgetsApi {
 
     /**
      * Create a dashboard widget.

@@ -3,12 +3,12 @@
 	<modelVersion>4.0.0</modelVersion>
 
 	<parent>
-		<groupId>io.quarkiverse.langfuse</groupId>
-		<artifactId>quarkus-langfuse-integration-tests</artifactId>
+		<groupId>io.quarkiverse.aitelemetry</groupId>
+		<artifactId>quarkus-ai-telemetry-integration-tests-langfuse</artifactId>
 		<version>999-SNAPSHOT</version>
 	</parent>
-	<artifactId>quarkus-langfuse-integration-tests-langfuse-api</artifactId>
-	<name>Quarkus Langfuse - Integration Tests - Langfuse API</name>
+	<artifactId>quarkus-ai-telemetry-integration-tests-langfuse-api</artifactId>
+	<name>Quarkus AI Telemetry - Integration Tests - Langfuse - API</name>
 
 	<dependencies>
 		<dependency>
@@ -16,8 +16,8 @@
 			<artifactId>quarkus-rest-jackson</artifactId>
 		</dependency>
 		<dependency>
-			<groupId>io.quarkiverse.langfuse</groupId>
-			<artifactId>quarkus-langfuse</artifactId>
+			<groupId>io.quarkiverse.aitelemetry</groupId>
+			<artifactId>quarkus-ai-telemetry-langfuse</artifactId>
 			<version>${project.version}</version>
 		</dependency>
 		<dependency>
@@ -46,8 +46,8 @@
 		</dependency>
 		<!-- Expose the client module to integration tests compiled directly from reactor sources. -->
 		<dependency>
-			<groupId>io.quarkiverse.langfuse</groupId>
-			<artifactId>quarkus-langfuse-client</artifactId>
+			<groupId>io.quarkiverse.aitelemetry</groupId>
+			<artifactId>quarkus-ai-telemetry-langfuse-client</artifactId>
 			<version>${project.version}</version>
 		</dependency>
 	</dependencies>

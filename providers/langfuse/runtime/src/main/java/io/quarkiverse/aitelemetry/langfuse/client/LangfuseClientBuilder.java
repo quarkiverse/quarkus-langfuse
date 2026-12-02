@@ -1,4 +1,4 @@
-package io.quarkiverse.langfuse.client;
+package io.quarkiverse.aitelemetry.langfuse.client;
 
 import java.net.URI;
 import java.time.Duration;
@@ -7,8 +7,8 @@ import java.util.concurrent.TimeUnit;
 
 import org.jboss.resteasy.reactive.client.api.LoggingScope;
 
-import io.quarkiverse.langfuse.client.jaxrs.QuarkusLangfuseExceptionMapper;
-import io.quarkiverse.langfuse.config.LangfuseConfig;
+import io.quarkiverse.aitelemetry.langfuse.client.jaxrs.QuarkusLangfuseExceptionMapper;
+import io.quarkiverse.aitelemetry.langfuse.config.LangfuseConfig;
 import io.quarkus.rest.client.reactive.QuarkusRestClientBuilder;
 
 public final class LangfuseClientBuilder<T> {

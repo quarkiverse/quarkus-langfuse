@@ -1,21 +1,21 @@
-package io.quarkiverse.langfuse.api;
+package io.quarkiverse.aitelemetry.langfuse.api;
 
 import java.util.Collection;
 
-import io.quarkiverse.langfuse.api.deletion.DeletionResult;
-import io.quarkiverse.langfuse.api.model.CreatePromptRequest;
-import io.quarkiverse.langfuse.api.model.Prompt;
-import io.quarkiverse.langfuse.api.model.PromptMeta;
-import io.quarkiverse.langfuse.api.paging.Page;
-import io.quarkiverse.langfuse.api.paging.PagedResult;
-import io.quarkiverse.langfuse.api.prompts.PromptsApi.APIPromptsCreateRequest;
-import io.quarkiverse.langfuse.api.prompts.PromptsApi.APIPromptsDeleteRequest;
-import io.quarkiverse.langfuse.api.prompts.PromptsApi.APIPromptsGetRequest;
-import io.quarkiverse.langfuse.api.prompts.PromptsApi.APIPromptsListRequest;
-import io.quarkiverse.langfuse.api.prompts.async.PromptsApi;
-import io.quarkiverse.langfuse.client.LangfuseNotFoundException;
-import io.quarkiverse.langfuse.config.LangfuseConfig;
-import io.quarkiverse.langfuse.util.ValidationUtils;
+import io.quarkiverse.aitelemetry.langfuse.api.deletion.DeletionResult;
+import io.quarkiverse.aitelemetry.langfuse.api.model.CreatePromptRequest;
+import io.quarkiverse.aitelemetry.langfuse.api.model.Prompt;
+import io.quarkiverse.aitelemetry.langfuse.api.model.PromptMeta;
+import io.quarkiverse.aitelemetry.langfuse.api.paging.Page;
+import io.quarkiverse.aitelemetry.langfuse.api.paging.PagedResult;
+import io.quarkiverse.aitelemetry.langfuse.api.prompts.PromptsApi.APIPromptsCreateRequest;
+import io.quarkiverse.aitelemetry.langfuse.api.prompts.PromptsApi.APIPromptsDeleteRequest;
+import io.quarkiverse.aitelemetry.langfuse.api.prompts.PromptsApi.APIPromptsGetRequest;
+import io.quarkiverse.aitelemetry.langfuse.api.prompts.PromptsApi.APIPromptsListRequest;
+import io.quarkiverse.aitelemetry.langfuse.api.prompts.async.PromptsApi;
+import io.quarkiverse.aitelemetry.langfuse.client.LangfuseNotFoundException;
+import io.quarkiverse.aitelemetry.langfuse.config.LangfuseConfig;
+import io.quarkiverse.aitelemetry.langfuse.util.ValidationUtils;
 import io.smallrye.mutiny.Uni;
 
 final class DefaultAsyncPromptOperations extends AbstractAsyncPagedOperations<PromptMeta>

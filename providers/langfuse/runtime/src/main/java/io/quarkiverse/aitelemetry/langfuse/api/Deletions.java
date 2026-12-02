@@ -1,4 +1,4 @@
-package io.quarkiverse.langfuse.api;
+package io.quarkiverse.aitelemetry.langfuse.api;
 
 import java.util.Collection;
 import java.util.List;
@@ -11,9 +11,9 @@ import java.util.function.Consumer;
 import java.util.function.Function;
 import java.util.stream.IntStream;
 
-import io.quarkiverse.langfuse.api.deletion.DeletionOutcome;
-import io.quarkiverse.langfuse.api.deletion.DeletionResult;
-import io.quarkiverse.langfuse.client.LangfuseNotFoundException;
+import io.quarkiverse.aitelemetry.langfuse.api.deletion.DeletionOutcome;
+import io.quarkiverse.aitelemetry.langfuse.api.deletion.DeletionResult;
+import io.quarkiverse.aitelemetry.langfuse.client.LangfuseNotFoundException;
 import io.smallrye.mutiny.infrastructure.Infrastructure;
 
 /**

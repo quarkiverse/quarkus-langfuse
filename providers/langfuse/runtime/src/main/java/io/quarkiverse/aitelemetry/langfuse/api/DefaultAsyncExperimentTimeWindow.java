@@ -1,10 +1,10 @@
-package io.quarkiverse.langfuse.api;
+package io.quarkiverse.aitelemetry.langfuse.api;
 
 import java.time.OffsetDateTime;
 
-import io.quarkiverse.langfuse.api.experiments.async.ExperimentsApi;
-import io.quarkiverse.langfuse.config.LangfuseConfig;
-import io.quarkiverse.langfuse.util.ValidationUtils;
+import io.quarkiverse.aitelemetry.langfuse.api.experiments.async.ExperimentsApi;
+import io.quarkiverse.aitelemetry.langfuse.config.LangfuseConfig;
+import io.quarkiverse.aitelemetry.langfuse.util.ValidationUtils;
 
 // Both bounds are validated here rather than inside the operations, and outside any deferred
 // assembly, so an unusable window is thrown from since(...) or between(...) rather than emitted as a

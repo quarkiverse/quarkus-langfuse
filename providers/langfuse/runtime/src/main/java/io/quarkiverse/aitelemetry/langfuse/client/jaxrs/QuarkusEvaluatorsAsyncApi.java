@@ -1,4 +1,4 @@
-package io.quarkiverse.langfuse.client.jaxrs;
+package io.quarkiverse.aitelemetry.langfuse.client.jaxrs;
 
 import java.util.concurrent.CompletionStage;
 
@@ -13,23 +13,23 @@ import jakarta.ws.rs.Produces;
 import jakarta.ws.rs.QueryParam;
 import jakarta.ws.rs.core.MediaType;
 
-import io.quarkiverse.langfuse.api.evaluators.EvaluatorsApi.APIEvaluatorsCreateRequest;
-import io.quarkiverse.langfuse.api.evaluators.EvaluatorsApi.APIEvaluatorsDeleteRequest;
-import io.quarkiverse.langfuse.api.evaluators.EvaluatorsApi.APIEvaluatorsGetRequest;
-import io.quarkiverse.langfuse.api.evaluators.EvaluatorsApi.APIEvaluatorsListRequest;
-import io.quarkiverse.langfuse.api.evaluators.EvaluatorsApi.APIEvaluatorsListVersionsRequest;
-import io.quarkiverse.langfuse.api.evaluators.EvaluatorsApi.APIEvaluatorsUpdateRequest;
-import io.quarkiverse.langfuse.api.model.CreateEvaluatorRequest;
-import io.quarkiverse.langfuse.api.model.DeletedEvaluator;
-import io.quarkiverse.langfuse.api.model.Evaluator;
-import io.quarkiverse.langfuse.api.model.EvaluatorVersionsPage;
-import io.quarkiverse.langfuse.api.model.EvaluatorsPage;
-import io.quarkiverse.langfuse.api.model.UpdateEvaluatorRequest;
+import io.quarkiverse.aitelemetry.langfuse.api.evaluators.EvaluatorsApi.APIEvaluatorsCreateRequest;
+import io.quarkiverse.aitelemetry.langfuse.api.evaluators.EvaluatorsApi.APIEvaluatorsDeleteRequest;
+import io.quarkiverse.aitelemetry.langfuse.api.evaluators.EvaluatorsApi.APIEvaluatorsGetRequest;
+import io.quarkiverse.aitelemetry.langfuse.api.evaluators.EvaluatorsApi.APIEvaluatorsListRequest;
+import io.quarkiverse.aitelemetry.langfuse.api.evaluators.EvaluatorsApi.APIEvaluatorsListVersionsRequest;
+import io.quarkiverse.aitelemetry.langfuse.api.evaluators.EvaluatorsApi.APIEvaluatorsUpdateRequest;
+import io.quarkiverse.aitelemetry.langfuse.api.model.CreateEvaluatorRequest;
+import io.quarkiverse.aitelemetry.langfuse.api.model.DeletedEvaluator;
+import io.quarkiverse.aitelemetry.langfuse.api.model.Evaluator;
+import io.quarkiverse.aitelemetry.langfuse.api.model.EvaluatorVersionsPage;
+import io.quarkiverse.aitelemetry.langfuse.api.model.EvaluatorsPage;
+import io.quarkiverse.aitelemetry.langfuse.api.model.UpdateEvaluatorRequest;
 
 /**
  * Langfuse Evaluators Async API
  */
-public interface QuarkusEvaluatorsAsyncApi extends io.quarkiverse.langfuse.api.evaluators.async.EvaluatorsApi {
+public interface QuarkusEvaluatorsAsyncApi extends io.quarkiverse.aitelemetry.langfuse.api.evaluators.async.EvaluatorsApi {
 
     /**
      * Create an evaluator in the authenticated project.

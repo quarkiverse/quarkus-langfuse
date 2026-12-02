@@ -1,7 +1,7 @@
-package io.quarkiverse.langfuse.api;
+package io.quarkiverse.aitelemetry.langfuse.api;
 
-import io.quarkiverse.langfuse.api.model.Comment;
-import io.quarkiverse.langfuse.api.model.CreateCommentRequest;
+import io.quarkiverse.aitelemetry.langfuse.api.model.Comment;
+import io.quarkiverse.aitelemetry.langfuse.api.model.CreateCommentRequest;
 import io.smallrye.mutiny.Uni;
 
 /**

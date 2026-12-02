@@ -1,4 +1,4 @@
-package io.quarkiverse.langfuse.it;
+package io.quarkiverse.aitelemetry.langfuse.it;
 
 import java.util.concurrent.TimeUnit;
 
@@ -10,7 +10,7 @@ import jakarta.ws.rs.core.MediaType;
 
 import io.opentelemetry.api.common.AttributeKey;
 import io.opentelemetry.api.trace.Tracer;
-import io.quarkiverse.langfuse.runtime.otel.LangfuseSpanProcessor;
+import io.quarkiverse.aitelemetry.langfuse.runtime.otel.LangfuseSpanProcessor;
 
 /**
  * Emits a GenAI span and flushes the {@link LangfuseSpanProcessor}, so a test can verify that the exporter works in the

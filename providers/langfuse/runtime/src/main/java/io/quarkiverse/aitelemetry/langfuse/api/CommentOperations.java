@@ -1,11 +1,11 @@
-package io.quarkiverse.langfuse.api;
+package io.quarkiverse.aitelemetry.langfuse.api;
 
 import java.util.Optional;
 
-import io.quarkiverse.langfuse.api.model.Comment;
-import io.quarkiverse.langfuse.api.model.CreateCommentRequest;
-import io.quarkiverse.langfuse.api.paging.Page;
-import io.quarkiverse.langfuse.api.paging.PageSelection;
+import io.quarkiverse.aitelemetry.langfuse.api.model.Comment;
+import io.quarkiverse.aitelemetry.langfuse.api.model.CreateCommentRequest;
+import io.quarkiverse.aitelemetry.langfuse.api.paging.Page;
+import io.quarkiverse.aitelemetry.langfuse.api.paging.PageSelection;
 
 /**
  * Higher-level operations over Langfuse comments.
@@ -66,7 +66,7 @@ public sealed interface CommentOperations extends PagedOperations<Comment> permi
      * @param id the comment id to look for, must not be {@code null} or blank
      * @return the matching comment, or empty if no comment has that id
      * @throws IllegalArgumentException if {@code id} is {@code null} or blank
-     * @throws io.quarkiverse.langfuse.api.LangfuseApiException if the request fails for any reason other than the
+     * @throws io.quarkiverse.aitelemetry.langfuse.api.LangfuseApiException if the request fails for any reason other than the
      *         comment not existing
      */
     Optional<Comment> findById(String id);
@@ -83,7 +83,7 @@ public sealed interface CommentOperations extends PagedOperations<Comment> permi
      * @param request the comment to create, must not be {@code null}
      * @return the id of the created comment
      * @throws IllegalArgumentException if {@code request} is {@code null}
-     * @throws io.quarkiverse.langfuse.api.LangfuseApiException if the request fails
+     * @throws io.quarkiverse.aitelemetry.langfuse.api.LangfuseApiException if the request fails
      */
     String create(CreateCommentRequest request);
 }

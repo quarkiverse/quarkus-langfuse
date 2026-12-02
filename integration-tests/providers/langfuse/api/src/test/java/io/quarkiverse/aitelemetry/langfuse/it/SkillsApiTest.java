@@ -1,4 +1,4 @@
-package io.quarkiverse.langfuse.it;
+package io.quarkiverse.aitelemetry.langfuse.it;
 
 import static org.assertj.core.api.Assertions.assertThat;
 
@@ -12,16 +12,16 @@ import org.junit.jupiter.api.Order;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.TestMethodOrder;
 
-import io.quarkiverse.langfuse.api.LangfuseApi;
-import io.quarkiverse.langfuse.api.model.CreateSkillVersionRequest;
-import io.quarkiverse.langfuse.api.model.SkillVersionFileCreateInput;
-import io.quarkiverse.langfuse.api.model.SkillVersionFileInput;
-import io.quarkiverse.langfuse.api.model.UpdateSkillLabelsRequest;
-import io.quarkiverse.langfuse.api.skills.SkillsApi.APISkillsCreateVersionRequest;
-import io.quarkiverse.langfuse.api.skills.SkillsApi.APISkillsDeleteVersionRequest;
-import io.quarkiverse.langfuse.api.skills.SkillsApi.APISkillsGetRequest;
-import io.quarkiverse.langfuse.api.skills.SkillsApi.APISkillsListRequest;
-import io.quarkiverse.langfuse.api.skills.SkillsApi.APISkillsSetLabelsRequest;
+import io.quarkiverse.aitelemetry.langfuse.api.LangfuseApi;
+import io.quarkiverse.aitelemetry.langfuse.api.model.CreateSkillVersionRequest;
+import io.quarkiverse.aitelemetry.langfuse.api.model.SkillVersionFileCreateInput;
+import io.quarkiverse.aitelemetry.langfuse.api.model.SkillVersionFileInput;
+import io.quarkiverse.aitelemetry.langfuse.api.model.UpdateSkillLabelsRequest;
+import io.quarkiverse.aitelemetry.langfuse.api.skills.SkillsApi.APISkillsCreateVersionRequest;
+import io.quarkiverse.aitelemetry.langfuse.api.skills.SkillsApi.APISkillsDeleteVersionRequest;
+import io.quarkiverse.aitelemetry.langfuse.api.skills.SkillsApi.APISkillsGetRequest;
+import io.quarkiverse.aitelemetry.langfuse.api.skills.SkillsApi.APISkillsListRequest;
+import io.quarkiverse.aitelemetry.langfuse.api.skills.SkillsApi.APISkillsSetLabelsRequest;
 import io.quarkus.test.junit.QuarkusTest;
 
 @TestMethodOrder(MethodOrderer.OrderAnnotation.class)

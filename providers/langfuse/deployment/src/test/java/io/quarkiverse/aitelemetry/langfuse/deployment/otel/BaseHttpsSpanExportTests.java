@@ -1,4 +1,4 @@
-package io.quarkiverse.langfuse.deployment.otel;
+package io.quarkiverse.aitelemetry.langfuse.deployment.otel;
 
 import static com.github.tomakehurst.wiremock.client.WireMock.equalTo;
 import static com.github.tomakehurst.wiremock.client.WireMock.postRequestedFor;
@@ -18,8 +18,8 @@ import org.junit.jupiter.api.Test;
 
 import io.opentelemetry.api.trace.Tracer;
 import io.opentelemetry.semconv.incubating.GenAiIncubatingAttributes;
-import io.quarkiverse.langfuse.config.LangfuseConfig;
-import io.quarkiverse.langfuse.runtime.otel.LangfuseSpanProcessor;
+import io.quarkiverse.aitelemetry.langfuse.config.LangfuseConfig;
+import io.quarkiverse.aitelemetry.langfuse.runtime.otel.LangfuseSpanProcessor;
 import io.quarkus.test.QuarkusExtensionTest;
 
 /**
@@ -28,7 +28,7 @@ import io.quarkus.test.QuarkusExtensionTest;
  */
 abstract class BaseHttpsSpanExportTests {
     static final String TLS_CONFIGURATION_NAME = "langfuse-test";
-    static final String FAILURE_LOGGER = "io.quarkiverse.langfuse.runtime.otel.FailureLoggingSpanExporter";
+    static final String FAILURE_LOGGER = "io.quarkiverse.aitelemetry.langfuse.runtime.otel.FailureLoggingSpanExporter";
 
     private static final String PUBLIC_KEY = "pk-lf-test";
     private static final String SECRET_KEY = "sk-lf-test";
@@ -53,7 +53,7 @@ abstract class BaseHttpsSpanExportTests {
                         .addClasses(BaseHttpsSpanExportTests.class, HttpsLangfuseServer.class))
                 .setBeforeAllCustomizer(langfuse::start)
                 .setAfterAllCustomizer(langfuse::stop)
-                .overrideConfigKey("quarkus.langfuse.devservices.enabled", "false")
+                .overrideConfigKey("quarkus.ai-telemetry.langfuse.devservices.enabled", "false")
                 // Sample every span: Quarkus 4 defaults to 10%, which would make the export assertions flaky
                 .overrideConfigKey("quarkus.otel.traces.sampler", "always_on")
                 .overrideConfigKey("quarkus.tls.%s.trust-store.pem.certs".formatted(TLS_CONFIGURATION_NAME),

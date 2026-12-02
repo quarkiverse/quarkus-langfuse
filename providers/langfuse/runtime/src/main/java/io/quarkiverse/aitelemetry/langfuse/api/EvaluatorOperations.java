@@ -1,19 +1,19 @@
-package io.quarkiverse.langfuse.api;
+package io.quarkiverse.aitelemetry.langfuse.api;
 
 import java.util.Arrays;
 import java.util.Collection;
 import java.util.Collections;
 import java.util.Optional;
 
-import io.quarkiverse.langfuse.api.cursor.Cursor;
-import io.quarkiverse.langfuse.api.cursor.CursorSelection;
-import io.quarkiverse.langfuse.api.deletion.DeletionOutcome;
-import io.quarkiverse.langfuse.api.deletion.DeletionResult;
-import io.quarkiverse.langfuse.api.model.CreateCodeEvaluatorRequest1;
-import io.quarkiverse.langfuse.api.model.CreateEvaluatorRequest;
-import io.quarkiverse.langfuse.api.model.CreateLlmAsJudgeEvaluatorRequest1;
-import io.quarkiverse.langfuse.api.model.Evaluator;
-import io.quarkiverse.langfuse.util.ValidationUtils;
+import io.quarkiverse.aitelemetry.langfuse.api.cursor.Cursor;
+import io.quarkiverse.aitelemetry.langfuse.api.cursor.CursorSelection;
+import io.quarkiverse.aitelemetry.langfuse.api.deletion.DeletionOutcome;
+import io.quarkiverse.aitelemetry.langfuse.api.deletion.DeletionResult;
+import io.quarkiverse.aitelemetry.langfuse.api.model.CreateCodeEvaluatorRequest1;
+import io.quarkiverse.aitelemetry.langfuse.api.model.CreateEvaluatorRequest;
+import io.quarkiverse.aitelemetry.langfuse.api.model.CreateLlmAsJudgeEvaluatorRequest1;
+import io.quarkiverse.aitelemetry.langfuse.api.model.Evaluator;
+import io.quarkiverse.aitelemetry.langfuse.util.ValidationUtils;
 
 /**
  * Higher-level operations over Langfuse evaluators.
@@ -41,7 +41,7 @@ public sealed interface EvaluatorOperations extends CursorOperations<Evaluator>
      * @param id the evaluator id to look for, must not be {@code null} or blank
      * @return the matching evaluator, or empty if no evaluator has that id
      * @throws IllegalArgumentException if {@code id} is {@code null} or blank
-     * @throws io.quarkiverse.langfuse.api.LangfuseApiException if the request fails for any reason other than the
+     * @throws io.quarkiverse.aitelemetry.langfuse.api.LangfuseApiException if the request fails for any reason other than the
      *         evaluator not existing
      */
     Optional<Evaluator> findById(String id);
@@ -56,7 +56,7 @@ public sealed interface EvaluatorOperations extends CursorOperations<Evaluator>
      * @param evaluatorName the evaluator name to look for, must not be {@code null} or blank
      * @return the matching evaluator, or empty if no evaluator has that name
      * @throws IllegalArgumentException if {@code evaluatorName} is {@code null} or blank
-     * @throws io.quarkiverse.langfuse.api.LangfuseApiException if the request fails for any reason other than the
+     * @throws io.quarkiverse.aitelemetry.langfuse.api.LangfuseApiException if the request fails for any reason other than the
      *         evaluator not existing
      */
     Optional<Evaluator> findByName(String evaluatorName);
@@ -67,7 +67,7 @@ public sealed interface EvaluatorOperations extends CursorOperations<Evaluator>
      * @param evaluatorName the evaluator name to look for, must not be {@code null} or blank
      * @return {@code true} if an evaluator with that name exists
      * @throws IllegalArgumentException if {@code evaluatorName} is {@code null} or blank
-     * @throws io.quarkiverse.langfuse.api.LangfuseApiException if the request fails for any reason other than the
+     * @throws io.quarkiverse.aitelemetry.langfuse.api.LangfuseApiException if the request fails for any reason other than the
      *         evaluator not existing
      */
     default boolean exists(String evaluatorName) {

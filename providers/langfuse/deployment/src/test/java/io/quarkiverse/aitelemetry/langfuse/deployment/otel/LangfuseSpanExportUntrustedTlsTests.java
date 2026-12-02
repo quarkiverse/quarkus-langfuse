@@ -1,4 +1,4 @@
-package io.quarkiverse.langfuse.deployment.otel;
+package io.quarkiverse.aitelemetry.langfuse.deployment.otel;
 
 import static com.github.tomakehurst.wiremock.client.WireMock.postRequestedFor;
 import static com.github.tomakehurst.wiremock.client.WireMock.urlPathEqualTo;
@@ -17,8 +17,8 @@ import org.junit.jupiter.api.extension.RegisterExtension;
 
 import io.opentelemetry.api.trace.Tracer;
 import io.opentelemetry.semconv.incubating.GenAiIncubatingAttributes;
-import io.quarkiverse.langfuse.config.LangfuseConfig;
-import io.quarkiverse.langfuse.runtime.otel.LangfuseSpanProcessor;
+import io.quarkiverse.aitelemetry.langfuse.config.LangfuseConfig;
+import io.quarkiverse.aitelemetry.langfuse.runtime.otel.LangfuseSpanProcessor;
 import io.quarkus.test.QuarkusExtensionTest;
 
 /**
@@ -26,7 +26,7 @@ import io.quarkus.test.QuarkusExtensionTest;
  * must fail and exactly one warning naming the target URL and carrying the cause must be logged.
  */
 class LangfuseSpanExportUntrustedTlsTests {
-    private static final String FAILURE_LOGGER = "io.quarkiverse.langfuse.runtime.otel.FailureLoggingSpanExporter";
+    private static final String FAILURE_LOGGER = "io.quarkiverse.aitelemetry.langfuse.runtime.otel.FailureLoggingSpanExporter";
     private static final HttpsLangfuseServer LANGFUSE = new HttpsLangfuseServer();
 
     @RegisterExtension
@@ -35,7 +35,7 @@ class LangfuseSpanExportUntrustedTlsTests {
                     .addClasses(HttpsLangfuseServer.class))
             .setBeforeAllCustomizer(LANGFUSE::start)
             .setAfterAllCustomizer(LANGFUSE::stop)
-            .overrideConfigKey("quarkus.langfuse.devservices.enabled", "false")
+            .overrideConfigKey("quarkus.ai-telemetry.langfuse.devservices.enabled", "false")
             // Sample every span: Quarkus 4 defaults to 10%, which would make the export assertions flaky
             .overrideConfigKey("quarkus.otel.traces.sampler", "always_on")
             .overrideRuntimeConfigKey(LangfuseConfig.BASE_URL_KEY, HttpsLangfuseServer.BASE_URL)

@@ -3,7 +3,7 @@
  *
  * <p>
  * No Langfuse endpoint deletes more than one resource at a time, so a batch delete in
- * {@link io.quarkiverse.langfuse.api} is client-side iteration and can partially apply. These types
+ * {@link io.quarkiverse.aitelemetry.langfuse.api} is client-side iteration and can partially apply. These types
  * are the vocabulary for describing what happened to each identifier, rather than a contract any
  * domain must conform to - each domain chooses for itself what it keys its deletes on.
  * <ul>
@@ -13,4 +13,4 @@
  * operation, keyed by identifier</li>
  * </ul>
  */
-package io.quarkiverse.langfuse.api.deletion;
+package io.quarkiverse.aitelemetry.langfuse.api.deletion;

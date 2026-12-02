@@ -1,16 +1,16 @@
-package io.quarkiverse.langfuse.api;
+package io.quarkiverse.aitelemetry.langfuse.api;
 
 import java.util.Arrays;
 import java.util.Collection;
 import java.util.Collections;
 
-import io.quarkiverse.langfuse.api.cursor.Cursor;
-import io.quarkiverse.langfuse.api.cursor.CursorSelection;
-import io.quarkiverse.langfuse.api.deletion.DeletionOutcome;
-import io.quarkiverse.langfuse.api.deletion.DeletionResult;
-import io.quarkiverse.langfuse.api.model.CreateScoreRequest;
-import io.quarkiverse.langfuse.api.model.CreateScoresResponse;
-import io.quarkiverse.langfuse.api.model.ScoreV3;
+import io.quarkiverse.aitelemetry.langfuse.api.cursor.Cursor;
+import io.quarkiverse.aitelemetry.langfuse.api.cursor.CursorSelection;
+import io.quarkiverse.aitelemetry.langfuse.api.deletion.DeletionOutcome;
+import io.quarkiverse.aitelemetry.langfuse.api.deletion.DeletionResult;
+import io.quarkiverse.aitelemetry.langfuse.api.model.CreateScoreRequest;
+import io.quarkiverse.aitelemetry.langfuse.api.model.CreateScoresResponse;
+import io.quarkiverse.aitelemetry.langfuse.api.model.ScoreV3;
 
 /**
  * Higher-level operations over Langfuse scores.
@@ -90,7 +90,7 @@ public sealed interface ScoreOperations extends CursorOperations<ScoreV3> permit
      *        elements; may be empty, in which case an empty batch is sent
      * @return Langfuse's answer for the batch
      * @throws IllegalArgumentException if {@code requests} is {@code null} or contains {@code null}
-     * @throws io.quarkiverse.langfuse.api.LangfuseApiException if the request fails
+     * @throws io.quarkiverse.aitelemetry.langfuse.api.LangfuseApiException if the request fails
      */
     CreateScoresResponse create(Collection<CreateScoreRequest> requests);
 

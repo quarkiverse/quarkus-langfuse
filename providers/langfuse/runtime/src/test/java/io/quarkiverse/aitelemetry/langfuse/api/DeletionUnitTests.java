@@ -1,4 +1,4 @@
-package io.quarkiverse.langfuse.api;
+package io.quarkiverse.aitelemetry.langfuse.api;
 
 import static org.assertj.core.api.Assertions.assertThat;
 
@@ -9,11 +9,11 @@ import java.util.function.Function;
 
 import org.junit.jupiter.api.Test;
 
-import io.quarkiverse.langfuse.api.deletion.DeletionOutcome;
-import io.quarkiverse.langfuse.api.deletion.DeletionOutcome.Deleted;
-import io.quarkiverse.langfuse.api.deletion.DeletionOutcome.Failed;
-import io.quarkiverse.langfuse.api.deletion.DeletionOutcome.NotFound;
-import io.quarkiverse.langfuse.client.LangfuseNotFoundException;
+import io.quarkiverse.aitelemetry.langfuse.api.deletion.DeletionOutcome;
+import io.quarkiverse.aitelemetry.langfuse.api.deletion.DeletionOutcome.Deleted;
+import io.quarkiverse.aitelemetry.langfuse.api.deletion.DeletionOutcome.Failed;
+import io.quarkiverse.aitelemetry.langfuse.api.deletion.DeletionOutcome.NotFound;
+import io.quarkiverse.aitelemetry.langfuse.client.LangfuseNotFoundException;
 import io.smallrye.mutiny.Uni;
 
 class DeletionUnitTests {

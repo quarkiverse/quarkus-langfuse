@@ -1,4 +1,4 @@
-package io.quarkiverse.langfuse.ai;
+package io.quarkiverse.aitelemetry.langfuse.ai;
 
 import jakarta.enterprise.context.ApplicationScoped;
 

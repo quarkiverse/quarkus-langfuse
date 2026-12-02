@@ -1,14 +1,14 @@
-package io.quarkiverse.langfuse.api;
+package io.quarkiverse.aitelemetry.langfuse.api;
 
 import java.util.Optional;
 import java.util.function.Function;
 import java.util.stream.Stream;
 
-import io.quarkiverse.langfuse.api.paging.Page;
-import io.quarkiverse.langfuse.api.paging.PageSelection;
-import io.quarkiverse.langfuse.api.paging.PagedResult;
-import io.quarkiverse.langfuse.client.LangfuseNotFoundException;
-import io.quarkiverse.langfuse.config.LangfuseConfig;
+import io.quarkiverse.aitelemetry.langfuse.api.paging.Page;
+import io.quarkiverse.aitelemetry.langfuse.api.paging.PageSelection;
+import io.quarkiverse.aitelemetry.langfuse.api.paging.PagedResult;
+import io.quarkiverse.aitelemetry.langfuse.client.LangfuseNotFoundException;
+import io.quarkiverse.aitelemetry.langfuse.config.LangfuseConfig;
 
 /**
  * Supplies the shared implementation of {@link PagedOperations} for every page-addressed domain:

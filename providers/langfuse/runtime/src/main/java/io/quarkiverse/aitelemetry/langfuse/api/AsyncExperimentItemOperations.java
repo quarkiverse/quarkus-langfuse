@@ -1,6 +1,6 @@
-package io.quarkiverse.langfuse.api;
+package io.quarkiverse.aitelemetry.langfuse.api;
 
-import io.quarkiverse.langfuse.api.model.ExperimentItem;
+import io.quarkiverse.aitelemetry.langfuse.api.model.ExperimentItem;
 
 /**
  * Higher-level operations over Langfuse experiment items, returning Mutiny types.

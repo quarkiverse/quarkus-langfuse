@@ -1,4 +1,4 @@
-package io.quarkiverse.langfuse.client.jaxrs;
+package io.quarkiverse.aitelemetry.langfuse.client.jaxrs;
 
 import java.time.OffsetDateTime;
 
@@ -13,18 +13,18 @@ import jakarta.ws.rs.Produces;
 import jakarta.ws.rs.QueryParam;
 import jakarta.ws.rs.core.MediaType;
 
-import io.quarkiverse.langfuse.api.model.CreateSkillVersionRequest;
-import io.quarkiverse.langfuse.api.model.DeleteSkillVersionResponse;
-import io.quarkiverse.langfuse.api.model.SkillFileContentsResponse;
-import io.quarkiverse.langfuse.api.model.SkillMetaListResponse;
-import io.quarkiverse.langfuse.api.model.SkillVersion;
-import io.quarkiverse.langfuse.api.model.UpdateSkillLabelsRequest;
-import io.quarkiverse.langfuse.api.model.UpdateSkillRequest;
+import io.quarkiverse.aitelemetry.langfuse.api.model.CreateSkillVersionRequest;
+import io.quarkiverse.aitelemetry.langfuse.api.model.DeleteSkillVersionResponse;
+import io.quarkiverse.aitelemetry.langfuse.api.model.SkillFileContentsResponse;
+import io.quarkiverse.aitelemetry.langfuse.api.model.SkillMetaListResponse;
+import io.quarkiverse.aitelemetry.langfuse.api.model.SkillVersion;
+import io.quarkiverse.aitelemetry.langfuse.api.model.UpdateSkillLabelsRequest;
+import io.quarkiverse.aitelemetry.langfuse.api.model.UpdateSkillRequest;
 
 /**
  * Langfuse Skills API
  */
-public interface QuarkusSkillsApi extends io.quarkiverse.langfuse.api.skills.SkillsApi {
+public interface QuarkusSkillsApi extends io.quarkiverse.aitelemetry.langfuse.api.skills.SkillsApi {
 
     /**
      * List skills with metadata and timestamps from their latest version

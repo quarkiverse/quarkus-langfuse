@@ -1,14 +1,14 @@
-package io.quarkiverse.langfuse.api;
+package io.quarkiverse.aitelemetry.langfuse.api;
 
 import java.util.Arrays;
 import java.util.Collection;
 import java.util.Collections;
 import java.util.Objects;
 
-import io.quarkiverse.langfuse.api.deletion.DeletionOutcome;
-import io.quarkiverse.langfuse.api.deletion.DeletionResult;
-import io.quarkiverse.langfuse.api.model.LlmConnection;
-import io.quarkiverse.langfuse.api.model.UpsertLlmConnectionRequest;
+import io.quarkiverse.aitelemetry.langfuse.api.deletion.DeletionOutcome;
+import io.quarkiverse.aitelemetry.langfuse.api.deletion.DeletionResult;
+import io.quarkiverse.aitelemetry.langfuse.api.model.LlmConnection;
+import io.quarkiverse.aitelemetry.langfuse.api.model.UpsertLlmConnectionRequest;
 import io.smallrye.mutiny.Uni;
 
 /**

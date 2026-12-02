@@ -1,4 +1,4 @@
-package io.quarkiverse.langfuse.client.jaxrs;
+package io.quarkiverse.aitelemetry.langfuse.client.jaxrs;
 
 import jakarta.ws.rs.Consumes;
 import jakarta.ws.rs.DELETE;
@@ -11,14 +11,14 @@ import jakarta.ws.rs.Produces;
 import jakarta.ws.rs.QueryParam;
 import jakarta.ws.rs.core.MediaType;
 
-import io.quarkiverse.langfuse.api.model.CreateModelRequest;
-import io.quarkiverse.langfuse.api.model.Model;
-import io.quarkiverse.langfuse.api.model.PaginatedModels;
+import io.quarkiverse.aitelemetry.langfuse.api.model.CreateModelRequest;
+import io.quarkiverse.aitelemetry.langfuse.api.model.Model;
+import io.quarkiverse.aitelemetry.langfuse.api.model.PaginatedModels;
 
 /**
  * Langfuse Models API
  */
-public interface QuarkusModelsApi extends io.quarkiverse.langfuse.api.models.ModelsApi {
+public interface QuarkusModelsApi extends io.quarkiverse.aitelemetry.langfuse.api.models.ModelsApi {
 
     /**
      * Create a model

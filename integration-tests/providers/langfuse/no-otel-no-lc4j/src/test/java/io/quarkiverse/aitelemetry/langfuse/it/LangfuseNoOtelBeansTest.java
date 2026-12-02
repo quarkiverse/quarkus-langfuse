@@ -1,4 +1,4 @@
-package io.quarkiverse.langfuse.it;
+package io.quarkiverse.aitelemetry.langfuse.it;
 
 import static org.assertj.core.api.Assertions.assertThat;
 
@@ -8,10 +8,10 @@ import jakarta.inject.Inject;
 import org.eclipse.microprofile.config.ConfigProvider;
 import org.junit.jupiter.api.Test;
 
-import io.quarkiverse.langfuse.api.LangfuseApi;
-import io.quarkiverse.langfuse.client.QuarkusLangfuseAsyncClient;
-import io.quarkiverse.langfuse.client.QuarkusLangfuseClient;
-import io.quarkiverse.langfuse.runtime.langchain4j.LangfuseLangchain4jConfigSourceFactory;
+import io.quarkiverse.aitelemetry.langfuse.api.LangfuseApi;
+import io.quarkiverse.aitelemetry.langfuse.client.QuarkusLangfuseAsyncClient;
+import io.quarkiverse.aitelemetry.langfuse.client.QuarkusLangfuseClient;
+import io.quarkiverse.aitelemetry.langfuse.runtime.langchain4j.LangfuseLangchain4jConfigSourceFactory;
 import io.quarkus.test.junit.QuarkusTest;
 
 @QuarkusTest
@@ -49,7 +49,7 @@ class LangfuseNoOtelBeansTest {
 
     @Test
     void langfuseSpanProcessorNotLoadable() {
-        assertThat(isClassLoadable("io.quarkiverse.langfuse.runtime.otel.LangfuseSpanProcessor"))
+        assertThat(isClassLoadable("io.quarkiverse.aitelemetry.langfuse.runtime.otel.LangfuseSpanProcessor"))
                 .as("LangfuseSpanProcessor should not be loadable when OTel is absent")
                 .isFalse();
     }

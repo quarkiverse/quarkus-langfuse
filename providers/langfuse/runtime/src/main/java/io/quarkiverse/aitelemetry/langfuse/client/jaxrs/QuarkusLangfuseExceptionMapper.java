@@ -1,4 +1,4 @@
-package io.quarkiverse.langfuse.client.jaxrs;
+package io.quarkiverse.aitelemetry.langfuse.client.jaxrs;
 
 import java.util.Optional;
 
@@ -7,11 +7,11 @@ import jakarta.ws.rs.core.Response.Status;
 
 import org.eclipse.microprofile.rest.client.ext.ResponseExceptionMapper;
 
-import io.quarkiverse.langfuse.api.LangfuseApiException;
-import io.quarkiverse.langfuse.api.LangfuseErrorBody;
-import io.quarkiverse.langfuse.client.LangfuseAuthenticationException;
-import io.quarkiverse.langfuse.client.LangfuseAuthorizationException;
-import io.quarkiverse.langfuse.client.LangfuseNotFoundException;
+import io.quarkiverse.aitelemetry.langfuse.api.LangfuseApiException;
+import io.quarkiverse.aitelemetry.langfuse.api.LangfuseErrorBody;
+import io.quarkiverse.aitelemetry.langfuse.client.LangfuseAuthenticationException;
+import io.quarkiverse.aitelemetry.langfuse.client.LangfuseAuthorizationException;
+import io.quarkiverse.aitelemetry.langfuse.client.LangfuseNotFoundException;
 
 public class QuarkusLangfuseExceptionMapper implements ResponseExceptionMapper<LangfuseApiException> {
 

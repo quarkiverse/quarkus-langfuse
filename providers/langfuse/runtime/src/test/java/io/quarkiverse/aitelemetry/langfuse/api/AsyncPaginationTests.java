@@ -1,4 +1,4 @@
-package io.quarkiverse.langfuse.api;
+package io.quarkiverse.aitelemetry.langfuse.api;
 
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.tuple;
@@ -9,10 +9,10 @@ import java.util.stream.IntStream;
 
 import org.junit.jupiter.api.Test;
 
-import io.quarkiverse.langfuse.api.cursor.CursorResult;
-import io.quarkiverse.langfuse.api.cursor.CursorSelection;
-import io.quarkiverse.langfuse.api.paging.PageSelection;
-import io.quarkiverse.langfuse.api.paging.PagedResult;
+import io.quarkiverse.aitelemetry.langfuse.api.cursor.CursorResult;
+import io.quarkiverse.aitelemetry.langfuse.api.cursor.CursorSelection;
+import io.quarkiverse.aitelemetry.langfuse.api.paging.PageSelection;
+import io.quarkiverse.aitelemetry.langfuse.api.paging.PagedResult;
 import io.smallrye.mutiny.Multi;
 
 class AsyncPaginationTests {

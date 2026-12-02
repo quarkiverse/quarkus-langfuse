@@ -1,4 +1,4 @@
-package io.quarkiverse.langfuse.runtime.otel;
+package io.quarkiverse.aitelemetry.langfuse.runtime.otel;
 
 import java.util.Collection;
 
@@ -8,7 +8,7 @@ import io.opentelemetry.sdk.common.CompletableResultCode;
 import io.opentelemetry.sdk.trace.data.DelegatingSpanData;
 import io.opentelemetry.sdk.trace.data.SpanData;
 import io.opentelemetry.sdk.trace.export.SpanExporter;
-import io.quarkiverse.langfuse.config.LangfuseConfig;
+import io.quarkiverse.aitelemetry.langfuse.config.LangfuseConfig;
 import io.quarkus.logging.Log;
 
 /**

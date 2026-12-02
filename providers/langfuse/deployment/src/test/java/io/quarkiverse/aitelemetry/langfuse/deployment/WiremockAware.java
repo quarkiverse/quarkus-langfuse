@@ -1,4 +1,4 @@
-package io.quarkiverse.langfuse.deployment;
+package io.quarkiverse.aitelemetry.langfuse.deployment;
 
 import static org.assertj.core.api.Assertions.assertThat;
 

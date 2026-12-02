@@ -1,4 +1,4 @@
-package io.quarkiverse.langfuse.api.paging;
+package io.quarkiverse.aitelemetry.langfuse.api.paging;
 
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.assertThatIllegalArgumentException;

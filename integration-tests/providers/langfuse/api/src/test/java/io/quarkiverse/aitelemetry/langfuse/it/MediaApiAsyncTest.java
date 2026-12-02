@@ -1,4 +1,4 @@
-package io.quarkiverse.langfuse.it;
+package io.quarkiverse.aitelemetry.langfuse.it;
 
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.awaitility.Awaitility.await;
@@ -13,13 +13,13 @@ import org.junit.jupiter.api.Order;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.TestMethodOrder;
 
-import io.quarkiverse.langfuse.api.LangfuseApi;
-import io.quarkiverse.langfuse.api.LangfuseApiException;
-import io.quarkiverse.langfuse.api.media.MediaApi.APIMediaGetUploadUrlRequest;
-import io.quarkiverse.langfuse.api.media.MediaApi.APIMediaPatchRequest;
-import io.quarkiverse.langfuse.api.model.GetMediaUploadUrlRequest;
-import io.quarkiverse.langfuse.api.model.MediaContentType;
-import io.quarkiverse.langfuse.api.model.PatchMediaBody;
+import io.quarkiverse.aitelemetry.langfuse.api.LangfuseApi;
+import io.quarkiverse.aitelemetry.langfuse.api.LangfuseApiException;
+import io.quarkiverse.aitelemetry.langfuse.api.media.MediaApi.APIMediaGetUploadUrlRequest;
+import io.quarkiverse.aitelemetry.langfuse.api.media.MediaApi.APIMediaPatchRequest;
+import io.quarkiverse.aitelemetry.langfuse.api.model.GetMediaUploadUrlRequest;
+import io.quarkiverse.aitelemetry.langfuse.api.model.MediaContentType;
+import io.quarkiverse.aitelemetry.langfuse.api.model.PatchMediaBody;
 import io.quarkus.test.junit.QuarkusTest;
 
 @TestMethodOrder(MethodOrderer.OrderAnnotation.class)

@@ -1,4 +1,4 @@
-package io.quarkiverse.langfuse.it;
+package io.quarkiverse.aitelemetry.langfuse.it;
 
 import static org.assertj.core.api.Assertions.assertThat;
 
@@ -10,10 +10,10 @@ import jakarta.inject.Inject;
 
 import org.junit.jupiter.api.Test;
 
-import io.quarkiverse.langfuse.api.AsyncLangfuseOperations;
-import io.quarkiverse.langfuse.api.LangfuseOperations;
-import io.quarkiverse.langfuse.api.deletion.DeletionOutcome;
-import io.quarkiverse.langfuse.client.LangfuseAuthenticationException;
+import io.quarkiverse.aitelemetry.langfuse.api.AsyncLangfuseOperations;
+import io.quarkiverse.aitelemetry.langfuse.api.LangfuseOperations;
+import io.quarkiverse.aitelemetry.langfuse.api.deletion.DeletionOutcome;
+import io.quarkiverse.aitelemetry.langfuse.client.LangfuseAuthenticationException;
 import io.quarkus.test.junit.QuarkusTest;
 import io.quarkus.test.junit.QuarkusTestProfile;
 import io.quarkus.test.junit.TestProfile;
@@ -44,7 +44,7 @@ class FailedDeleteOutcomeTests {
     public static class InvalidCredentialsProfile implements QuarkusTestProfile {
         @Override
         public Map<String, String> getConfigOverrides() {
-            return Map.of("quarkus.langfuse.secret-key", "sk-lf-invalid-" + UUID.randomUUID());
+            return Map.of("quarkus.ai-telemetry.langfuse.secret-key", "sk-lf-invalid-" + UUID.randomUUID());
         }
     }
 

@@ -1,4 +1,4 @@
-package io.quarkiverse.langfuse.it;
+package io.quarkiverse.aitelemetry.langfuse.it;
 
 import static org.assertj.core.api.Assertions.assertThat;
 
@@ -15,21 +15,21 @@ import org.junit.jupiter.api.Order;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.TestMethodOrder;
 
-import io.quarkiverse.langfuse.api.AsyncLangfuseOperations;
-import io.quarkiverse.langfuse.api.LangfuseApi;
-import io.quarkiverse.langfuse.api.LangfuseApiException;
-import io.quarkiverse.langfuse.api.LangfuseOperations;
-import io.quarkiverse.langfuse.api.ObservationFilter;
-import io.quarkiverse.langfuse.api.ScoreFilter;
-import io.quarkiverse.langfuse.api.cursor.Cursor;
-import io.quarkiverse.langfuse.api.cursor.CursorResult;
-import io.quarkiverse.langfuse.api.cursor.CursorSelection;
-import io.quarkiverse.langfuse.api.model.CreateScoreRequest;
-import io.quarkiverse.langfuse.api.model.CreateScoreSource;
-import io.quarkiverse.langfuse.api.model.CreateScoreValue;
-import io.quarkiverse.langfuse.api.model.ObservationV2;
-import io.quarkiverse.langfuse.api.model.ScoreDataType;
-import io.quarkiverse.langfuse.api.model.ScoreV3;
+import io.quarkiverse.aitelemetry.langfuse.api.AsyncLangfuseOperations;
+import io.quarkiverse.aitelemetry.langfuse.api.LangfuseApi;
+import io.quarkiverse.aitelemetry.langfuse.api.LangfuseApiException;
+import io.quarkiverse.aitelemetry.langfuse.api.LangfuseOperations;
+import io.quarkiverse.aitelemetry.langfuse.api.ObservationFilter;
+import io.quarkiverse.aitelemetry.langfuse.api.ScoreFilter;
+import io.quarkiverse.aitelemetry.langfuse.api.cursor.Cursor;
+import io.quarkiverse.aitelemetry.langfuse.api.cursor.CursorResult;
+import io.quarkiverse.aitelemetry.langfuse.api.cursor.CursorSelection;
+import io.quarkiverse.aitelemetry.langfuse.api.model.CreateScoreRequest;
+import io.quarkiverse.aitelemetry.langfuse.api.model.CreateScoreSource;
+import io.quarkiverse.aitelemetry.langfuse.api.model.CreateScoreValue;
+import io.quarkiverse.aitelemetry.langfuse.api.model.ObservationV2;
+import io.quarkiverse.aitelemetry.langfuse.api.model.ScoreDataType;
+import io.quarkiverse.aitelemetry.langfuse.api.model.ScoreV3;
 import io.quarkus.test.junit.QuarkusTest;
 import io.smallrye.mutiny.Uni;
 

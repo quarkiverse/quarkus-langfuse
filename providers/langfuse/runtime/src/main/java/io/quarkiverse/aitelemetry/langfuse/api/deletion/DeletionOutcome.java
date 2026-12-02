@@ -1,4 +1,4 @@
-package io.quarkiverse.langfuse.api.deletion;
+package io.quarkiverse.aitelemetry.langfuse.api.deletion;
 
 /**
  * The terminal state of deleting one identifier.
@@ -15,9 +15,9 @@ package io.quarkiverse.langfuse.api.deletion;
  * such call site:
  *
  * <pre>{@code
- * import io.quarkiverse.langfuse.api.deletion.DeletionOutcome.Deleted;
- * import io.quarkiverse.langfuse.api.deletion.DeletionOutcome.Failed;
- * import io.quarkiverse.langfuse.api.deletion.DeletionOutcome.NotFound;
+ * import io.quarkiverse.aitelemetry.langfuse.api.deletion.DeletionOutcome.Deleted;
+ * import io.quarkiverse.aitelemetry.langfuse.api.deletion.DeletionOutcome.Failed;
+ * import io.quarkiverse.aitelemetry.langfuse.api.deletion.DeletionOutcome.NotFound;
  *
  * var message = switch (outcome) {
  *     case Deleted d -> "deleted %s".formatted(d.identifier());
@@ -116,7 +116,7 @@ public sealed interface DeletionOutcome permits DeletionOutcome.Deleted, Deletio
      *
      * <p>
      * Do not confuse this with
-     * {@link io.quarkiverse.langfuse.client.LangfuseNotFoundException}, which is the wire-level
+     * {@link io.quarkiverse.aitelemetry.langfuse.client.LangfuseNotFoundException}, which is the wire-level
      * exception this outcome is mapped <em>from</em>. That exception never reaches the caller of a
      * delete operation; it is caught and turned into one of these. It is also the <em>only</em>
      * exception treated as absence - every other failure becomes a {@link Failed}, so a rejected

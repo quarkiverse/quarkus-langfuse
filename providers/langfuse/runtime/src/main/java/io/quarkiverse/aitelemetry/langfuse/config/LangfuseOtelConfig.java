@@ -1,4 +1,4 @@
-package io.quarkiverse.langfuse.config;
+package io.quarkiverse.aitelemetry.langfuse.config;
 
 import java.util.Optional;
 import java.util.OptionalInt;
@@ -13,7 +13,7 @@ import io.smallrye.config.WithDefault;
  * OpenTelemetry-related aspects of Langfuse integration.
  *
  * Example configuration key prefix in the application.properties or equivalent:
- * {@code quarkus.langfuse.otel}
+ * {@code quarkus.ai-telemetry.langfuse.otel}
  */
 @ConfigGroup
 public interface LangfuseOtelConfig {
@@ -28,7 +28,7 @@ public interface LangfuseOtelConfig {
      * The full URL used for ingesting traces in the OpenTelemetry integration
      * for Langfuse. The URL points to the endpoint where trace data is exported.
      */
-    @WithDefault("${quarkus.langfuse.base-url}/${quarkus.langfuse.otel.trace-ingestion-path}")
+    @WithDefault("${quarkus.ai-telemetry.langfuse.base-url}/${quarkus.ai-telemetry.langfuse.otel.trace-ingestion-path}")
     String traceIngestionUrl();
 
     /**
@@ -45,8 +45,8 @@ public interface LangfuseOtelConfig {
 
     /**
      * The name of the TLS configuration from the Quarkus TLS registry ({@code quarkus.tls.<name>.*}) used by the
-     * dedicated Langfuse OpenTelemetry exporter when {@code quarkus.langfuse.otel.export-target=ALL} and the Langfuse
-     * base URL uses {@code https}.
+     * dedicated Langfuse OpenTelemetry exporter when {@code quarkus.ai-telemetry.langfuse.otel.export-target=ALL} and
+     * the Langfuse base URL uses {@code https}.
      * <p>
      * Defaults to the TLS configuration name of the Quarkus OpenTelemetry traces exporter
      * ({@code quarkus.otel.exporter.otlp.traces.tls-configuration-name}). If neither is set, the default TLS
@@ -54,8 +54,9 @@ public interface LangfuseOtelConfig {
      * For an {@code http} base URL this setting is ignored and no TLS configuration is looked up.
      * </p>
      * <p>
-     * This setting is ignored when {@code quarkus.langfuse.otel.export-target=LANGFUSE_ONLY}. In that mode the standard
-     * Quarkus OpenTelemetry exporter, and therefore its {@code quarkus.otel.exporter.otlp.*} TLS settings, is used.
+     * This setting is ignored when {@code quarkus.ai-telemetry.langfuse.otel.export-target=LANGFUSE_ONLY}. In that mode
+     * the standard Quarkus OpenTelemetry exporter, and therefore its {@code quarkus.otel.exporter.otlp.*} TLS settings,
+     * is used.
      * </p>
      */
     @WithDefault("${quarkus.otel.exporter.otlp.traces.tls-configuration-name:}")
@@ -63,15 +64,15 @@ public interface LangfuseOtelConfig {
 
     /**
      * Proxy settings of the dedicated Langfuse OpenTelemetry exporter used when
-     * {@code quarkus.langfuse.otel.export-target=ALL}.
+     * {@code quarkus.ai-telemetry.langfuse.otel.export-target=ALL}.
      * <p>
      * These mirror the {@code quarkus.otel.exporter.otlp.traces.proxy-options.*} settings of the Quarkus OpenTelemetry
      * exporter. The Quarkus proxy registry ({@code quarkus.proxy.*}) is not used.
      * </p>
      * <p>
-     * These settings are ignored when {@code quarkus.langfuse.otel.export-target=LANGFUSE_ONLY}. In that mode the
-     * standard Quarkus OpenTelemetry exporter, and therefore its {@code quarkus.otel.exporter.otlp.*} proxy settings,
-     * is used.
+     * These settings are ignored when {@code quarkus.ai-telemetry.langfuse.otel.export-target=LANGFUSE_ONLY}. In that
+     * mode the standard Quarkus OpenTelemetry exporter, and therefore its {@code quarkus.otel.exporter.otlp.*} proxy
+     * settings, is used.
      * </p>
      */
     ProxyOptionsConfig proxyOptions();
@@ -84,8 +85,8 @@ public interface LangfuseOtelConfig {
         /**
          * Whether the dedicated Langfuse OpenTelemetry exporter connects through a proxy.
          * <p>
-         * If enabled and {@code quarkus.langfuse.otel.proxy-options.host} is not set, the proxy is read from the JDK
-         * system properties {@code https.proxyHost}, {@code https.proxyPort}, {@code https.proxyUser} and
+         * If enabled and {@code quarkus.ai-telemetry.langfuse.otel.proxy-options.host} is not set, the proxy is read
+         * from the JDK system properties {@code https.proxyHost}, {@code https.proxyPort}, {@code https.proxyUser} and
          * {@code https.proxyPassword}, or from their {@code http.*} counterparts for an {@code http} Langfuse URL.
          * If those are not set either, no proxy is used.
          * </p>

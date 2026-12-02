@@ -1,12 +1,12 @@
-package io.quarkiverse.langfuse.api;
+package io.quarkiverse.aitelemetry.langfuse.api;
 
 import java.util.function.Function;
 
-import io.quarkiverse.langfuse.api.paging.Page;
-import io.quarkiverse.langfuse.api.paging.PageSelection;
-import io.quarkiverse.langfuse.api.paging.PagedResult;
-import io.quarkiverse.langfuse.client.LangfuseNotFoundException;
-import io.quarkiverse.langfuse.config.LangfuseConfig;
+import io.quarkiverse.aitelemetry.langfuse.api.paging.Page;
+import io.quarkiverse.aitelemetry.langfuse.api.paging.PageSelection;
+import io.quarkiverse.aitelemetry.langfuse.api.paging.PagedResult;
+import io.quarkiverse.aitelemetry.langfuse.client.LangfuseNotFoundException;
+import io.quarkiverse.aitelemetry.langfuse.config.LangfuseConfig;
 import io.smallrye.mutiny.Multi;
 import io.smallrye.mutiny.Uni;
 

@@ -1,4 +1,4 @@
-package io.quarkiverse.langfuse.client.jaxrs;
+package io.quarkiverse.aitelemetry.langfuse.client.jaxrs;
 
 import jakarta.ws.rs.Consumes;
 import jakarta.ws.rs.GET;
@@ -9,15 +9,15 @@ import jakarta.ws.rs.Produces;
 import jakarta.ws.rs.QueryParam;
 import jakarta.ws.rs.core.MediaType;
 
-import io.quarkiverse.langfuse.api.model.Comment;
-import io.quarkiverse.langfuse.api.model.CreateCommentRequest;
-import io.quarkiverse.langfuse.api.model.CreateCommentResponse;
-import io.quarkiverse.langfuse.api.model.GetCommentsResponse;
+import io.quarkiverse.aitelemetry.langfuse.api.model.Comment;
+import io.quarkiverse.aitelemetry.langfuse.api.model.CreateCommentRequest;
+import io.quarkiverse.aitelemetry.langfuse.api.model.CreateCommentResponse;
+import io.quarkiverse.aitelemetry.langfuse.api.model.GetCommentsResponse;
 
 /**
  * Langfuse Comments API
  */
-public interface QuarkusCommentsApi extends io.quarkiverse.langfuse.api.comments.CommentsApi {
+public interface QuarkusCommentsApi extends io.quarkiverse.aitelemetry.langfuse.api.comments.CommentsApi {
 
     /**
      * Create a comment. Comments may be attached to different object types (trace, observation, session, prompt).

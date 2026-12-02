@@ -1,4 +1,4 @@
-package io.quarkiverse.langfuse.client.jaxrs;
+package io.quarkiverse.aitelemetry.langfuse.client.jaxrs;
 
 import java.util.concurrent.CompletionStage;
 
@@ -12,18 +12,18 @@ import jakarta.ws.rs.Produces;
 import jakarta.ws.rs.QueryParam;
 import jakarta.ws.rs.core.MediaType;
 
-import io.quarkiverse.langfuse.api.model.ResourceTypesResponse;
-import io.quarkiverse.langfuse.api.model.SchemasResponse;
-import io.quarkiverse.langfuse.api.model.ScimCreateUserRequest;
-import io.quarkiverse.langfuse.api.model.ScimUser;
-import io.quarkiverse.langfuse.api.model.ScimUsersListResponse;
-import io.quarkiverse.langfuse.api.model.ServiceProviderConfig;
-import io.quarkiverse.langfuse.api.scim.ScimApi.APIScimCreateUserRequest;
-import io.quarkiverse.langfuse.api.scim.ScimApi.APIScimDeleteUserRequest;
-import io.quarkiverse.langfuse.api.scim.ScimApi.APIScimGetUserRequest;
-import io.quarkiverse.langfuse.api.scim.ScimApi.APIScimListUsersRequest;
+import io.quarkiverse.aitelemetry.langfuse.api.model.ResourceTypesResponse;
+import io.quarkiverse.aitelemetry.langfuse.api.model.SchemasResponse;
+import io.quarkiverse.aitelemetry.langfuse.api.model.ScimCreateUserRequest;
+import io.quarkiverse.aitelemetry.langfuse.api.model.ScimUser;
+import io.quarkiverse.aitelemetry.langfuse.api.model.ScimUsersListResponse;
+import io.quarkiverse.aitelemetry.langfuse.api.model.ServiceProviderConfig;
+import io.quarkiverse.aitelemetry.langfuse.api.scim.ScimApi.APIScimCreateUserRequest;
+import io.quarkiverse.aitelemetry.langfuse.api.scim.ScimApi.APIScimDeleteUserRequest;
+import io.quarkiverse.aitelemetry.langfuse.api.scim.ScimApi.APIScimGetUserRequest;
+import io.quarkiverse.aitelemetry.langfuse.api.scim.ScimApi.APIScimListUsersRequest;
 
-public interface QuarkusScimAsyncApi extends io.quarkiverse.langfuse.api.scim.async.ScimApi {
+public interface QuarkusScimAsyncApi extends io.quarkiverse.aitelemetry.langfuse.api.scim.async.ScimApi {
 
     /**
      * Create a new user in the organization

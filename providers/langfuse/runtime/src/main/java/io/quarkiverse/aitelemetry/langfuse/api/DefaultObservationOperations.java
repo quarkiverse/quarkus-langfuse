@@ -1,13 +1,13 @@
-package io.quarkiverse.langfuse.api;
+package io.quarkiverse.aitelemetry.langfuse.api;
 
-import io.quarkiverse.langfuse.api.cursor.Cursor;
-import io.quarkiverse.langfuse.api.cursor.CursorResult;
-import io.quarkiverse.langfuse.api.model.ObservationV2;
-import io.quarkiverse.langfuse.api.model.ObservationsV2Meta;
-import io.quarkiverse.langfuse.api.observations.ObservationsApi;
-import io.quarkiverse.langfuse.api.observations.ObservationsApi.APIObservationsGetManyRequest;
-import io.quarkiverse.langfuse.config.LangfuseConfig;
-import io.quarkiverse.langfuse.util.ValidationUtils;
+import io.quarkiverse.aitelemetry.langfuse.api.cursor.Cursor;
+import io.quarkiverse.aitelemetry.langfuse.api.cursor.CursorResult;
+import io.quarkiverse.aitelemetry.langfuse.api.model.ObservationV2;
+import io.quarkiverse.aitelemetry.langfuse.api.model.ObservationsV2Meta;
+import io.quarkiverse.aitelemetry.langfuse.api.observations.ObservationsApi;
+import io.quarkiverse.aitelemetry.langfuse.api.observations.ObservationsApi.APIObservationsGetManyRequest;
+import io.quarkiverse.aitelemetry.langfuse.config.LangfuseConfig;
+import io.quarkiverse.aitelemetry.langfuse.util.ValidationUtils;
 
 final class DefaultObservationOperations extends AbstractCursorOperations<ObservationV2>
         implements ObservationOperations {

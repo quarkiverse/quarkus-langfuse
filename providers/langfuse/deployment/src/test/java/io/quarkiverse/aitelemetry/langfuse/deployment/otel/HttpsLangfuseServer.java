@@ -1,4 +1,4 @@
-package io.quarkiverse.langfuse.deployment.otel;
+package io.quarkiverse.aitelemetry.langfuse.deployment.otel;
 
 import static com.github.tomakehurst.wiremock.client.WireMock.post;
 import static com.github.tomakehurst.wiremock.client.WireMock.status;

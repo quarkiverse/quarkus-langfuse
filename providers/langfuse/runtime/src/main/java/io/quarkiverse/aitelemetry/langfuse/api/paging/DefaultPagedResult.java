@@ -1,4 +1,4 @@
-package io.quarkiverse.langfuse.api.paging;
+package io.quarkiverse.aitelemetry.langfuse.api.paging;
 
 import java.util.List;
 import java.util.Optional;

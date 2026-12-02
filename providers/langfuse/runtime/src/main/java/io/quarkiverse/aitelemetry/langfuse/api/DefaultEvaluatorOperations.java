@@ -1,22 +1,22 @@
-package io.quarkiverse.langfuse.api;
+package io.quarkiverse.aitelemetry.langfuse.api;
 
 import java.util.Collection;
 import java.util.Optional;
 
-import io.quarkiverse.langfuse.api.cursor.Cursor;
-import io.quarkiverse.langfuse.api.cursor.CursorResult;
-import io.quarkiverse.langfuse.api.deletion.DeletionResult;
-import io.quarkiverse.langfuse.api.evaluators.EvaluatorsApi;
-import io.quarkiverse.langfuse.api.evaluators.EvaluatorsApi.APIEvaluatorsCreateRequest;
-import io.quarkiverse.langfuse.api.evaluators.EvaluatorsApi.APIEvaluatorsDeleteRequest;
-import io.quarkiverse.langfuse.api.evaluators.EvaluatorsApi.APIEvaluatorsGetRequest;
-import io.quarkiverse.langfuse.api.evaluators.EvaluatorsApi.APIEvaluatorsListRequest;
-import io.quarkiverse.langfuse.api.model.CreateEvaluatorRequest;
-import io.quarkiverse.langfuse.api.model.CursorMeta;
-import io.quarkiverse.langfuse.api.model.Evaluator;
-import io.quarkiverse.langfuse.client.LangfuseNotFoundException;
-import io.quarkiverse.langfuse.config.LangfuseConfig;
-import io.quarkiverse.langfuse.util.ValidationUtils;
+import io.quarkiverse.aitelemetry.langfuse.api.cursor.Cursor;
+import io.quarkiverse.aitelemetry.langfuse.api.cursor.CursorResult;
+import io.quarkiverse.aitelemetry.langfuse.api.deletion.DeletionResult;
+import io.quarkiverse.aitelemetry.langfuse.api.evaluators.EvaluatorsApi;
+import io.quarkiverse.aitelemetry.langfuse.api.evaluators.EvaluatorsApi.APIEvaluatorsCreateRequest;
+import io.quarkiverse.aitelemetry.langfuse.api.evaluators.EvaluatorsApi.APIEvaluatorsDeleteRequest;
+import io.quarkiverse.aitelemetry.langfuse.api.evaluators.EvaluatorsApi.APIEvaluatorsGetRequest;
+import io.quarkiverse.aitelemetry.langfuse.api.evaluators.EvaluatorsApi.APIEvaluatorsListRequest;
+import io.quarkiverse.aitelemetry.langfuse.api.model.CreateEvaluatorRequest;
+import io.quarkiverse.aitelemetry.langfuse.api.model.CursorMeta;
+import io.quarkiverse.aitelemetry.langfuse.api.model.Evaluator;
+import io.quarkiverse.aitelemetry.langfuse.client.LangfuseNotFoundException;
+import io.quarkiverse.aitelemetry.langfuse.config.LangfuseConfig;
+import io.quarkiverse.aitelemetry.langfuse.util.ValidationUtils;
 
 final class DefaultEvaluatorOperations extends AbstractCursorOperations<Evaluator>
         implements EvaluatorOperations {

@@ -1,4 +1,4 @@
-package io.quarkiverse.langfuse.client.jaxrs;
+package io.quarkiverse.aitelemetry.langfuse.client.jaxrs;
 
 import java.util.concurrent.CompletionStage;
 
@@ -9,14 +9,15 @@ import jakarta.ws.rs.PathParam;
 import jakarta.ws.rs.Produces;
 import jakarta.ws.rs.core.MediaType;
 
-import io.quarkiverse.langfuse.api.model.Prompt;
-import io.quarkiverse.langfuse.api.model.PromptVersionUpdateRequest;
-import io.quarkiverse.langfuse.api.promptVersion.PromptVersionApi.APIPromptVersionUpdateRequest;
+import io.quarkiverse.aitelemetry.langfuse.api.model.Prompt;
+import io.quarkiverse.aitelemetry.langfuse.api.model.PromptVersionUpdateRequest;
+import io.quarkiverse.aitelemetry.langfuse.api.promptVersion.PromptVersionApi.APIPromptVersionUpdateRequest;
 
 /**
  * Langfuse PromptVersion Async API
  */
-public interface QuarkusPromptVersionAsyncApi extends io.quarkiverse.langfuse.api.promptVersion.async.PromptVersionApi {
+public interface QuarkusPromptVersionAsyncApi
+        extends io.quarkiverse.aitelemetry.langfuse.api.promptVersion.async.PromptVersionApi {
 
     /**
      * Update labels for a specific prompt version

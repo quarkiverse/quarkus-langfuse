@@ -1,18 +1,18 @@
-package io.quarkiverse.langfuse.api;
+package io.quarkiverse.aitelemetry.langfuse.api;
 
 import java.time.OffsetDateTime;
 import java.util.Optional;
 import java.util.Set;
 import java.util.stream.Collectors;
 
-import io.quarkiverse.langfuse.api.cursor.Cursor;
-import io.quarkiverse.langfuse.api.cursor.CursorResult;
-import io.quarkiverse.langfuse.api.experiments.ExperimentsApi;
-import io.quarkiverse.langfuse.api.experiments.ExperimentsApi.APIExperimentsListItemsRequest;
-import io.quarkiverse.langfuse.api.model.ExperimentItem;
-import io.quarkiverse.langfuse.api.model.ExperimentsResponseMeta;
-import io.quarkiverse.langfuse.config.LangfuseConfig;
-import io.quarkiverse.langfuse.util.ValidationUtils;
+import io.quarkiverse.aitelemetry.langfuse.api.cursor.Cursor;
+import io.quarkiverse.aitelemetry.langfuse.api.cursor.CursorResult;
+import io.quarkiverse.aitelemetry.langfuse.api.experiments.ExperimentsApi;
+import io.quarkiverse.aitelemetry.langfuse.api.experiments.ExperimentsApi.APIExperimentsListItemsRequest;
+import io.quarkiverse.aitelemetry.langfuse.api.model.ExperimentItem;
+import io.quarkiverse.aitelemetry.langfuse.api.model.ExperimentsResponseMeta;
+import io.quarkiverse.aitelemetry.langfuse.config.LangfuseConfig;
+import io.quarkiverse.aitelemetry.langfuse.util.ValidationUtils;
 
 final class DefaultExperimentItemOperations extends AbstractCursorOperations<ExperimentItem>
         implements ExperimentItemOperations {

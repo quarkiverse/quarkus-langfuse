@@ -1,4 +1,4 @@
-package io.quarkiverse.langfuse.it;
+package io.quarkiverse.aitelemetry.langfuse.it;
 
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.awaitility.Awaitility.await;
@@ -14,17 +14,17 @@ import org.junit.jupiter.api.Order;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.TestMethodOrder;
 
-import io.quarkiverse.langfuse.api.LangfuseApi;
-import io.quarkiverse.langfuse.api.LangfuseApiException;
-import io.quarkiverse.langfuse.api.LangfuseOperations;
-import io.quarkiverse.langfuse.api.ScoreFilter;
-import io.quarkiverse.langfuse.api.model.CreateScoreRequest;
-import io.quarkiverse.langfuse.api.model.CreateScoreSource;
-import io.quarkiverse.langfuse.api.model.CreateScoreValue;
-import io.quarkiverse.langfuse.api.model.CreateScoresResponse;
-import io.quarkiverse.langfuse.api.model.ScoreDataType;
-import io.quarkiverse.langfuse.api.scores.ScoresApi.APIScoresCreateRequest;
-import io.quarkiverse.langfuse.config.LangfuseConfig;
+import io.quarkiverse.aitelemetry.langfuse.api.LangfuseApi;
+import io.quarkiverse.aitelemetry.langfuse.api.LangfuseApiException;
+import io.quarkiverse.aitelemetry.langfuse.api.LangfuseOperations;
+import io.quarkiverse.aitelemetry.langfuse.api.ScoreFilter;
+import io.quarkiverse.aitelemetry.langfuse.api.model.CreateScoreRequest;
+import io.quarkiverse.aitelemetry.langfuse.api.model.CreateScoreSource;
+import io.quarkiverse.aitelemetry.langfuse.api.model.CreateScoreValue;
+import io.quarkiverse.aitelemetry.langfuse.api.model.CreateScoresResponse;
+import io.quarkiverse.aitelemetry.langfuse.api.model.ScoreDataType;
+import io.quarkiverse.aitelemetry.langfuse.api.scores.ScoresApi.APIScoresCreateRequest;
+import io.quarkiverse.aitelemetry.langfuse.config.LangfuseConfig;
 import io.quarkus.test.junit.QuarkusTest;
 
 @TestMethodOrder(MethodOrderer.OrderAnnotation.class)

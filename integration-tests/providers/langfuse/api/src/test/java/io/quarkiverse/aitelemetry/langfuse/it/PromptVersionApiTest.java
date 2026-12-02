@@ -1,4 +1,4 @@
-package io.quarkiverse.langfuse.it;
+package io.quarkiverse.aitelemetry.langfuse.it;
 
 import static org.assertj.core.api.Assertions.assertThat;
 
@@ -12,13 +12,13 @@ import org.junit.jupiter.api.Order;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.TestMethodOrder;
 
-import io.quarkiverse.langfuse.api.LangfuseApi;
-import io.quarkiverse.langfuse.api.model.CreatePromptRequest;
-import io.quarkiverse.langfuse.api.model.CreateTextPromptRequest;
-import io.quarkiverse.langfuse.api.model.CreateTextPromptType;
-import io.quarkiverse.langfuse.api.model.PromptVersionUpdateRequest;
-import io.quarkiverse.langfuse.api.promptVersion.PromptVersionApi;
-import io.quarkiverse.langfuse.api.prompts.PromptsApi;
+import io.quarkiverse.aitelemetry.langfuse.api.LangfuseApi;
+import io.quarkiverse.aitelemetry.langfuse.api.model.CreatePromptRequest;
+import io.quarkiverse.aitelemetry.langfuse.api.model.CreateTextPromptRequest;
+import io.quarkiverse.aitelemetry.langfuse.api.model.CreateTextPromptType;
+import io.quarkiverse.aitelemetry.langfuse.api.model.PromptVersionUpdateRequest;
+import io.quarkiverse.aitelemetry.langfuse.api.promptVersion.PromptVersionApi;
+import io.quarkiverse.aitelemetry.langfuse.api.prompts.PromptsApi;
 import io.quarkus.test.junit.QuarkusTest;
 
 /**

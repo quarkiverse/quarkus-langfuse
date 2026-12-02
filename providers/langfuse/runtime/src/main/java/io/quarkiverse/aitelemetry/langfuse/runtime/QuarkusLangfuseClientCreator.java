@@ -1,8 +1,8 @@
-package io.quarkiverse.langfuse.runtime;
+package io.quarkiverse.aitelemetry.langfuse.runtime;
 
-import io.quarkiverse.langfuse.client.LangfuseClientBuilder;
-import io.quarkiverse.langfuse.client.QuarkusLangfuseClient;
-import io.quarkiverse.langfuse.config.LangfuseConfig;
+import io.quarkiverse.aitelemetry.langfuse.client.LangfuseClientBuilder;
+import io.quarkiverse.aitelemetry.langfuse.client.QuarkusLangfuseClient;
+import io.quarkiverse.aitelemetry.langfuse.config.LangfuseConfig;
 import io.quarkus.arc.BeanCreator;
 import io.quarkus.arc.SyntheticCreationalContext;
 

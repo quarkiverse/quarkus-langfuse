@@ -1,4 +1,4 @@
-package io.quarkiverse.langfuse.client.jaxrs;
+package io.quarkiverse.aitelemetry.langfuse.client.jaxrs;
 
 import jakarta.ws.rs.Consumes;
 import jakarta.ws.rs.DELETE;
@@ -10,15 +10,15 @@ import jakarta.ws.rs.PathParam;
 import jakarta.ws.rs.Produces;
 import jakarta.ws.rs.core.MediaType;
 
-import io.quarkiverse.langfuse.api.model.ApiKeyDeletionResponse;
-import io.quarkiverse.langfuse.api.model.ApiKeyList;
-import io.quarkiverse.langfuse.api.model.ApiKeyResponse;
-import io.quarkiverse.langfuse.api.model.Project;
-import io.quarkiverse.langfuse.api.model.ProjectDeletionResponse;
-import io.quarkiverse.langfuse.api.model.Projects;
-import io.quarkiverse.langfuse.api.model.ProjectsCreateApiKeyRequest;
-import io.quarkiverse.langfuse.api.model.ProjectsCreateRequest;
-import io.quarkiverse.langfuse.api.model.ProjectsUpdateRequest;
+import io.quarkiverse.aitelemetry.langfuse.api.model.ApiKeyDeletionResponse;
+import io.quarkiverse.aitelemetry.langfuse.api.model.ApiKeyList;
+import io.quarkiverse.aitelemetry.langfuse.api.model.ApiKeyResponse;
+import io.quarkiverse.aitelemetry.langfuse.api.model.Project;
+import io.quarkiverse.aitelemetry.langfuse.api.model.ProjectDeletionResponse;
+import io.quarkiverse.aitelemetry.langfuse.api.model.Projects;
+import io.quarkiverse.aitelemetry.langfuse.api.model.ProjectsCreateApiKeyRequest;
+import io.quarkiverse.aitelemetry.langfuse.api.model.ProjectsCreateRequest;
+import io.quarkiverse.aitelemetry.langfuse.api.model.ProjectsUpdateRequest;
 
 /**
  * langfuse
@@ -28,7 +28,7 @@ import io.quarkiverse.langfuse.api.model.ProjectsUpdateRequest;
  * spec: https://cloud.langfuse.com/generated/api/openapi.yml
  * </p>
  */
-public interface QuarkusProjectsApi extends io.quarkiverse.langfuse.api.projects.ProjectsApi {
+public interface QuarkusProjectsApi extends io.quarkiverse.aitelemetry.langfuse.api.projects.ProjectsApi {
 
     /**
      * Create a new project

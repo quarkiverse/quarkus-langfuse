@@ -1,4 +1,4 @@
-package io.quarkiverse.langfuse.client.jaxrs;
+package io.quarkiverse.aitelemetry.langfuse.client.jaxrs;
 
 import java.time.OffsetDateTime;
 
@@ -12,15 +12,15 @@ import jakarta.ws.rs.Produces;
 import jakarta.ws.rs.QueryParam;
 import jakarta.ws.rs.core.MediaType;
 
-import io.quarkiverse.langfuse.api.model.CreateDatasetItemRequest;
-import io.quarkiverse.langfuse.api.model.DatasetItem;
-import io.quarkiverse.langfuse.api.model.DeleteDatasetItemResponse;
-import io.quarkiverse.langfuse.api.model.PaginatedDatasetItems;
+import io.quarkiverse.aitelemetry.langfuse.api.model.CreateDatasetItemRequest;
+import io.quarkiverse.aitelemetry.langfuse.api.model.DatasetItem;
+import io.quarkiverse.aitelemetry.langfuse.api.model.DeleteDatasetItemResponse;
+import io.quarkiverse.aitelemetry.langfuse.api.model.PaginatedDatasetItems;
 
 /**
  * Langfuse DatasetItems API
  */
-public interface QuarkusDatasetItemsApi extends io.quarkiverse.langfuse.api.datasetItems.DatasetItemsApi {
+public interface QuarkusDatasetItemsApi extends io.quarkiverse.aitelemetry.langfuse.api.datasetItems.DatasetItemsApi {
 
     /**
      * Create a dataset item

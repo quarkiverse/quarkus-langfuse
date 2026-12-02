@@ -1,18 +1,18 @@
-package io.quarkiverse.langfuse.api;
+package io.quarkiverse.aitelemetry.langfuse.api;
 
 import java.util.Optional;
 
-import io.quarkiverse.langfuse.api.model.CreateScoreConfigRequest;
-import io.quarkiverse.langfuse.api.model.ScoreConfig;
-import io.quarkiverse.langfuse.api.paging.Page;
-import io.quarkiverse.langfuse.api.paging.PagedResult;
-import io.quarkiverse.langfuse.api.scoreConfigs.ScoreConfigsApi;
-import io.quarkiverse.langfuse.api.scoreConfigs.ScoreConfigsApi.APIScoreConfigsCreateRequest;
-import io.quarkiverse.langfuse.api.scoreConfigs.ScoreConfigsApi.APIScoreConfigsGetByIdRequest;
-import io.quarkiverse.langfuse.api.scoreConfigs.ScoreConfigsApi.APIScoreConfigsGetRequest;
-import io.quarkiverse.langfuse.client.LangfuseNotFoundException;
-import io.quarkiverse.langfuse.config.LangfuseConfig;
-import io.quarkiverse.langfuse.util.ValidationUtils;
+import io.quarkiverse.aitelemetry.langfuse.api.model.CreateScoreConfigRequest;
+import io.quarkiverse.aitelemetry.langfuse.api.model.ScoreConfig;
+import io.quarkiverse.aitelemetry.langfuse.api.paging.Page;
+import io.quarkiverse.aitelemetry.langfuse.api.paging.PagedResult;
+import io.quarkiverse.aitelemetry.langfuse.api.scoreConfigs.ScoreConfigsApi;
+import io.quarkiverse.aitelemetry.langfuse.api.scoreConfigs.ScoreConfigsApi.APIScoreConfigsCreateRequest;
+import io.quarkiverse.aitelemetry.langfuse.api.scoreConfigs.ScoreConfigsApi.APIScoreConfigsGetByIdRequest;
+import io.quarkiverse.aitelemetry.langfuse.api.scoreConfigs.ScoreConfigsApi.APIScoreConfigsGetRequest;
+import io.quarkiverse.aitelemetry.langfuse.client.LangfuseNotFoundException;
+import io.quarkiverse.aitelemetry.langfuse.config.LangfuseConfig;
+import io.quarkiverse.aitelemetry.langfuse.util.ValidationUtils;
 
 final class DefaultScoreConfigOperations extends AbstractPagedOperations<ScoreConfig> implements ScoreConfigOperations {
     private final ScoreConfigsApi scoreConfigsApi;

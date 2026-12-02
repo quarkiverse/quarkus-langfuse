@@ -1,4 +1,4 @@
-package io.quarkiverse.langfuse.runtime.otel;
+package io.quarkiverse.aitelemetry.langfuse.runtime.otel;
 
 import java.net.URI;
 import java.time.Duration;
@@ -26,8 +26,8 @@ import io.opentelemetry.sdk.trace.SpanProcessor;
 import io.opentelemetry.sdk.trace.export.BatchSpanProcessor;
 import io.opentelemetry.sdk.trace.export.SpanExporter;
 import io.opentelemetry.semconv.incubating.GenAiIncubatingAttributes;
-import io.quarkiverse.langfuse.config.LangfuseConfig;
-import io.quarkiverse.langfuse.config.LangfuseOtelConfig.SpanFilterType;
+import io.quarkiverse.aitelemetry.langfuse.config.LangfuseConfig;
+import io.quarkiverse.aitelemetry.langfuse.config.LangfuseOtelConfig.SpanFilterType;
 import io.quarkus.opentelemetry.runtime.exporter.otlp.sender.VertxHttpSender;
 import io.quarkus.opentelemetry.runtime.exporter.otlp.tracing.VertxHttpSpanExporter;
 import io.quarkus.tls.TlsConfigurationRegistry;

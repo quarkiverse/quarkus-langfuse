@@ -1,10 +1,10 @@
-package io.quarkiverse.langfuse.api;
+package io.quarkiverse.aitelemetry.langfuse.api;
 
 import java.util.Optional;
 
-import io.quarkiverse.langfuse.api.model.CodeEvaluator1;
-import io.quarkiverse.langfuse.api.model.Evaluator;
-import io.quarkiverse.langfuse.api.model.LlmAsJudgeEvaluator1;
+import io.quarkiverse.aitelemetry.langfuse.api.model.CodeEvaluator1;
+import io.quarkiverse.aitelemetry.langfuse.api.model.Evaluator;
+import io.quarkiverse.aitelemetry.langfuse.api.model.LlmAsJudgeEvaluator1;
 
 /**
  * Extracts identifiers from polymorphic evaluator models.

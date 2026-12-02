@@ -1,10 +1,10 @@
-package io.quarkiverse.langfuse.api;
+package io.quarkiverse.aitelemetry.langfuse.api;
 
 import java.util.List;
 
-import io.quarkiverse.langfuse.api.cursor.Cursor;
-import io.quarkiverse.langfuse.api.cursor.CursorResult;
-import io.quarkiverse.langfuse.api.cursor.CursorSelection;
+import io.quarkiverse.aitelemetry.langfuse.api.cursor.Cursor;
+import io.quarkiverse.aitelemetry.langfuse.api.cursor.CursorResult;
+import io.quarkiverse.aitelemetry.langfuse.api.cursor.CursorSelection;
 import io.smallrye.mutiny.Multi;
 import io.smallrye.mutiny.Uni;
 
@@ -27,7 +27,7 @@ sealed interface AsyncCursorOperations<T>
 
     /**
      * All items, fetched using the batch size configured by
-     * {@code quarkus.langfuse.api.default-batch-size}.
+     * {@code quarkus.ai-telemetry.langfuse.api.default-batch-size}.
      *
      * @return every item. Never {@code null}
      */

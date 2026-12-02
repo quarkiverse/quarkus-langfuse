@@ -1,11 +1,11 @@
-package io.quarkiverse.langfuse.api;
+package io.quarkiverse.aitelemetry.langfuse.api;
 
 import java.util.List;
 import java.util.stream.Stream;
 
-import io.quarkiverse.langfuse.api.cursor.Cursor;
-import io.quarkiverse.langfuse.api.cursor.CursorResult;
-import io.quarkiverse.langfuse.api.cursor.CursorSelection;
+import io.quarkiverse.aitelemetry.langfuse.api.cursor.Cursor;
+import io.quarkiverse.aitelemetry.langfuse.api.cursor.CursorResult;
+import io.quarkiverse.aitelemetry.langfuse.api.cursor.CursorSelection;
 
 /**
  * Common operations over a cursor-addressed Langfuse collection.
@@ -25,7 +25,7 @@ sealed interface CursorOperations<T>
 
     /**
      * All items, fetched using the batch size configured by
-     * {@code quarkus.langfuse.api.default-batch-size}.
+     * {@code quarkus.ai-telemetry.langfuse.api.default-batch-size}.
      *
      * @return every item
      */
@@ -59,7 +59,7 @@ sealed interface CursorOperations<T>
      * <p>
      * No request is made until the stream is consumed, and each batch is fetched only once the
      * previous one has been exhausted. Because requests happen during traversal, a
-     * {@link io.quarkiverse.langfuse.api.LangfuseApiException} may be thrown from a terminal operation rather
+     * {@link io.quarkiverse.aitelemetry.langfuse.api.LangfuseApiException} may be thrown from a terminal operation rather
      * than from this method.
      *
      * @param selection which batches to fetch

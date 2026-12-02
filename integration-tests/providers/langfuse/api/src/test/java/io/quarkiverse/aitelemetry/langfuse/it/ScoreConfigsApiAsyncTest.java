@@ -1,4 +1,4 @@
-package io.quarkiverse.langfuse.it;
+package io.quarkiverse.aitelemetry.langfuse.it;
 
 import static org.assertj.core.api.Assertions.assertThat;
 
@@ -12,12 +12,12 @@ import org.junit.jupiter.api.Order;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.TestMethodOrder;
 
-import io.quarkiverse.langfuse.api.LangfuseApi;
-import io.quarkiverse.langfuse.api.model.CreateScoreConfigRequest;
-import io.quarkiverse.langfuse.api.model.ScoreConfig;
-import io.quarkiverse.langfuse.api.model.ScoreConfigDataType;
-import io.quarkiverse.langfuse.api.model.UpdateScoreConfigRequest;
-import io.quarkiverse.langfuse.api.scoreConfigs.ScoreConfigsApi;
+import io.quarkiverse.aitelemetry.langfuse.api.LangfuseApi;
+import io.quarkiverse.aitelemetry.langfuse.api.model.CreateScoreConfigRequest;
+import io.quarkiverse.aitelemetry.langfuse.api.model.ScoreConfig;
+import io.quarkiverse.aitelemetry.langfuse.api.model.ScoreConfigDataType;
+import io.quarkiverse.aitelemetry.langfuse.api.model.UpdateScoreConfigRequest;
+import io.quarkiverse.aitelemetry.langfuse.api.scoreConfigs.ScoreConfigsApi;
 import io.quarkus.test.junit.QuarkusTest;
 
 /**

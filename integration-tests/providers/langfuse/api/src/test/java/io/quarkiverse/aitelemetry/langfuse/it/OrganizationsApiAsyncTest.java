@@ -1,4 +1,4 @@
-package io.quarkiverse.langfuse.it;
+package io.quarkiverse.aitelemetry.langfuse.it;
 
 import static org.assertj.core.api.Assertions.assertThat;
 
@@ -9,15 +9,15 @@ import jakarta.inject.Inject;
 import org.junit.jupiter.api.Disabled;
 import org.junit.jupiter.api.Test;
 
-import io.quarkiverse.langfuse.api.LangfuseApi;
-import io.quarkiverse.langfuse.api.model.DeleteMembershipRequest;
-import io.quarkiverse.langfuse.api.model.MembershipRequest;
-import io.quarkiverse.langfuse.api.model.MembershipRole;
-import io.quarkiverse.langfuse.api.organizations.OrganizationsApi.APIOrganizationsDeleteOrganizationMembershipRequest;
-import io.quarkiverse.langfuse.api.organizations.OrganizationsApi.APIOrganizationsDeleteProjectMembershipRequest;
-import io.quarkiverse.langfuse.api.organizations.OrganizationsApi.APIOrganizationsGetProjectMembershipsRequest;
-import io.quarkiverse.langfuse.api.organizations.OrganizationsApi.APIOrganizationsUpdateOrganizationMembershipRequest;
-import io.quarkiverse.langfuse.api.organizations.OrganizationsApi.APIOrganizationsUpdateProjectMembershipRequest;
+import io.quarkiverse.aitelemetry.langfuse.api.LangfuseApi;
+import io.quarkiverse.aitelemetry.langfuse.api.model.DeleteMembershipRequest;
+import io.quarkiverse.aitelemetry.langfuse.api.model.MembershipRequest;
+import io.quarkiverse.aitelemetry.langfuse.api.model.MembershipRole;
+import io.quarkiverse.aitelemetry.langfuse.api.organizations.OrganizationsApi.APIOrganizationsDeleteOrganizationMembershipRequest;
+import io.quarkiverse.aitelemetry.langfuse.api.organizations.OrganizationsApi.APIOrganizationsDeleteProjectMembershipRequest;
+import io.quarkiverse.aitelemetry.langfuse.api.organizations.OrganizationsApi.APIOrganizationsGetProjectMembershipsRequest;
+import io.quarkiverse.aitelemetry.langfuse.api.organizations.OrganizationsApi.APIOrganizationsUpdateOrganizationMembershipRequest;
+import io.quarkiverse.aitelemetry.langfuse.api.organizations.OrganizationsApi.APIOrganizationsUpdateProjectMembershipRequest;
 import io.quarkus.test.junit.QuarkusTest;
 
 @Disabled("Requires org-admin role")

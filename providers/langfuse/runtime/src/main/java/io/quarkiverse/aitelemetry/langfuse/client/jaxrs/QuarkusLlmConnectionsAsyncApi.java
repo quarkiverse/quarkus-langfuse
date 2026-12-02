@@ -1,4 +1,4 @@
-package io.quarkiverse.langfuse.client.jaxrs;
+package io.quarkiverse.aitelemetry.langfuse.client.jaxrs;
 
 import java.util.concurrent.CompletionStage;
 
@@ -12,21 +12,22 @@ import jakarta.ws.rs.Produces;
 import jakarta.ws.rs.QueryParam;
 import jakarta.ws.rs.core.MediaType;
 
-import io.quarkiverse.langfuse.api.llmConnections.LlmConnectionsApi.APILlmConnectionsDeleteOrganizationRequest;
-import io.quarkiverse.langfuse.api.llmConnections.LlmConnectionsApi.APILlmConnectionsDeleteRequest;
-import io.quarkiverse.langfuse.api.llmConnections.LlmConnectionsApi.APILlmConnectionsListOrganizationRequest;
-import io.quarkiverse.langfuse.api.llmConnections.LlmConnectionsApi.APILlmConnectionsListRequest;
-import io.quarkiverse.langfuse.api.llmConnections.LlmConnectionsApi.APILlmConnectionsUpsertOrganizationRequest;
-import io.quarkiverse.langfuse.api.llmConnections.LlmConnectionsApi.APILlmConnectionsUpsertRequest;
-import io.quarkiverse.langfuse.api.model.DeleteLlmConnectionResponse;
-import io.quarkiverse.langfuse.api.model.LlmConnection;
-import io.quarkiverse.langfuse.api.model.PaginatedLlmConnections;
-import io.quarkiverse.langfuse.api.model.UpsertLlmConnectionRequest;
+import io.quarkiverse.aitelemetry.langfuse.api.llmConnections.LlmConnectionsApi.APILlmConnectionsDeleteOrganizationRequest;
+import io.quarkiverse.aitelemetry.langfuse.api.llmConnections.LlmConnectionsApi.APILlmConnectionsDeleteRequest;
+import io.quarkiverse.aitelemetry.langfuse.api.llmConnections.LlmConnectionsApi.APILlmConnectionsListOrganizationRequest;
+import io.quarkiverse.aitelemetry.langfuse.api.llmConnections.LlmConnectionsApi.APILlmConnectionsListRequest;
+import io.quarkiverse.aitelemetry.langfuse.api.llmConnections.LlmConnectionsApi.APILlmConnectionsUpsertOrganizationRequest;
+import io.quarkiverse.aitelemetry.langfuse.api.llmConnections.LlmConnectionsApi.APILlmConnectionsUpsertRequest;
+import io.quarkiverse.aitelemetry.langfuse.api.model.DeleteLlmConnectionResponse;
+import io.quarkiverse.aitelemetry.langfuse.api.model.LlmConnection;
+import io.quarkiverse.aitelemetry.langfuse.api.model.PaginatedLlmConnections;
+import io.quarkiverse.aitelemetry.langfuse.api.model.UpsertLlmConnectionRequest;
 
 /**
  * Langfuse LLM Connections Async API
  */
-public interface QuarkusLlmConnectionsAsyncApi extends io.quarkiverse.langfuse.api.llmConnections.async.LlmConnectionsApi {
+public interface QuarkusLlmConnectionsAsyncApi
+        extends io.quarkiverse.aitelemetry.langfuse.api.llmConnections.async.LlmConnectionsApi {
 
     /**
      * Delete an LLM connection by id

@@ -1,4 +1,4 @@
-package io.quarkiverse.langfuse.client.jaxrs;
+package io.quarkiverse.aitelemetry.langfuse.client.jaxrs;
 
 import jakarta.ws.rs.Consumes;
 import jakarta.ws.rs.DELETE;
@@ -7,13 +7,13 @@ import jakarta.ws.rs.PathParam;
 import jakarta.ws.rs.Produces;
 import jakarta.ws.rs.core.MediaType;
 
-import io.quarkiverse.langfuse.api.model.DeleteTraceResponse;
-import io.quarkiverse.langfuse.api.model.TraceDeleteMultipleRequest;
+import io.quarkiverse.aitelemetry.langfuse.api.model.DeleteTraceResponse;
+import io.quarkiverse.aitelemetry.langfuse.api.model.TraceDeleteMultipleRequest;
 
 /**
  * Langfuse Trace API
  */
-public interface QuarkusTraceApi extends io.quarkiverse.langfuse.api.trace.TraceApi {
+public interface QuarkusTraceApi extends io.quarkiverse.aitelemetry.langfuse.api.trace.TraceApi {
 
     /**
      * Delete a specific trace

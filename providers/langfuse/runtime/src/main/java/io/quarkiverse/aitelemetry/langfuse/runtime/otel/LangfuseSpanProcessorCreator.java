@@ -1,6 +1,6 @@
-package io.quarkiverse.langfuse.runtime.otel;
+package io.quarkiverse.aitelemetry.langfuse.runtime.otel;
 
-import io.quarkiverse.langfuse.config.LangfuseConfig;
+import io.quarkiverse.aitelemetry.langfuse.config.LangfuseConfig;
 import io.quarkus.arc.BeanCreator;
 import io.quarkus.arc.SyntheticCreationalContext;
 import io.quarkus.opentelemetry.runtime.config.runtime.OTelRuntimeConfig;

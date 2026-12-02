@@ -1,4 +1,4 @@
-package io.quarkiverse.langfuse.client.jaxrs;
+package io.quarkiverse.aitelemetry.langfuse.client.jaxrs;
 
 import java.util.concurrent.CompletionStage;
 
@@ -11,20 +11,21 @@ import jakarta.ws.rs.PathParam;
 import jakarta.ws.rs.Produces;
 import jakarta.ws.rs.core.MediaType;
 
-import io.quarkiverse.langfuse.api.model.DeleteMembershipRequest;
-import io.quarkiverse.langfuse.api.model.MembershipDeletionResponse;
-import io.quarkiverse.langfuse.api.model.MembershipRequest;
-import io.quarkiverse.langfuse.api.model.MembershipResponse;
-import io.quarkiverse.langfuse.api.model.MembershipsResponse;
-import io.quarkiverse.langfuse.api.model.OrganizationApiKeysResponse;
-import io.quarkiverse.langfuse.api.model.OrganizationProjectsResponse;
-import io.quarkiverse.langfuse.api.organizations.OrganizationsApi.APIOrganizationsDeleteOrganizationMembershipRequest;
-import io.quarkiverse.langfuse.api.organizations.OrganizationsApi.APIOrganizationsDeleteProjectMembershipRequest;
-import io.quarkiverse.langfuse.api.organizations.OrganizationsApi.APIOrganizationsGetProjectMembershipsRequest;
-import io.quarkiverse.langfuse.api.organizations.OrganizationsApi.APIOrganizationsUpdateOrganizationMembershipRequest;
-import io.quarkiverse.langfuse.api.organizations.OrganizationsApi.APIOrganizationsUpdateProjectMembershipRequest;
+import io.quarkiverse.aitelemetry.langfuse.api.model.DeleteMembershipRequest;
+import io.quarkiverse.aitelemetry.langfuse.api.model.MembershipDeletionResponse;
+import io.quarkiverse.aitelemetry.langfuse.api.model.MembershipRequest;
+import io.quarkiverse.aitelemetry.langfuse.api.model.MembershipResponse;
+import io.quarkiverse.aitelemetry.langfuse.api.model.MembershipsResponse;
+import io.quarkiverse.aitelemetry.langfuse.api.model.OrganizationApiKeysResponse;
+import io.quarkiverse.aitelemetry.langfuse.api.model.OrganizationProjectsResponse;
+import io.quarkiverse.aitelemetry.langfuse.api.organizations.OrganizationsApi.APIOrganizationsDeleteOrganizationMembershipRequest;
+import io.quarkiverse.aitelemetry.langfuse.api.organizations.OrganizationsApi.APIOrganizationsDeleteProjectMembershipRequest;
+import io.quarkiverse.aitelemetry.langfuse.api.organizations.OrganizationsApi.APIOrganizationsGetProjectMembershipsRequest;
+import io.quarkiverse.aitelemetry.langfuse.api.organizations.OrganizationsApi.APIOrganizationsUpdateOrganizationMembershipRequest;
+import io.quarkiverse.aitelemetry.langfuse.api.organizations.OrganizationsApi.APIOrganizationsUpdateProjectMembershipRequest;
 
-public interface QuarkusOrganizationsAsyncApi extends io.quarkiverse.langfuse.api.organizations.async.OrganizationsApi {
+public interface QuarkusOrganizationsAsyncApi
+        extends io.quarkiverse.aitelemetry.langfuse.api.organizations.async.OrganizationsApi {
 
     /**
      * Delete a membership from the organization associated with the API key

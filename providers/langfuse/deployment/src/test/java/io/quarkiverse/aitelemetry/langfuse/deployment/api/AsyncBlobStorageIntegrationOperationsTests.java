@@ -1,4 +1,4 @@
-package io.quarkiverse.langfuse.deployment.api;
+package io.quarkiverse.aitelemetry.langfuse.deployment.api;
 
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.assertThatIllegalArgumentException;
@@ -15,18 +15,18 @@ import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.RegisterExtension;
 
-import io.quarkiverse.langfuse.api.AsyncLangfuseOperations;
-import io.quarkiverse.langfuse.api.deletion.DeletionOutcome;
-import io.quarkiverse.langfuse.api.model.BlobStorageExportFrequency;
-import io.quarkiverse.langfuse.api.model.BlobStorageIntegrationFileType;
-import io.quarkiverse.langfuse.api.model.BlobStorageIntegrationResponse;
-import io.quarkiverse.langfuse.api.model.BlobStorageIntegrationStatusResponse;
-import io.quarkiverse.langfuse.api.model.BlobStorageIntegrationType;
-import io.quarkiverse.langfuse.api.model.BlobStorageSyncStatus;
-import io.quarkiverse.langfuse.api.model.CreateBlobStorageIntegrationRequest;
-import io.quarkiverse.langfuse.client.LangfuseAuthenticationException;
-import io.quarkiverse.langfuse.client.LangfuseAuthorizationException;
-import io.quarkiverse.langfuse.config.LangfuseConfig;
+import io.quarkiverse.aitelemetry.langfuse.api.AsyncLangfuseOperations;
+import io.quarkiverse.aitelemetry.langfuse.api.deletion.DeletionOutcome;
+import io.quarkiverse.aitelemetry.langfuse.api.model.BlobStorageExportFrequency;
+import io.quarkiverse.aitelemetry.langfuse.api.model.BlobStorageIntegrationFileType;
+import io.quarkiverse.aitelemetry.langfuse.api.model.BlobStorageIntegrationResponse;
+import io.quarkiverse.aitelemetry.langfuse.api.model.BlobStorageIntegrationStatusResponse;
+import io.quarkiverse.aitelemetry.langfuse.api.model.BlobStorageIntegrationType;
+import io.quarkiverse.aitelemetry.langfuse.api.model.BlobStorageSyncStatus;
+import io.quarkiverse.aitelemetry.langfuse.api.model.CreateBlobStorageIntegrationRequest;
+import io.quarkiverse.aitelemetry.langfuse.client.LangfuseAuthenticationException;
+import io.quarkiverse.aitelemetry.langfuse.client.LangfuseAuthorizationException;
+import io.quarkiverse.aitelemetry.langfuse.config.LangfuseConfig;
 import io.quarkus.test.QuarkusExtensionTest;
 import io.smallrye.mutiny.Uni;
 
@@ -35,9 +35,9 @@ class AsyncBlobStorageIntegrationOperationsTests extends BlobStorageIntegrationO
     @RegisterExtension
     static final QuarkusExtensionTest extensionTest = new QuarkusExtensionTest()
             .setArchiveProducer(() -> ShrinkWrap.create(JavaArchive.class))
-            .overrideConfigKey("quarkus.langfuse.devservices.enabled", "false")
-            .overrideRuntimeConfigKey("quarkus.langfuse.public-key", "quarkus")
-            .overrideRuntimeConfigKey("quarkus.langfuse.secret-key", "quarkus")
+            .overrideConfigKey("quarkus.ai-telemetry.langfuse.devservices.enabled", "false")
+            .overrideRuntimeConfigKey("quarkus.ai-telemetry.langfuse.public-key", "quarkus")
+            .overrideRuntimeConfigKey("quarkus.ai-telemetry.langfuse.secret-key", "quarkus")
             .overrideRuntimeConfigKey(LangfuseConfig.BASE_URL_KEY, wiremockUrlForConfig());
 
     @Inject

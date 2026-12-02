@@ -1,4 +1,4 @@
-package io.quarkiverse.langfuse.client.jaxrs;
+package io.quarkiverse.aitelemetry.langfuse.client.jaxrs;
 
 import jakarta.ws.rs.Consumes;
 import jakarta.ws.rs.GET;
@@ -9,15 +9,15 @@ import jakarta.ws.rs.PathParam;
 import jakarta.ws.rs.Produces;
 import jakarta.ws.rs.core.MediaType;
 
-import io.quarkiverse.langfuse.api.model.GetMediaResponse;
-import io.quarkiverse.langfuse.api.model.GetMediaUploadUrlRequest;
-import io.quarkiverse.langfuse.api.model.GetMediaUploadUrlResponse;
-import io.quarkiverse.langfuse.api.model.PatchMediaBody;
+import io.quarkiverse.aitelemetry.langfuse.api.model.GetMediaResponse;
+import io.quarkiverse.aitelemetry.langfuse.api.model.GetMediaUploadUrlRequest;
+import io.quarkiverse.aitelemetry.langfuse.api.model.GetMediaUploadUrlResponse;
+import io.quarkiverse.aitelemetry.langfuse.api.model.PatchMediaBody;
 
 /**
  * Langfuse Media API
  */
-public interface QuarkusMediaApi extends io.quarkiverse.langfuse.api.media.MediaApi {
+public interface QuarkusMediaApi extends io.quarkiverse.aitelemetry.langfuse.api.media.MediaApi {
 
     /**
      * Get a media record

@@ -1,14 +1,14 @@
-package io.quarkiverse.langfuse.api;
+package io.quarkiverse.aitelemetry.langfuse.api;
 
 import java.util.Optional;
 
-import io.quarkiverse.langfuse.api.model.CodeEvaluator1;
-import io.quarkiverse.langfuse.api.model.CreateCodeEvaluatorRequest1;
-import io.quarkiverse.langfuse.api.model.CreateEvaluatorRequest;
-import io.quarkiverse.langfuse.api.model.CreateLlmAsJudgeEvaluatorRequest1;
-import io.quarkiverse.langfuse.api.model.Evaluator;
-import io.quarkiverse.langfuse.api.model.LlmAsJudgeEvaluator1;
-import io.quarkiverse.langfuse.util.ValidationUtils;
+import io.quarkiverse.aitelemetry.langfuse.api.model.CodeEvaluator1;
+import io.quarkiverse.aitelemetry.langfuse.api.model.CreateCodeEvaluatorRequest1;
+import io.quarkiverse.aitelemetry.langfuse.api.model.CreateEvaluatorRequest;
+import io.quarkiverse.aitelemetry.langfuse.api.model.CreateLlmAsJudgeEvaluatorRequest1;
+import io.quarkiverse.aitelemetry.langfuse.api.model.Evaluator;
+import io.quarkiverse.aitelemetry.langfuse.api.model.LlmAsJudgeEvaluator1;
+import io.quarkiverse.aitelemetry.langfuse.util.ValidationUtils;
 
 /**
  * Extracts natural-key names from polymorphic evaluator models.

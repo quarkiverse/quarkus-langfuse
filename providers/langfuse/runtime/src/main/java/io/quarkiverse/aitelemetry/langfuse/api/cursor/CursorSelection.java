@@ -1,9 +1,9 @@
-package io.quarkiverse.langfuse.api.cursor;
+package io.quarkiverse.aitelemetry.langfuse.api.cursor;
 
 import java.util.Optional;
 import java.util.OptionalInt;
 
-import io.quarkiverse.langfuse.api.paging.PageSelection;
+import io.quarkiverse.aitelemetry.langfuse.api.paging.PageSelection;
 
 /**
  * Describes <em>which</em> batches a cursor-addressed traversal should visit.
@@ -33,7 +33,7 @@ public sealed interface CursorSelection permits AllCursors, FromCursor, SingleCu
 
     /**
      * Every batch, from the start of the collection, using the batch size configured by
-     * {@code quarkus.langfuse.api.default-batch-size}.
+     * {@code quarkus.ai-telemetry.langfuse.api.default-batch-size}.
      *
      * @return the selection
      */

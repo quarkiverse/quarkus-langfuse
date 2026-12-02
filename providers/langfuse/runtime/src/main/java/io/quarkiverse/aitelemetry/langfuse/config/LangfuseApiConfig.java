@@ -1,11 +1,11 @@
-package io.quarkiverse.langfuse.config;
+package io.quarkiverse.aitelemetry.langfuse.config;
 
 import io.quarkus.runtime.annotations.ConfigGroup;
 import io.smallrye.config.WithDefault;
 
 /**
  * Configuration group for the higher-level Langfuse API operations exposed by
- * {@code io.quarkiverse.langfuse.api}.
+ * {@code io.quarkiverse.aitelemetry.langfuse.api}.
  *
  * <p>
  * These settings control how many items each request asks Langfuse for while traversing a
@@ -14,7 +14,7 @@ import io.smallrye.config.WithDefault;
  *
  * <p>
  * Example configuration key prefix in {@code application.properties} or equivalent:
- * {@code quarkus.langfuse.api}
+ * {@code quarkus.ai-telemetry.langfuse.api}
  */
 @ConfigGroup
 public interface LangfuseApiConfig {

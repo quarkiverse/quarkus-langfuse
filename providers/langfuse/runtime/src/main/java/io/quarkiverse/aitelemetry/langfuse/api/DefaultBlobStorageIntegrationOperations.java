@@ -1,20 +1,20 @@
-package io.quarkiverse.langfuse.api;
+package io.quarkiverse.aitelemetry.langfuse.api;
 
 import java.util.Collection;
 import java.util.List;
 import java.util.Optional;
 
-import io.quarkiverse.langfuse.api.blobStorageIntegrations.BlobStorageIntegrationsApi;
-import io.quarkiverse.langfuse.api.blobStorageIntegrations.BlobStorageIntegrationsApi.APIBlobStorageIntegrationsDeleteBlobStorageIntegrationRequest;
-import io.quarkiverse.langfuse.api.blobStorageIntegrations.BlobStorageIntegrationsApi.APIBlobStorageIntegrationsGetBlobStorageIntegrationStatusRequest;
-import io.quarkiverse.langfuse.api.blobStorageIntegrations.BlobStorageIntegrationsApi.APIBlobStorageIntegrationsUpsertBlobStorageIntegrationRequest;
-import io.quarkiverse.langfuse.api.deletion.DeletionResult;
-import io.quarkiverse.langfuse.api.model.BlobStorageIntegrationResponse;
-import io.quarkiverse.langfuse.api.model.BlobStorageIntegrationStatusResponse;
-import io.quarkiverse.langfuse.api.model.CreateBlobStorageIntegrationRequest;
-import io.quarkiverse.langfuse.client.LangfuseNotFoundException;
-import io.quarkiverse.langfuse.config.LangfuseConfig;
-import io.quarkiverse.langfuse.util.ValidationUtils;
+import io.quarkiverse.aitelemetry.langfuse.api.blobStorageIntegrations.BlobStorageIntegrationsApi;
+import io.quarkiverse.aitelemetry.langfuse.api.blobStorageIntegrations.BlobStorageIntegrationsApi.APIBlobStorageIntegrationsDeleteBlobStorageIntegrationRequest;
+import io.quarkiverse.aitelemetry.langfuse.api.blobStorageIntegrations.BlobStorageIntegrationsApi.APIBlobStorageIntegrationsGetBlobStorageIntegrationStatusRequest;
+import io.quarkiverse.aitelemetry.langfuse.api.blobStorageIntegrations.BlobStorageIntegrationsApi.APIBlobStorageIntegrationsUpsertBlobStorageIntegrationRequest;
+import io.quarkiverse.aitelemetry.langfuse.api.deletion.DeletionResult;
+import io.quarkiverse.aitelemetry.langfuse.api.model.BlobStorageIntegrationResponse;
+import io.quarkiverse.aitelemetry.langfuse.api.model.BlobStorageIntegrationStatusResponse;
+import io.quarkiverse.aitelemetry.langfuse.api.model.CreateBlobStorageIntegrationRequest;
+import io.quarkiverse.aitelemetry.langfuse.client.LangfuseNotFoundException;
+import io.quarkiverse.aitelemetry.langfuse.config.LangfuseConfig;
+import io.quarkiverse.aitelemetry.langfuse.util.ValidationUtils;
 
 // Extends no Abstract*Operations base: the listing endpoint is unpaginated, so there is no fetcher to
 // hand an engine and no batch size to honour. That also means deleteConcurrency() is read here rather

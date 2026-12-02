@@ -3,12 +3,12 @@
 	<modelVersion>4.0.0</modelVersion>
 
 	<parent>
-		<groupId>io.quarkiverse.langfuse</groupId>
-		<artifactId>quarkus-langfuse-parent</artifactId>
+		<groupId>io.quarkiverse.aitelemetry</groupId>
+		<artifactId>quarkus-ai-telemetry-langfuse-parent</artifactId>
 		<version>999-SNAPSHOT</version>
 	</parent>
-	<artifactId>quarkus-langfuse-client</artifactId>
-	<name>Quarkus Langfuse - Client</name>
+	<artifactId>quarkus-ai-telemetry-langfuse-client</artifactId>
+	<name>Quarkus AI Telemetry - Langfuse - Client</name>
 	<description>Generated Langfuse REST client from OpenAPI specification.</description>
 
 	<properties>
@@ -92,7 +92,7 @@
 							<inputSpec>${project.basedir}/src/main/openapi/langfuse.yml</inputSpec>
 							<skipValidateSpec>true</skipValidateSpec>
 							<generatorName>java</generatorName>
-							<modelPackage>io.quarkiverse.langfuse.api.model</modelPackage>
+							<modelPackage>io.quarkiverse.aitelemetry.langfuse.api.model</modelPackage>
 							<templateResourcePath>${project.basedir}/src/main/templates</templateResourcePath>
 							<output>${project.build.directory}/generated-sources/openapi-models</output>
 							<cleanupOutput>true</cleanupOutput>
@@ -162,8 +162,8 @@
 								<useJspecify>true</useJspecify>
 								<useSingleRequestParameter>true</useSingleRequestParameter>
 							</configOptions>
-							<apiPackage>io.quarkiverse.langfuse.api</apiPackage>
-							<modelPackage>io.quarkiverse.langfuse.api.model</modelPackage>
+							<apiPackage>io.quarkiverse.aitelemetry.langfuse.api</apiPackage>
+							<modelPackage>io.quarkiverse.aitelemetry.langfuse.api.model</modelPackage>
 						</configuration>
 					</execution>
 					<execution>
@@ -197,8 +197,8 @@
 								<asyncNative>true</asyncNative>
 								<useSingleRequestParameter>true</useSingleRequestParameter>
 							</configOptions>
-							<apiPackage>io.quarkiverse.langfuse.api</apiPackage>
-							<modelPackage>io.quarkiverse.langfuse.api.model</modelPackage>
+							<apiPackage>io.quarkiverse.aitelemetry.langfuse.api</apiPackage>
+							<modelPackage>io.quarkiverse.aitelemetry.langfuse.api.model</modelPackage>
 						</configuration>
 					</execution>
 				</executions>

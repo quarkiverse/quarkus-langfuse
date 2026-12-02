@@ -1,22 +1,22 @@
-package io.quarkiverse.langfuse.api;
+package io.quarkiverse.aitelemetry.langfuse.api;
 
 import java.util.Collection;
 import java.util.function.Function;
 
-import io.quarkiverse.langfuse.api.cursor.Cursor;
-import io.quarkiverse.langfuse.api.cursor.CursorResult;
-import io.quarkiverse.langfuse.api.deletion.DeletionResult;
-import io.quarkiverse.langfuse.api.evaluationRules.EvaluationRulesApi.APIEvaluationRulesCreateRequest;
-import io.quarkiverse.langfuse.api.evaluationRules.EvaluationRulesApi.APIEvaluationRulesDeleteRequest;
-import io.quarkiverse.langfuse.api.evaluationRules.EvaluationRulesApi.APIEvaluationRulesGetRequest;
-import io.quarkiverse.langfuse.api.evaluationRules.EvaluationRulesApi.APIEvaluationRulesListRequest;
-import io.quarkiverse.langfuse.api.evaluationRules.async.EvaluationRulesApi;
-import io.quarkiverse.langfuse.api.model.CreateEvaluationRuleRequest;
-import io.quarkiverse.langfuse.api.model.CursorMeta;
-import io.quarkiverse.langfuse.api.model.EvaluationRule;
-import io.quarkiverse.langfuse.client.LangfuseNotFoundException;
-import io.quarkiverse.langfuse.config.LangfuseConfig;
-import io.quarkiverse.langfuse.util.ValidationUtils;
+import io.quarkiverse.aitelemetry.langfuse.api.cursor.Cursor;
+import io.quarkiverse.aitelemetry.langfuse.api.cursor.CursorResult;
+import io.quarkiverse.aitelemetry.langfuse.api.deletion.DeletionResult;
+import io.quarkiverse.aitelemetry.langfuse.api.evaluationRules.EvaluationRulesApi.APIEvaluationRulesCreateRequest;
+import io.quarkiverse.aitelemetry.langfuse.api.evaluationRules.EvaluationRulesApi.APIEvaluationRulesDeleteRequest;
+import io.quarkiverse.aitelemetry.langfuse.api.evaluationRules.EvaluationRulesApi.APIEvaluationRulesGetRequest;
+import io.quarkiverse.aitelemetry.langfuse.api.evaluationRules.EvaluationRulesApi.APIEvaluationRulesListRequest;
+import io.quarkiverse.aitelemetry.langfuse.api.evaluationRules.async.EvaluationRulesApi;
+import io.quarkiverse.aitelemetry.langfuse.api.model.CreateEvaluationRuleRequest;
+import io.quarkiverse.aitelemetry.langfuse.api.model.CursorMeta;
+import io.quarkiverse.aitelemetry.langfuse.api.model.EvaluationRule;
+import io.quarkiverse.aitelemetry.langfuse.client.LangfuseNotFoundException;
+import io.quarkiverse.aitelemetry.langfuse.config.LangfuseConfig;
+import io.quarkiverse.aitelemetry.langfuse.util.ValidationUtils;
 import io.smallrye.mutiny.Uni;
 
 final class DefaultAsyncEvaluationRuleOperations extends AbstractAsyncCursorOperations<EvaluationRule>

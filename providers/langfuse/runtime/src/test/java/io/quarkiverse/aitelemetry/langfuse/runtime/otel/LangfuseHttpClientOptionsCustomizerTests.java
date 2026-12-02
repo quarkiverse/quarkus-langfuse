@@ -1,4 +1,4 @@
-package io.quarkiverse.langfuse.runtime.otel;
+package io.quarkiverse.aitelemetry.langfuse.runtime.otel;
 
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.assertThatThrownBy;
@@ -22,8 +22,8 @@ import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
-import io.quarkiverse.langfuse.config.LangfuseOtelConfig;
-import io.quarkiverse.langfuse.config.LangfuseOtelConfig.ProxyOptionsConfig;
+import io.quarkiverse.aitelemetry.langfuse.config.LangfuseOtelConfig;
+import io.quarkiverse.aitelemetry.langfuse.config.LangfuseOtelConfig.ProxyOptionsConfig;
 import io.quarkus.tls.TlsConfiguration;
 import io.quarkus.tls.TlsConfigurationRegistry;
 import io.vertx.core.buffer.Buffer;

@@ -1,11 +1,11 @@
-package io.quarkiverse.langfuse.api;
+package io.quarkiverse.aitelemetry.langfuse.api;
 
 import java.util.Optional;
 
-import io.quarkiverse.langfuse.api.model.AnnotationQueue;
-import io.quarkiverse.langfuse.api.model.CreateAnnotationQueueRequest;
-import io.quarkiverse.langfuse.api.paging.Page;
-import io.quarkiverse.langfuse.api.paging.PageSelection;
+import io.quarkiverse.aitelemetry.langfuse.api.model.AnnotationQueue;
+import io.quarkiverse.aitelemetry.langfuse.api.model.CreateAnnotationQueueRequest;
+import io.quarkiverse.aitelemetry.langfuse.api.paging.Page;
+import io.quarkiverse.aitelemetry.langfuse.api.paging.PageSelection;
 
 /**
  * Higher-level operations over Langfuse annotation queues.
@@ -37,7 +37,7 @@ public sealed interface AnnotationQueueOperations extends PagedOperations<Annota
      * @param id the annotation queue id to look for, must not be {@code null} or blank
      * @return the matching annotation queue, or empty if no queue has that id
      * @throws IllegalArgumentException if {@code id} is {@code null} or blank
-     * @throws io.quarkiverse.langfuse.api.LangfuseApiException if the request fails for any reason other than the
+     * @throws io.quarkiverse.aitelemetry.langfuse.api.LangfuseApiException if the request fails for any reason other than the
      *         annotation queue not existing
      */
     Optional<AnnotationQueue> findById(String id);
@@ -57,7 +57,7 @@ public sealed interface AnnotationQueueOperations extends PagedOperations<Annota
      * @param queueName the annotation queue name to look for, must not be {@code null} or blank
      * @return the matching annotation queue, or empty if no queue has that name
      * @throws IllegalArgumentException if {@code queueName} is {@code null} or blank
-     * @throws io.quarkiverse.langfuse.api.LangfuseApiException if the request fails for any reason other than the
+     * @throws io.quarkiverse.aitelemetry.langfuse.api.LangfuseApiException if the request fails for any reason other than the
      *         annotation queue not existing
      */
     Optional<AnnotationQueue> findByName(String queueName);
@@ -68,7 +68,7 @@ public sealed interface AnnotationQueueOperations extends PagedOperations<Annota
      * @param queueName the annotation queue name to look for, must not be {@code null} or blank
      * @return {@code true} if a queue with that name exists
      * @throws IllegalArgumentException if {@code queueName} is {@code null} or blank
-     * @throws io.quarkiverse.langfuse.api.LangfuseApiException if the request fails for any reason other than the
+     * @throws io.quarkiverse.aitelemetry.langfuse.api.LangfuseApiException if the request fails for any reason other than the
      *         annotation queue not existing
      */
     default boolean exists(String queueName) {

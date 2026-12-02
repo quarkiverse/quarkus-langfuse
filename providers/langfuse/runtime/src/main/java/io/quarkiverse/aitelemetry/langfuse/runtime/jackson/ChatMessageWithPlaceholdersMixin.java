@@ -1,8 +1,8 @@
-package io.quarkiverse.langfuse.runtime.jackson;
+package io.quarkiverse.aitelemetry.langfuse.runtime.jackson;
 
-import io.quarkiverse.langfuse.api.model.ChatMessage;
-import io.quarkiverse.langfuse.api.model.ChatMessageWithPlaceholders;
-import io.quarkiverse.langfuse.api.model.PlaceholderMessage;
+import io.quarkiverse.aitelemetry.langfuse.api.model.ChatMessage;
+import io.quarkiverse.aitelemetry.langfuse.api.model.ChatMessageWithPlaceholders;
+import io.quarkiverse.aitelemetry.langfuse.api.model.PlaceholderMessage;
 import io.quarkus.jackson.JacksonMixin;
 import tools.jackson.core.JacksonException;
 import tools.jackson.core.JsonParser;

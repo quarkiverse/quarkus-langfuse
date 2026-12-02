@@ -1,19 +1,19 @@
-package io.quarkiverse.langfuse.api;
+package io.quarkiverse.aitelemetry.langfuse.api;
 
 import java.util.Collection;
 import java.util.function.Function;
 
-import io.quarkiverse.langfuse.api.deletion.DeletionResult;
-import io.quarkiverse.langfuse.api.llmConnections.LlmConnectionsApi.APILlmConnectionsDeleteRequest;
-import io.quarkiverse.langfuse.api.llmConnections.LlmConnectionsApi.APILlmConnectionsListRequest;
-import io.quarkiverse.langfuse.api.llmConnections.LlmConnectionsApi.APILlmConnectionsUpsertRequest;
-import io.quarkiverse.langfuse.api.llmConnections.async.LlmConnectionsApi;
-import io.quarkiverse.langfuse.api.model.LlmConnection;
-import io.quarkiverse.langfuse.api.model.UpsertLlmConnectionRequest;
-import io.quarkiverse.langfuse.api.paging.Page;
-import io.quarkiverse.langfuse.api.paging.PagedResult;
-import io.quarkiverse.langfuse.config.LangfuseConfig;
-import io.quarkiverse.langfuse.util.ValidationUtils;
+import io.quarkiverse.aitelemetry.langfuse.api.deletion.DeletionResult;
+import io.quarkiverse.aitelemetry.langfuse.api.llmConnections.LlmConnectionsApi.APILlmConnectionsDeleteRequest;
+import io.quarkiverse.aitelemetry.langfuse.api.llmConnections.LlmConnectionsApi.APILlmConnectionsListRequest;
+import io.quarkiverse.aitelemetry.langfuse.api.llmConnections.LlmConnectionsApi.APILlmConnectionsUpsertRequest;
+import io.quarkiverse.aitelemetry.langfuse.api.llmConnections.async.LlmConnectionsApi;
+import io.quarkiverse.aitelemetry.langfuse.api.model.LlmConnection;
+import io.quarkiverse.aitelemetry.langfuse.api.model.UpsertLlmConnectionRequest;
+import io.quarkiverse.aitelemetry.langfuse.api.paging.Page;
+import io.quarkiverse.aitelemetry.langfuse.api.paging.PagedResult;
+import io.quarkiverse.aitelemetry.langfuse.config.LangfuseConfig;
+import io.quarkiverse.aitelemetry.langfuse.util.ValidationUtils;
 import io.smallrye.mutiny.Uni;
 
 final class DefaultAsyncLlmConnectionOperations extends AbstractAsyncPagedOperations<LlmConnection>

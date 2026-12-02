@@ -1,4 +1,4 @@
-package io.quarkiverse.langfuse.client;
+package io.quarkiverse.aitelemetry.langfuse.client;
 
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.mockito.Mockito.mock;

@@ -1,4 +1,4 @@
-package io.quarkiverse.langfuse.client.jaxrs;
+package io.quarkiverse.aitelemetry.langfuse.client.jaxrs;
 
 import java.util.concurrent.CompletionStage;
 
@@ -11,18 +11,18 @@ import jakarta.ws.rs.PathParam;
 import jakarta.ws.rs.Produces;
 import jakarta.ws.rs.core.MediaType;
 
-import io.quarkiverse.langfuse.api.media.MediaApi.APIMediaGetRequest;
-import io.quarkiverse.langfuse.api.media.MediaApi.APIMediaGetUploadUrlRequest;
-import io.quarkiverse.langfuse.api.media.MediaApi.APIMediaPatchRequest;
-import io.quarkiverse.langfuse.api.model.GetMediaResponse;
-import io.quarkiverse.langfuse.api.model.GetMediaUploadUrlRequest;
-import io.quarkiverse.langfuse.api.model.GetMediaUploadUrlResponse;
-import io.quarkiverse.langfuse.api.model.PatchMediaBody;
+import io.quarkiverse.aitelemetry.langfuse.api.media.MediaApi.APIMediaGetRequest;
+import io.quarkiverse.aitelemetry.langfuse.api.media.MediaApi.APIMediaGetUploadUrlRequest;
+import io.quarkiverse.aitelemetry.langfuse.api.media.MediaApi.APIMediaPatchRequest;
+import io.quarkiverse.aitelemetry.langfuse.api.model.GetMediaResponse;
+import io.quarkiverse.aitelemetry.langfuse.api.model.GetMediaUploadUrlRequest;
+import io.quarkiverse.aitelemetry.langfuse.api.model.GetMediaUploadUrlResponse;
+import io.quarkiverse.aitelemetry.langfuse.api.model.PatchMediaBody;
 
 /**
  * Langfuse Media Async API
  */
-public interface QuarkusMediaAsyncApi extends io.quarkiverse.langfuse.api.media.async.MediaApi {
+public interface QuarkusMediaAsyncApi extends io.quarkiverse.aitelemetry.langfuse.api.media.async.MediaApi {
 
     /**
      * Get a media record

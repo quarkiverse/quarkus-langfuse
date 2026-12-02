@@ -1,4 +1,4 @@
-package io.quarkiverse.langfuse.client.jaxrs;
+package io.quarkiverse.aitelemetry.langfuse.client.jaxrs;
 
 import java.time.OffsetDateTime;
 import java.util.concurrent.CompletionStage;
@@ -13,19 +13,20 @@ import jakarta.ws.rs.Produces;
 import jakarta.ws.rs.QueryParam;
 import jakarta.ws.rs.core.MediaType;
 
-import io.quarkiverse.langfuse.api.datasetItems.DatasetItemsApi.APIDatasetItemsCreateRequest;
-import io.quarkiverse.langfuse.api.datasetItems.DatasetItemsApi.APIDatasetItemsDeleteRequest;
-import io.quarkiverse.langfuse.api.datasetItems.DatasetItemsApi.APIDatasetItemsGetRequest;
-import io.quarkiverse.langfuse.api.datasetItems.DatasetItemsApi.APIDatasetItemsListRequest;
-import io.quarkiverse.langfuse.api.model.CreateDatasetItemRequest;
-import io.quarkiverse.langfuse.api.model.DatasetItem;
-import io.quarkiverse.langfuse.api.model.DeleteDatasetItemResponse;
-import io.quarkiverse.langfuse.api.model.PaginatedDatasetItems;
+import io.quarkiverse.aitelemetry.langfuse.api.datasetItems.DatasetItemsApi.APIDatasetItemsCreateRequest;
+import io.quarkiverse.aitelemetry.langfuse.api.datasetItems.DatasetItemsApi.APIDatasetItemsDeleteRequest;
+import io.quarkiverse.aitelemetry.langfuse.api.datasetItems.DatasetItemsApi.APIDatasetItemsGetRequest;
+import io.quarkiverse.aitelemetry.langfuse.api.datasetItems.DatasetItemsApi.APIDatasetItemsListRequest;
+import io.quarkiverse.aitelemetry.langfuse.api.model.CreateDatasetItemRequest;
+import io.quarkiverse.aitelemetry.langfuse.api.model.DatasetItem;
+import io.quarkiverse.aitelemetry.langfuse.api.model.DeleteDatasetItemResponse;
+import io.quarkiverse.aitelemetry.langfuse.api.model.PaginatedDatasetItems;
 
 /**
  * Langfuse DatasetItems Async API
  */
-public interface QuarkusDatasetItemsAsyncApi extends io.quarkiverse.langfuse.api.datasetItems.async.DatasetItemsApi {
+public interface QuarkusDatasetItemsAsyncApi
+        extends io.quarkiverse.aitelemetry.langfuse.api.datasetItems.async.DatasetItemsApi {
 
     /**
      * Create a dataset item

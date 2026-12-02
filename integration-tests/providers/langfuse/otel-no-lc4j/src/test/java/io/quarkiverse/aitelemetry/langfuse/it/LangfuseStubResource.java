@@ -1,4 +1,4 @@
-package io.quarkiverse.langfuse.it;
+package io.quarkiverse.aitelemetry.langfuse.it;
 
 import static com.github.tomakehurst.wiremock.client.WireMock.ok;
 import static com.github.tomakehurst.wiremock.client.WireMock.post;
@@ -26,7 +26,7 @@ public class LangfuseStubResource implements QuarkusTestResourceLifecycleManager
         this.server.start();
         this.server.stubFor(post(urlPathEqualTo(TRACES_PATH)).willReturn(ok()));
 
-        return Map.of("quarkus.langfuse.base-url", "http://localhost:%d".formatted(this.server.port()));
+        return Map.of("quarkus.ai-telemetry.langfuse.base-url", "http://localhost:%d".formatted(this.server.port()));
     }
 
     @Override

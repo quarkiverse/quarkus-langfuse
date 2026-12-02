@@ -1,10 +1,10 @@
-package io.quarkiverse.langfuse.api;
+package io.quarkiverse.aitelemetry.langfuse.api;
 
 import static org.assertj.core.api.Assertions.assertThat;
 
 import org.junit.jupiter.api.Test;
 
-import io.quarkiverse.langfuse.api.model.CommentObjectType;
+import io.quarkiverse.aitelemetry.langfuse.api.model.CommentObjectType;
 
 class CommentFilterTests {
 

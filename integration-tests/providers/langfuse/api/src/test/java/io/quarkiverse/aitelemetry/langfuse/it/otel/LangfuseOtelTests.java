@@ -1,4 +1,4 @@
-package io.quarkiverse.langfuse.it.otel;
+package io.quarkiverse.aitelemetry.langfuse.it.otel;
 
 import static io.restassured.RestAssured.given;
 import static org.assertj.core.api.Assertions.assertThat;
@@ -16,11 +16,11 @@ import jakarta.ws.rs.core.Response.Status;
 
 import org.junit.jupiter.api.Test;
 
-import io.quarkiverse.langfuse.api.LangfuseApi;
-import io.quarkiverse.langfuse.api.model.ObservationV2;
-import io.quarkiverse.langfuse.api.model.ObservationsV2Response;
-import io.quarkiverse.langfuse.api.observations.ObservationsApi.APIObservationsGetManyRequest;
-import io.quarkiverse.langfuse.rest.ChatResource;
+import io.quarkiverse.aitelemetry.langfuse.api.LangfuseApi;
+import io.quarkiverse.aitelemetry.langfuse.api.model.ObservationV2;
+import io.quarkiverse.aitelemetry.langfuse.api.model.ObservationsV2Response;
+import io.quarkiverse.aitelemetry.langfuse.api.observations.ObservationsApi.APIObservationsGetManyRequest;
+import io.quarkiverse.aitelemetry.langfuse.rest.ChatResource;
 import io.quarkus.test.common.http.TestHTTPEndpoint;
 import io.quarkus.test.common.http.TestHTTPResource;
 import io.quarkus.test.junit.QuarkusTest;

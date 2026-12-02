@@ -1,4 +1,4 @@
-package io.quarkiverse.langfuse.deployment.langchain4j;
+package io.quarkiverse.aitelemetry.langfuse.deployment.langchain4j;
 
 import static org.assertj.core.api.Assertions.assertThat;
 
@@ -9,7 +9,7 @@ import org.jboss.shrinkwrap.api.spec.JavaArchive;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.RegisterExtension;
 
-import io.quarkiverse.langfuse.runtime.langchain4j.LangfuseLangchain4jConfigSourceFactory;
+import io.quarkiverse.aitelemetry.langfuse.runtime.langchain4j.LangfuseLangchain4jConfigSourceFactory;
 import io.quarkus.test.QuarkusExtensionTest;
 
 /**
@@ -25,10 +25,10 @@ public class LangChain4jAutoConfigPresentTests {
     @RegisterExtension
     static final QuarkusExtensionTest extensionTest = new QuarkusExtensionTest()
             .setArchiveProducer(() -> ShrinkWrap.create(JavaArchive.class))
-            .overrideConfigKey("quarkus.langfuse.devservices.enabled", "false")
-            .overrideRuntimeConfigKey("quarkus.langfuse.base-url", "http://localhost:3000")
-            .overrideRuntimeConfigKey("quarkus.langfuse.public-key", "pk-lf-test")
-            .overrideRuntimeConfigKey("quarkus.langfuse.secret-key", "sk-lf-test");
+            .overrideConfigKey("quarkus.ai-telemetry.langfuse.devservices.enabled", "false")
+            .overrideRuntimeConfigKey("quarkus.ai-telemetry.langfuse.base-url", "http://localhost:3000")
+            .overrideRuntimeConfigKey("quarkus.ai-telemetry.langfuse.public-key", "pk-lf-test")
+            .overrideRuntimeConfigKey("quarkus.ai-telemetry.langfuse.secret-key", "sk-lf-test");
 
     @Test
     void langchain4jConfigAutoSet() {

@@ -1,4 +1,4 @@
-package io.quarkiverse.langfuse.client.jaxrs;
+package io.quarkiverse.aitelemetry.langfuse.client.jaxrs;
 
 import java.time.OffsetDateTime;
 
@@ -12,14 +12,14 @@ import jakarta.ws.rs.Produces;
 import jakarta.ws.rs.QueryParam;
 import jakarta.ws.rs.core.MediaType;
 
-import io.quarkiverse.langfuse.api.model.CreatePromptRequest;
-import io.quarkiverse.langfuse.api.model.Prompt;
-import io.quarkiverse.langfuse.api.model.PromptMetaListResponse;
+import io.quarkiverse.aitelemetry.langfuse.api.model.CreatePromptRequest;
+import io.quarkiverse.aitelemetry.langfuse.api.model.Prompt;
+import io.quarkiverse.aitelemetry.langfuse.api.model.PromptMetaListResponse;
 
 /**
  * Langfuse Prompts API
  */
-public interface QuarkusPromptsApi extends io.quarkiverse.langfuse.api.prompts.PromptsApi {
+public interface QuarkusPromptsApi extends io.quarkiverse.aitelemetry.langfuse.api.prompts.PromptsApi {
 
     /**
      * Create a new version for the prompt with the given name

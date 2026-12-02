@@ -1,14 +1,14 @@
-package io.quarkiverse.langfuse.deployment.devservices;
+package io.quarkiverse.aitelemetry.langfuse.deployment.devservices;
 
 import java.net.Socket;
 import java.util.List;
 
 import org.jboss.logging.Logger;
 
-import io.quarkiverse.langfuse.config.LangfuseConfig;
-import io.quarkiverse.langfuse.deployment.config.LangfuseBuildTimeConfig;
-import io.quarkiverse.langfuse.deployment.devservices.config.LangfuseDevServicesConfig;
-import io.quarkiverse.langfuse.testcontainers.config.LangfuseContainerConfig;
+import io.quarkiverse.aitelemetry.langfuse.config.LangfuseConfig;
+import io.quarkiverse.aitelemetry.langfuse.deployment.config.LangfuseBuildTimeConfig;
+import io.quarkiverse.aitelemetry.langfuse.deployment.devservices.config.LangfuseDevServicesConfig;
+import io.quarkiverse.aitelemetry.langfuse.testcontainers.config.LangfuseContainerConfig;
 import io.quarkus.deployment.IsProduction;
 import io.quarkus.deployment.annotations.BuildProducer;
 import io.quarkus.deployment.annotations.BuildStep;
@@ -33,7 +33,7 @@ public class LangfuseDevServicesProcessor {
     static final String DEV_SERVICE_LABEL = "quarkus-dev-service-langfuse";
 
     private static final ContainerLocator LANGFUSE_CONTAINER_LOCATOR = ContainerLocator
-            .locateContainerWithLabels(io.quarkiverse.langfuse.testcontainers.config.LangfuseConfig.DEFAULT_PORT,
+            .locateContainerWithLabels(io.quarkiverse.aitelemetry.langfuse.testcontainers.config.LangfuseConfig.DEFAULT_PORT,
                     DEV_SERVICE_LABEL);
 
     @BuildStep
@@ -69,7 +69,8 @@ public class LangfuseDevServicesProcessor {
                 .locateContainer(devServicesConfig.serviceName(), devServicesConfig.shared(), launchMode)
                 .or(() -> ComposeLocator.locateContainer(composeProjectBuildItem,
                         List.of(devServicesConfig.langfuse().imageName()),
-                        io.quarkiverse.langfuse.testcontainers.config.LangfuseConfig.DEFAULT_PORT, launchMode, false))
+                        io.quarkiverse.aitelemetry.langfuse.testcontainers.config.LangfuseConfig.DEFAULT_PORT, launchMode,
+                        false))
                 .map(containerAddress -> {
                     var config = QuarkusLangfuseContainer.getExposedConfig(devServicesConfig, containerAddress.getHost(),
                             containerAddress.getPort());
@@ -96,7 +97,7 @@ public class LangfuseDevServicesProcessor {
             LangfuseDevServicesConfig devServicesConfig) {
         if (isLangfuseRunning()) {
             LOG.infof("Not starting Langfuse dev services container as it is already running on port %d",
-                    io.quarkiverse.langfuse.testcontainers.config.LangfuseConfig.DEFAULT_PORT);
+                    io.quarkiverse.aitelemetry.langfuse.testcontainers.config.LangfuseConfig.DEFAULT_PORT);
             return true;
         }
 
@@ -115,7 +116,8 @@ public class LangfuseDevServicesProcessor {
     }
 
     private static boolean isLangfuseRunning() {
-        try (var s = new Socket("localhost", io.quarkiverse.langfuse.testcontainers.config.LangfuseConfig.DEFAULT_PORT)) {
+        try (var s = new Socket("localhost",
+                io.quarkiverse.aitelemetry.langfuse.testcontainers.config.LangfuseConfig.DEFAULT_PORT)) {
             return true;
         } catch (Exception e) {
             return false;

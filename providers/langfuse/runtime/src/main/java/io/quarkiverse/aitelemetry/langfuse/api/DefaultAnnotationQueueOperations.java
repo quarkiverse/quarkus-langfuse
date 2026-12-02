@@ -1,18 +1,18 @@
-package io.quarkiverse.langfuse.api;
+package io.quarkiverse.aitelemetry.langfuse.api;
 
 import java.util.Optional;
 
-import io.quarkiverse.langfuse.api.annotationQueues.AnnotationQueuesApi;
-import io.quarkiverse.langfuse.api.annotationQueues.AnnotationQueuesApi.APIAnnotationQueuesCreateQueueRequest;
-import io.quarkiverse.langfuse.api.annotationQueues.AnnotationQueuesApi.APIAnnotationQueuesGetQueueRequest;
-import io.quarkiverse.langfuse.api.annotationQueues.AnnotationQueuesApi.APIAnnotationQueuesListQueuesRequest;
-import io.quarkiverse.langfuse.api.model.AnnotationQueue;
-import io.quarkiverse.langfuse.api.model.CreateAnnotationQueueRequest;
-import io.quarkiverse.langfuse.api.paging.Page;
-import io.quarkiverse.langfuse.api.paging.PagedResult;
-import io.quarkiverse.langfuse.client.LangfuseNotFoundException;
-import io.quarkiverse.langfuse.config.LangfuseConfig;
-import io.quarkiverse.langfuse.util.ValidationUtils;
+import io.quarkiverse.aitelemetry.langfuse.api.annotationQueues.AnnotationQueuesApi;
+import io.quarkiverse.aitelemetry.langfuse.api.annotationQueues.AnnotationQueuesApi.APIAnnotationQueuesCreateQueueRequest;
+import io.quarkiverse.aitelemetry.langfuse.api.annotationQueues.AnnotationQueuesApi.APIAnnotationQueuesGetQueueRequest;
+import io.quarkiverse.aitelemetry.langfuse.api.annotationQueues.AnnotationQueuesApi.APIAnnotationQueuesListQueuesRequest;
+import io.quarkiverse.aitelemetry.langfuse.api.model.AnnotationQueue;
+import io.quarkiverse.aitelemetry.langfuse.api.model.CreateAnnotationQueueRequest;
+import io.quarkiverse.aitelemetry.langfuse.api.paging.Page;
+import io.quarkiverse.aitelemetry.langfuse.api.paging.PagedResult;
+import io.quarkiverse.aitelemetry.langfuse.client.LangfuseNotFoundException;
+import io.quarkiverse.aitelemetry.langfuse.config.LangfuseConfig;
+import io.quarkiverse.aitelemetry.langfuse.util.ValidationUtils;
 
 final class DefaultAnnotationQueueOperations extends AbstractPagedOperations<AnnotationQueue>
         implements AnnotationQueueOperations {

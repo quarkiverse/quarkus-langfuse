@@ -1,4 +1,4 @@
-package io.quarkiverse.langfuse.runtime.otel;
+package io.quarkiverse.aitelemetry.langfuse.runtime.otel;
 
 import java.nio.charset.StandardCharsets;
 import java.util.Base64;
@@ -12,14 +12,14 @@ import org.eclipse.microprofile.config.ConfigValue;
 import org.eclipse.microprofile.config.spi.ConfigSource;
 import org.jboss.logging.Logger;
 
-import io.quarkiverse.langfuse.config.LangfuseConfig;
+import io.quarkiverse.aitelemetry.langfuse.config.LangfuseConfig;
 import io.smallrye.config.ConfigSourceContext;
 import io.smallrye.config.ConfigSourceFactory;
 import io.smallrye.config.PropertiesConfigSource;
 
 /**
  * A {@link ConfigSourceFactory} that derives OpenTelemetry OTLP exporter configuration from
- * existing Langfuse connection properties ({@code quarkus.langfuse.base-url}, {@code publicKey},
+ * existing Langfuse connection properties ({@code quarkus.ai-telemetry.langfuse.base-url}, {@code publicKey},
  * and {@code secretKey}).
  * <p>
  * When all three Langfuse properties are present, this factory produces a {@link ConfigSource}
@@ -76,8 +76,8 @@ public class LangfuseOtelConfigSourceFactory implements ConfigSourceFactory {
     public static final String OTEL_PATH = "/api/public/otel";
 
     /**
-     * Reads {@code quarkus.langfuse.base-url}, {@code quarkus.langfuse.public-key}, and
-     * {@code quarkus.langfuse.secret-key} from the config context and, if all three are
+     * Reads {@code quarkus.ai-telemetry.langfuse.base-url}, {@code quarkus.ai-telemetry.langfuse.public-key}, and
+     * {@code quarkus.ai-telemetry.langfuse.secret-key} from the config context and, if all three are
      * present and non-blank, returns a single {@link ConfigSource} that provides the
      * derived OTel OTLP exporter properties. Returns an empty iterable otherwise.
      */
@@ -88,8 +88,11 @@ public class LangfuseOtelConfigSourceFactory implements ConfigSourceFactory {
         var password = resolveValue(context, LangfuseConfig.SECRET_KEY);
 
         if (baseUrl.isEmpty() || username.isEmpty() || password.isEmpty()) {
-            LOG.debug(
-                    "Langfuse OTel auto-configuration skipped: one or more of quarkus.langfuse.base-url, publicKey, or secretKey is not set");
+            LOG.debugf(
+                    "Langfuse OTel auto-configuration skipped: one or more of %s, %s, or %s is not set",
+                    LangfuseConfig.BASE_URL_KEY,
+                    LangfuseConfig.PUBLIC_KEY,
+                    LangfuseConfig.SECRET_KEY);
             return Collections.emptyList();
         }
 

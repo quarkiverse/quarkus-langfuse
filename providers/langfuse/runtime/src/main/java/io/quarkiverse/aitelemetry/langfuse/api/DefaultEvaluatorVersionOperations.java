@@ -1,12 +1,12 @@
-package io.quarkiverse.langfuse.api;
+package io.quarkiverse.aitelemetry.langfuse.api;
 
-import io.quarkiverse.langfuse.api.cursor.Cursor;
-import io.quarkiverse.langfuse.api.cursor.CursorResult;
-import io.quarkiverse.langfuse.api.evaluators.EvaluatorsApi;
-import io.quarkiverse.langfuse.api.evaluators.EvaluatorsApi.APIEvaluatorsListVersionsRequest;
-import io.quarkiverse.langfuse.api.model.CursorMeta;
-import io.quarkiverse.langfuse.api.model.EvaluatorVersion;
-import io.quarkiverse.langfuse.config.LangfuseConfig;
+import io.quarkiverse.aitelemetry.langfuse.api.cursor.Cursor;
+import io.quarkiverse.aitelemetry.langfuse.api.cursor.CursorResult;
+import io.quarkiverse.aitelemetry.langfuse.api.evaluators.EvaluatorsApi;
+import io.quarkiverse.aitelemetry.langfuse.api.evaluators.EvaluatorsApi.APIEvaluatorsListVersionsRequest;
+import io.quarkiverse.aitelemetry.langfuse.api.model.CursorMeta;
+import io.quarkiverse.aitelemetry.langfuse.api.model.EvaluatorVersion;
+import io.quarkiverse.aitelemetry.langfuse.config.LangfuseConfig;
 
 final class DefaultEvaluatorVersionOperations extends AbstractCursorOperations<EvaluatorVersion>
         implements EvaluatorVersionOperations {

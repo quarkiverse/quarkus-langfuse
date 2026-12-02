@@ -1,16 +1,16 @@
-package io.quarkiverse.langfuse.api;
+package io.quarkiverse.aitelemetry.langfuse.api;
 
-import io.quarkiverse.langfuse.api.datasets.DatasetsApi.APIDatasetsCreateRequest;
-import io.quarkiverse.langfuse.api.datasets.DatasetsApi.APIDatasetsGetRequest;
-import io.quarkiverse.langfuse.api.datasets.DatasetsApi.APIDatasetsListRequest;
-import io.quarkiverse.langfuse.api.datasets.async.DatasetsApi;
-import io.quarkiverse.langfuse.api.model.CreateDatasetRequest;
-import io.quarkiverse.langfuse.api.model.Dataset;
-import io.quarkiverse.langfuse.api.paging.Page;
-import io.quarkiverse.langfuse.api.paging.PagedResult;
-import io.quarkiverse.langfuse.client.LangfuseNotFoundException;
-import io.quarkiverse.langfuse.config.LangfuseConfig;
-import io.quarkiverse.langfuse.util.ValidationUtils;
+import io.quarkiverse.aitelemetry.langfuse.api.datasets.DatasetsApi.APIDatasetsCreateRequest;
+import io.quarkiverse.aitelemetry.langfuse.api.datasets.DatasetsApi.APIDatasetsGetRequest;
+import io.quarkiverse.aitelemetry.langfuse.api.datasets.DatasetsApi.APIDatasetsListRequest;
+import io.quarkiverse.aitelemetry.langfuse.api.datasets.async.DatasetsApi;
+import io.quarkiverse.aitelemetry.langfuse.api.model.CreateDatasetRequest;
+import io.quarkiverse.aitelemetry.langfuse.api.model.Dataset;
+import io.quarkiverse.aitelemetry.langfuse.api.paging.Page;
+import io.quarkiverse.aitelemetry.langfuse.api.paging.PagedResult;
+import io.quarkiverse.aitelemetry.langfuse.client.LangfuseNotFoundException;
+import io.quarkiverse.aitelemetry.langfuse.config.LangfuseConfig;
+import io.quarkiverse.aitelemetry.langfuse.util.ValidationUtils;
 import io.smallrye.mutiny.Uni;
 
 final class DefaultAsyncDatasetOperations extends AbstractAsyncPagedOperations<Dataset> implements AsyncDatasetOperations {

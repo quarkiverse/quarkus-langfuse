@@ -1,4 +1,4 @@
-package io.quarkiverse.langfuse.client.jaxrs;
+package io.quarkiverse.aitelemetry.langfuse.client.jaxrs;
 
 import jakarta.ws.rs.Consumes;
 import jakarta.ws.rs.DELETE;
@@ -9,13 +9,13 @@ import jakarta.ws.rs.PathParam;
 import jakarta.ws.rs.Produces;
 import jakarta.ws.rs.core.MediaType;
 
-import io.quarkiverse.langfuse.api.model.DeleteMembershipRequest;
-import io.quarkiverse.langfuse.api.model.MembershipDeletionResponse;
-import io.quarkiverse.langfuse.api.model.MembershipRequest;
-import io.quarkiverse.langfuse.api.model.MembershipResponse;
-import io.quarkiverse.langfuse.api.model.MembershipsResponse;
-import io.quarkiverse.langfuse.api.model.OrganizationApiKeysResponse;
-import io.quarkiverse.langfuse.api.model.OrganizationProjectsResponse;
+import io.quarkiverse.aitelemetry.langfuse.api.model.DeleteMembershipRequest;
+import io.quarkiverse.aitelemetry.langfuse.api.model.MembershipDeletionResponse;
+import io.quarkiverse.aitelemetry.langfuse.api.model.MembershipRequest;
+import io.quarkiverse.aitelemetry.langfuse.api.model.MembershipResponse;
+import io.quarkiverse.aitelemetry.langfuse.api.model.MembershipsResponse;
+import io.quarkiverse.aitelemetry.langfuse.api.model.OrganizationApiKeysResponse;
+import io.quarkiverse.aitelemetry.langfuse.api.model.OrganizationProjectsResponse;
 
 /**
  * langfuse
@@ -25,7 +25,7 @@ import io.quarkiverse.langfuse.api.model.OrganizationProjectsResponse;
  * spec: https://cloud.langfuse.com/generated/api/openapi.yml
  * </p>
  */
-public interface QuarkusOrganizationsApi extends io.quarkiverse.langfuse.api.organizations.OrganizationsApi {
+public interface QuarkusOrganizationsApi extends io.quarkiverse.aitelemetry.langfuse.api.organizations.OrganizationsApi {
 
     /**
      * Delete a membership from the organization associated with the API key

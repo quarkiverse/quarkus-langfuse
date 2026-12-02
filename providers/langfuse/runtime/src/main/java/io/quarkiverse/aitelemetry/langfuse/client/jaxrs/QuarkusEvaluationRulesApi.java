@@ -1,4 +1,4 @@
-package io.quarkiverse.langfuse.client.jaxrs;
+package io.quarkiverse.aitelemetry.langfuse.client.jaxrs;
 
 import jakarta.ws.rs.Consumes;
 import jakarta.ws.rs.DELETE;
@@ -11,16 +11,16 @@ import jakarta.ws.rs.Produces;
 import jakarta.ws.rs.QueryParam;
 import jakarta.ws.rs.core.MediaType;
 
-import io.quarkiverse.langfuse.api.model.CreateEvaluationRuleRequest;
-import io.quarkiverse.langfuse.api.model.DeletedEvaluationRule;
-import io.quarkiverse.langfuse.api.model.EvaluationRule;
-import io.quarkiverse.langfuse.api.model.EvaluationRulesPage;
-import io.quarkiverse.langfuse.api.model.UpdateEvaluationRuleRequest;
+import io.quarkiverse.aitelemetry.langfuse.api.model.CreateEvaluationRuleRequest;
+import io.quarkiverse.aitelemetry.langfuse.api.model.DeletedEvaluationRule;
+import io.quarkiverse.aitelemetry.langfuse.api.model.EvaluationRule;
+import io.quarkiverse.aitelemetry.langfuse.api.model.EvaluationRulesPage;
+import io.quarkiverse.aitelemetry.langfuse.api.model.UpdateEvaluationRuleRequest;
 
 /**
  * Langfuse Evaluation Rules API
  */
-public interface QuarkusEvaluationRulesApi extends io.quarkiverse.langfuse.api.evaluationRules.EvaluationRulesApi {
+public interface QuarkusEvaluationRulesApi extends io.quarkiverse.aitelemetry.langfuse.api.evaluationRules.EvaluationRulesApi {
 
     /**
      * Create an evaluation rule using stable evaluator identifiers.

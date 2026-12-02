@@ -1,4 +1,4 @@
-package io.quarkiverse.langfuse.config;
+package io.quarkiverse.aitelemetry.langfuse.config;
 
 import static io.quarkus.runtime.annotations.ConfigPhase.RUN_TIME;
 
@@ -9,22 +9,22 @@ import io.smallrye.config.ConfigMapping;
 import io.smallrye.config.WithDefault;
 
 @ConfigRoot(phase = RUN_TIME)
-@ConfigMapping(prefix = "quarkus.langfuse")
+@ConfigMapping(prefix = "quarkus.ai-telemetry.langfuse")
 public interface LangfuseConfig {
     /**
      * The key for the base url
      */
-    String BASE_URL_KEY = "quarkus.langfuse.base-url";
+    String BASE_URL_KEY = "quarkus.ai-telemetry.langfuse.base-url";
 
     /**
      * The key for the publicKey
      */
-    String PUBLIC_KEY = "quarkus.langfuse.public-key";
+    String PUBLIC_KEY = "quarkus.ai-telemetry.langfuse.public-key";
 
     /**
      * The key for the secretKey
      */
-    String SECRET_KEY = "quarkus.langfuse.secret-key";
+    String SECRET_KEY = "quarkus.ai-telemetry.langfuse.secret-key";
 
     /**
      * The base URL of the Langfuse server
@@ -71,19 +71,19 @@ public interface LangfuseConfig {
     /**
      * Timeout to establish a connection to Langfuse.
      * <p>
-     * Defaults to {@code quarkus.langfuse.timeout}
+     * Defaults to {@code quarkus.ai-telemetry.langfuse.timeout}
      * </p>
      */
-    @WithDefault("${quarkus.langfuse.timeout}")
+    @WithDefault("${quarkus.ai-telemetry.langfuse.timeout}")
     Duration connectTimeout();
 
     /**
      * Timeout for receiving a response from the Langfuse.
      * <p>
-     * Defaults to {@code quarkus.langfuse.timeout}
+     * Defaults to {@code quarkus.ai-telemetry.langfuse.timeout}
      * </p>
      */
-    @WithDefault("${quarkus.langfuse.timeout}")
+    @WithDefault("${quarkus.ai-telemetry.langfuse.timeout}")
     Duration readTimeout();
 
     /**

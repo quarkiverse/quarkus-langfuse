@@ -1,4 +1,4 @@
-package io.quarkiverse.langfuse.rest;
+package io.quarkiverse.aitelemetry.langfuse.rest;
 
 import jakarta.ws.rs.GET;
 import jakarta.ws.rs.Path;
@@ -6,7 +6,7 @@ import jakarta.ws.rs.Produces;
 import jakarta.ws.rs.QueryParam;
 import jakarta.ws.rs.core.MediaType;
 
-import io.quarkiverse.langfuse.ai.ChatService;
+import io.quarkiverse.aitelemetry.langfuse.ai.ChatService;
 
 @Path("/chat")
 public class ChatResource {

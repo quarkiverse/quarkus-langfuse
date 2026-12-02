@@ -1,4 +1,4 @@
-package io.quarkiverse.langfuse.deployment.api;
+package io.quarkiverse.aitelemetry.langfuse.deployment.api;
 
 /**
  * Serves a fake {@code /api/public/v2/evaluators} cursor-addressed collection.

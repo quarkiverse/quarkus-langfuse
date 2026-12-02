@@ -1,4 +1,4 @@
-package io.quarkiverse.langfuse.api;
+package io.quarkiverse.aitelemetry.langfuse.api;
 
 /**
  * The kind of an observation, as accepted by the {@code type} filter of the Langfuse observations API.

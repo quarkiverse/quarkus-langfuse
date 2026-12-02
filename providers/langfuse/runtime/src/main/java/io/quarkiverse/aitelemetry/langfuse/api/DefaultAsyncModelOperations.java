@@ -1,21 +1,21 @@
-package io.quarkiverse.langfuse.api;
+package io.quarkiverse.aitelemetry.langfuse.api;
 
 import java.util.Collection;
 import java.util.function.Function;
 
-import io.quarkiverse.langfuse.api.deletion.DeletionResult;
-import io.quarkiverse.langfuse.api.model.CreateModelRequest;
-import io.quarkiverse.langfuse.api.model.Model;
-import io.quarkiverse.langfuse.api.models.ModelsApi.APIModelsCreateRequest;
-import io.quarkiverse.langfuse.api.models.ModelsApi.APIModelsDeleteRequest;
-import io.quarkiverse.langfuse.api.models.ModelsApi.APIModelsGetRequest;
-import io.quarkiverse.langfuse.api.models.ModelsApi.APIModelsListRequest;
-import io.quarkiverse.langfuse.api.models.async.ModelsApi;
-import io.quarkiverse.langfuse.api.paging.Page;
-import io.quarkiverse.langfuse.api.paging.PagedResult;
-import io.quarkiverse.langfuse.client.LangfuseNotFoundException;
-import io.quarkiverse.langfuse.config.LangfuseConfig;
-import io.quarkiverse.langfuse.util.ValidationUtils;
+import io.quarkiverse.aitelemetry.langfuse.api.deletion.DeletionResult;
+import io.quarkiverse.aitelemetry.langfuse.api.model.CreateModelRequest;
+import io.quarkiverse.aitelemetry.langfuse.api.model.Model;
+import io.quarkiverse.aitelemetry.langfuse.api.models.ModelsApi.APIModelsCreateRequest;
+import io.quarkiverse.aitelemetry.langfuse.api.models.ModelsApi.APIModelsDeleteRequest;
+import io.quarkiverse.aitelemetry.langfuse.api.models.ModelsApi.APIModelsGetRequest;
+import io.quarkiverse.aitelemetry.langfuse.api.models.ModelsApi.APIModelsListRequest;
+import io.quarkiverse.aitelemetry.langfuse.api.models.async.ModelsApi;
+import io.quarkiverse.aitelemetry.langfuse.api.paging.Page;
+import io.quarkiverse.aitelemetry.langfuse.api.paging.PagedResult;
+import io.quarkiverse.aitelemetry.langfuse.client.LangfuseNotFoundException;
+import io.quarkiverse.aitelemetry.langfuse.config.LangfuseConfig;
+import io.quarkiverse.aitelemetry.langfuse.util.ValidationUtils;
 import io.smallrye.mutiny.Uni;
 
 final class DefaultAsyncModelOperations extends AbstractAsyncPagedOperations<Model> implements AsyncModelOperations {

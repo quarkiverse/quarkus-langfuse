@@ -1,11 +1,11 @@
-package io.quarkiverse.langfuse.api;
+package io.quarkiverse.aitelemetry.langfuse.api;
 
 import java.util.List;
 import java.util.stream.Stream;
 
-import io.quarkiverse.langfuse.api.paging.Page;
-import io.quarkiverse.langfuse.api.paging.PageSelection;
-import io.quarkiverse.langfuse.api.paging.PagedResult;
+import io.quarkiverse.aitelemetry.langfuse.api.paging.Page;
+import io.quarkiverse.aitelemetry.langfuse.api.paging.PageSelection;
+import io.quarkiverse.aitelemetry.langfuse.api.paging.PagedResult;
 
 /**
  * Common operations over a page-addressed Langfuse collection.
@@ -27,7 +27,7 @@ sealed interface PagedOperations<T>
 
     /**
      * All items, fetched using the page size configured by
-     * {@code quarkus.langfuse.api.default-page-size}.
+     * {@code quarkus.ai-telemetry.langfuse.api.default-page-size}.
      *
      * @return every item
      */
@@ -61,7 +61,7 @@ sealed interface PagedOperations<T>
      * <p>
      * No request is made until the stream is consumed, and each page is fetched only once the
      * previous one has been exhausted. Because requests happen during traversal, a
-     * {@link io.quarkiverse.langfuse.api.LangfuseApiException} may be thrown from a terminal operation rather
+     * {@link io.quarkiverse.aitelemetry.langfuse.api.LangfuseApiException} may be thrown from a terminal operation rather
      * than from this method.
      *
      * @param selection which pages to fetch

@@ -1,15 +1,15 @@
-package io.quarkiverse.langfuse.api;
+package io.quarkiverse.aitelemetry.langfuse.api;
 
 import java.util.Arrays;
 import java.util.Collection;
 import java.util.Collections;
 import java.util.List;
 
-import io.quarkiverse.langfuse.api.deletion.DeletionOutcome;
-import io.quarkiverse.langfuse.api.deletion.DeletionResult;
-import io.quarkiverse.langfuse.api.model.BlobStorageIntegrationResponse;
-import io.quarkiverse.langfuse.api.model.BlobStorageIntegrationStatusResponse;
-import io.quarkiverse.langfuse.api.model.CreateBlobStorageIntegrationRequest;
+import io.quarkiverse.aitelemetry.langfuse.api.deletion.DeletionOutcome;
+import io.quarkiverse.aitelemetry.langfuse.api.deletion.DeletionResult;
+import io.quarkiverse.aitelemetry.langfuse.api.model.BlobStorageIntegrationResponse;
+import io.quarkiverse.aitelemetry.langfuse.api.model.BlobStorageIntegrationStatusResponse;
+import io.quarkiverse.aitelemetry.langfuse.api.model.CreateBlobStorageIntegrationRequest;
 import io.smallrye.mutiny.Uni;
 
 /**

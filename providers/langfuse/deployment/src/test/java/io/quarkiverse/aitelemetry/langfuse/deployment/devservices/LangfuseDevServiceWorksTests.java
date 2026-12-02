@@ -1,4 +1,4 @@
-package io.quarkiverse.langfuse.deployment.devservices;
+package io.quarkiverse.aitelemetry.langfuse.deployment.devservices;
 
 import static org.assertj.core.api.Assertions.assertThat;
 
@@ -11,16 +11,16 @@ import org.jboss.shrinkwrap.api.spec.JavaArchive;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.RegisterExtension;
 
-import io.quarkiverse.langfuse.api.LangfuseApi;
-import io.quarkiverse.langfuse.api.model.HealthResponse;
+import io.quarkiverse.aitelemetry.langfuse.api.LangfuseApi;
+import io.quarkiverse.aitelemetry.langfuse.api.model.HealthResponse;
 import io.quarkus.test.QuarkusExtensionTest;
 
 class LangfuseDevServiceWorksTests {
     @RegisterExtension
     static final QuarkusExtensionTest extensionTest = new QuarkusExtensionTest()
             .setArchiveProducer(() -> ShrinkWrap.create(JavaArchive.class))
-            .overrideRuntimeConfigKey("quarkus.langfuse.log-requests", "true")
-            .overrideRuntimeConfigKey("quarkus.langfuse.log-responses", "true");
+            .overrideRuntimeConfigKey("quarkus.ai-telemetry.langfuse.log-requests", "true")
+            .overrideRuntimeConfigKey("quarkus.ai-telemetry.langfuse.log-responses", "true");
 
     @Inject
     LangfuseApi langfuseApi;

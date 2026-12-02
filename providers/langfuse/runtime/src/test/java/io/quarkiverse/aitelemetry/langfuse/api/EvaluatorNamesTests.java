@@ -1,17 +1,17 @@
-package io.quarkiverse.langfuse.api;
+package io.quarkiverse.aitelemetry.langfuse.api;
 
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.assertThatIllegalArgumentException;
 
 import org.junit.jupiter.api.Test;
 
-import io.quarkiverse.langfuse.api.model.CodeEvaluator1;
-import io.quarkiverse.langfuse.api.model.CodeEvaluatorSourceCodeLanguage;
-import io.quarkiverse.langfuse.api.model.CreateCodeEvaluatorRequest1;
-import io.quarkiverse.langfuse.api.model.CreateEvaluatorRequest;
-import io.quarkiverse.langfuse.api.model.CreateLlmAsJudgeEvaluatorRequest1;
-import io.quarkiverse.langfuse.api.model.Evaluator;
-import io.quarkiverse.langfuse.api.model.LlmAsJudgeEvaluator1;
+import io.quarkiverse.aitelemetry.langfuse.api.model.CodeEvaluator1;
+import io.quarkiverse.aitelemetry.langfuse.api.model.CodeEvaluatorSourceCodeLanguage;
+import io.quarkiverse.aitelemetry.langfuse.api.model.CreateCodeEvaluatorRequest1;
+import io.quarkiverse.aitelemetry.langfuse.api.model.CreateEvaluatorRequest;
+import io.quarkiverse.aitelemetry.langfuse.api.model.CreateLlmAsJudgeEvaluatorRequest1;
+import io.quarkiverse.aitelemetry.langfuse.api.model.Evaluator;
+import io.quarkiverse.aitelemetry.langfuse.api.model.LlmAsJudgeEvaluator1;
 import tools.jackson.databind.json.JsonMapper;
 
 class EvaluatorNamesTests {

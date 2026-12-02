@@ -1,4 +1,4 @@
-package io.quarkiverse.langfuse.runtime;
+package io.quarkiverse.aitelemetry.langfuse.runtime;
 
 import static org.assertj.core.api.Assertions.assertThatExceptionOfType;
 import static org.mockito.Mockito.mock;
@@ -6,7 +6,7 @@ import static org.mockito.Mockito.when;
 
 import org.junit.jupiter.api.Test;
 
-import io.quarkiverse.langfuse.config.LangfuseConfig;
+import io.quarkiverse.aitelemetry.langfuse.config.LangfuseConfig;
 import io.quarkus.arc.SyntheticCreationalContext;
 
 /**
@@ -20,12 +20,12 @@ class LangfuseClientCreatorTests {
 
         assertThatExceptionOfType(IllegalArgumentException.class)
                 .isThrownBy(() -> new QuarkusLangfuseClientCreator().create(contextFor(config)))
-                .withMessage("'quarkus.langfuse.base-url' cannot be null or empty");
+                .withMessage("'quarkus.ai-telemetry.langfuse.base-url' cannot be null or empty");
 
         assertThatExceptionOfType(IllegalArgumentException.class)
                 .isThrownBy(() -> new QuarkusLangfuseAsyncClientCreator()
                         .create(contextFor(config)))
-                .withMessage("'quarkus.langfuse.base-url' cannot be null or empty");
+                .withMessage("'quarkus.ai-telemetry.langfuse.base-url' cannot be null or empty");
     }
 
     @Test
@@ -35,12 +35,12 @@ class LangfuseClientCreatorTests {
 
         assertThatExceptionOfType(IllegalArgumentException.class)
                 .isThrownBy(() -> new QuarkusLangfuseClientCreator().create(contextFor(config)))
-                .withMessage("'quarkus.langfuse.public-key' cannot be null or empty");
+                .withMessage("'quarkus.ai-telemetry.langfuse.public-key' cannot be null or empty");
 
         assertThatExceptionOfType(IllegalArgumentException.class)
                 .isThrownBy(() -> new QuarkusLangfuseAsyncClientCreator()
                         .create(contextFor(config)))
-                .withMessage("'quarkus.langfuse.public-key' cannot be null or empty");
+                .withMessage("'quarkus.ai-telemetry.langfuse.public-key' cannot be null or empty");
     }
 
     @Test
@@ -51,12 +51,12 @@ class LangfuseClientCreatorTests {
 
         assertThatExceptionOfType(IllegalArgumentException.class)
                 .isThrownBy(() -> new QuarkusLangfuseClientCreator().create(contextFor(config)))
-                .withMessage("'quarkus.langfuse.secret-key' cannot be null or empty");
+                .withMessage("'quarkus.ai-telemetry.langfuse.secret-key' cannot be null or empty");
 
         assertThatExceptionOfType(IllegalArgumentException.class)
                 .isThrownBy(() -> new QuarkusLangfuseAsyncClientCreator()
                         .create(contextFor(config)))
-                .withMessage("'quarkus.langfuse.secret-key' cannot be null or empty");
+                .withMessage("'quarkus.ai-telemetry.langfuse.secret-key' cannot be null or empty");
     }
 
     @SuppressWarnings("unchecked")

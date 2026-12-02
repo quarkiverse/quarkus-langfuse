@@ -1,4 +1,4 @@
-package io.quarkiverse.langfuse.runtime.otel;
+package io.quarkiverse.aitelemetry.langfuse.runtime.otel;
 
 import java.net.URI;
 import java.util.Optional;
@@ -6,8 +6,8 @@ import java.util.function.Consumer;
 
 import org.jboss.logging.Logger;
 
-import io.quarkiverse.langfuse.config.LangfuseOtelConfig;
-import io.quarkiverse.langfuse.config.LangfuseOtelConfig.ProxyOptionsConfig;
+import io.quarkiverse.aitelemetry.langfuse.config.LangfuseOtelConfig;
+import io.quarkiverse.aitelemetry.langfuse.config.LangfuseOtelConfig.ProxyOptionsConfig;
 import io.quarkus.tls.TlsConfiguration;
 import io.quarkus.tls.TlsConfigurationRegistry;
 import io.quarkus.tls.runtime.config.TlsConfigUtils;

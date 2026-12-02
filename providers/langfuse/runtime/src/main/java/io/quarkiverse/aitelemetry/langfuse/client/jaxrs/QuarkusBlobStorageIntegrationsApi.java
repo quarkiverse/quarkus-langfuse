@@ -1,4 +1,4 @@
-package io.quarkiverse.langfuse.client.jaxrs;
+package io.quarkiverse.aitelemetry.langfuse.client.jaxrs;
 
 import jakarta.ws.rs.Consumes;
 import jakarta.ws.rs.DELETE;
@@ -9,17 +9,17 @@ import jakarta.ws.rs.PathParam;
 import jakarta.ws.rs.Produces;
 import jakarta.ws.rs.core.MediaType;
 
-import io.quarkiverse.langfuse.api.model.BlobStorageIntegrationDeletionResponse;
-import io.quarkiverse.langfuse.api.model.BlobStorageIntegrationResponse;
-import io.quarkiverse.langfuse.api.model.BlobStorageIntegrationStatusResponse;
-import io.quarkiverse.langfuse.api.model.BlobStorageIntegrationsResponse;
-import io.quarkiverse.langfuse.api.model.CreateBlobStorageIntegrationRequest;
+import io.quarkiverse.aitelemetry.langfuse.api.model.BlobStorageIntegrationDeletionResponse;
+import io.quarkiverse.aitelemetry.langfuse.api.model.BlobStorageIntegrationResponse;
+import io.quarkiverse.aitelemetry.langfuse.api.model.BlobStorageIntegrationStatusResponse;
+import io.quarkiverse.aitelemetry.langfuse.api.model.BlobStorageIntegrationsResponse;
+import io.quarkiverse.aitelemetry.langfuse.api.model.CreateBlobStorageIntegrationRequest;
 
 /**
  * Langfuse Blob Storage Integrations API
  */
 public interface QuarkusBlobStorageIntegrationsApi
-        extends io.quarkiverse.langfuse.api.blobStorageIntegrations.BlobStorageIntegrationsApi {
+        extends io.quarkiverse.aitelemetry.langfuse.api.blobStorageIntegrations.BlobStorageIntegrationsApi {
 
     /**
      * Delete a blob storage integration by ID

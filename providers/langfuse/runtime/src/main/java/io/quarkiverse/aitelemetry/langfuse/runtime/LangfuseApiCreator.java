@@ -1,10 +1,10 @@
-package io.quarkiverse.langfuse.runtime;
+package io.quarkiverse.aitelemetry.langfuse.runtime;
 
-import io.quarkiverse.langfuse.QuarkusLangfuseApi;
-import io.quarkiverse.langfuse.api.LangfuseApi;
-import io.quarkiverse.langfuse.client.QuarkusLangfuseAsyncClient;
-import io.quarkiverse.langfuse.client.QuarkusLangfuseClient;
-import io.quarkiverse.langfuse.config.LangfuseConfig;
+import io.quarkiverse.aitelemetry.langfuse.QuarkusLangfuseApi;
+import io.quarkiverse.aitelemetry.langfuse.api.LangfuseApi;
+import io.quarkiverse.aitelemetry.langfuse.client.QuarkusLangfuseAsyncClient;
+import io.quarkiverse.aitelemetry.langfuse.client.QuarkusLangfuseClient;
+import io.quarkiverse.aitelemetry.langfuse.config.LangfuseConfig;
 import io.quarkus.arc.BeanCreator;
 import io.quarkus.arc.SyntheticCreationalContext;
 

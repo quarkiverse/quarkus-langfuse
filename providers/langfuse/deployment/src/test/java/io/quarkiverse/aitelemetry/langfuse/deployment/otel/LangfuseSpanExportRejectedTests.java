@@ -1,4 +1,4 @@
-package io.quarkiverse.langfuse.deployment.otel;
+package io.quarkiverse.aitelemetry.langfuse.deployment.otel;
 
 import static com.github.tomakehurst.wiremock.client.WireMock.postRequestedFor;
 import static com.github.tomakehurst.wiremock.client.WireMock.urlPathEqualTo;
@@ -17,8 +17,8 @@ import org.junit.jupiter.api.extension.RegisterExtension;
 
 import io.opentelemetry.api.trace.Tracer;
 import io.opentelemetry.semconv.incubating.GenAiIncubatingAttributes;
-import io.quarkiverse.langfuse.config.LangfuseConfig;
-import io.quarkiverse.langfuse.runtime.otel.LangfuseSpanProcessor;
+import io.quarkiverse.aitelemetry.langfuse.config.LangfuseConfig;
+import io.quarkiverse.aitelemetry.langfuse.runtime.otel.LangfuseSpanProcessor;
 import io.quarkus.test.QuarkusExtensionTest;
 
 /**
@@ -26,7 +26,7 @@ import io.quarkus.test.QuarkusExtensionTest;
  * (the symptom reported in issue #158): exactly one warning naming the target URL must be logged.
  */
 class LangfuseSpanExportRejectedTests {
-    private static final String FAILURE_LOGGER = "io.quarkiverse.langfuse.runtime.otel.FailureLoggingSpanExporter";
+    private static final String FAILURE_LOGGER = "io.quarkiverse.aitelemetry.langfuse.runtime.otel.FailureLoggingSpanExporter";
     private static final String TLS_CONFIGURATION_NAME = "langfuse-test";
     private static final HttpsLangfuseServer LANGFUSE = new HttpsLangfuseServer(400);
 
@@ -36,12 +36,12 @@ class LangfuseSpanExportRejectedTests {
                     .addClasses(HttpsLangfuseServer.class))
             .setBeforeAllCustomizer(LANGFUSE::start)
             .setAfterAllCustomizer(LANGFUSE::stop)
-            .overrideConfigKey("quarkus.langfuse.devservices.enabled", "false")
+            .overrideConfigKey("quarkus.ai-telemetry.langfuse.devservices.enabled", "false")
             // Sample every span: Quarkus 4 defaults to 10%, which would make the export assertions flaky
             .overrideConfigKey("quarkus.otel.traces.sampler", "always_on")
             .overrideConfigKey("quarkus.tls.%s.trust-store.pem.certs".formatted(TLS_CONFIGURATION_NAME),
                     HttpsLangfuseServer.TRUST_CERT)
-            .overrideRuntimeConfigKey("quarkus.langfuse.otel.tls-configuration-name", TLS_CONFIGURATION_NAME)
+            .overrideRuntimeConfigKey("quarkus.ai-telemetry.langfuse.otel.tls-configuration-name", TLS_CONFIGURATION_NAME)
             .overrideRuntimeConfigKey(LangfuseConfig.BASE_URL_KEY, HttpsLangfuseServer.BASE_URL)
             .overrideRuntimeConfigKey(LangfuseConfig.PUBLIC_KEY, "pk-lf-test")
             .overrideRuntimeConfigKey(LangfuseConfig.SECRET_KEY, "sk-lf-test")

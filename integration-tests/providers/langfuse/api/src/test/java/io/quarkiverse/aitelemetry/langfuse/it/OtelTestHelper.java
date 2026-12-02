@@ -1,18 +1,18 @@
-package io.quarkiverse.langfuse.it;
+package io.quarkiverse.aitelemetry.langfuse.it;
 
 import java.util.ArrayList;
 import java.util.List;
 import java.util.UUID;
 import java.util.concurrent.CompletionStage;
 
-import io.quarkiverse.langfuse.api.LangfuseApi;
-import io.quarkiverse.langfuse.api.model.OpentelemetryExportTracesRequest;
-import io.quarkiverse.langfuse.api.model.OtelAttribute;
-import io.quarkiverse.langfuse.api.model.OtelAttributeValue;
-import io.quarkiverse.langfuse.api.model.OtelResourceSpan;
-import io.quarkiverse.langfuse.api.model.OtelScopeSpan;
-import io.quarkiverse.langfuse.api.model.OtelSpan;
-import io.quarkiverse.langfuse.api.opentelemetry.OpentelemetryApi;
+import io.quarkiverse.aitelemetry.langfuse.api.LangfuseApi;
+import io.quarkiverse.aitelemetry.langfuse.api.model.OpentelemetryExportTracesRequest;
+import io.quarkiverse.aitelemetry.langfuse.api.model.OtelAttribute;
+import io.quarkiverse.aitelemetry.langfuse.api.model.OtelAttributeValue;
+import io.quarkiverse.aitelemetry.langfuse.api.model.OtelResourceSpan;
+import io.quarkiverse.aitelemetry.langfuse.api.model.OtelScopeSpan;
+import io.quarkiverse.aitelemetry.langfuse.api.model.OtelSpan;
+import io.quarkiverse.aitelemetry.langfuse.api.opentelemetry.OpentelemetryApi;
 
 final class OtelTestHelper {
 

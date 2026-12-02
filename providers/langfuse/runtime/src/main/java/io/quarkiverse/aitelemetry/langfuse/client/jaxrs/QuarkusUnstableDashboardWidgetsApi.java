@@ -1,4 +1,4 @@
-package io.quarkiverse.langfuse.client.jaxrs;
+package io.quarkiverse.aitelemetry.langfuse.client.jaxrs;
 
 import jakarta.ws.rs.Consumes;
 import jakarta.ws.rs.DELETE;
@@ -11,17 +11,17 @@ import jakarta.ws.rs.Produces;
 import jakarta.ws.rs.QueryParam;
 import jakarta.ws.rs.core.MediaType;
 
-import io.quarkiverse.langfuse.api.model.UnstableCreateDashboardWidgetRequest;
-import io.quarkiverse.langfuse.api.model.UnstableDashboardWidget;
-import io.quarkiverse.langfuse.api.model.UnstableDashboardWidgetList;
-import io.quarkiverse.langfuse.api.model.UnstableDeleteDashboardWidgetResponse;
-import io.quarkiverse.langfuse.api.model.UnstableUpdateDashboardWidgetRequest;
+import io.quarkiverse.aitelemetry.langfuse.api.model.UnstableCreateDashboardWidgetRequest;
+import io.quarkiverse.aitelemetry.langfuse.api.model.UnstableDashboardWidget;
+import io.quarkiverse.aitelemetry.langfuse.api.model.UnstableDashboardWidgetList;
+import io.quarkiverse.aitelemetry.langfuse.api.model.UnstableDeleteDashboardWidgetResponse;
+import io.quarkiverse.aitelemetry.langfuse.api.model.UnstableUpdateDashboardWidgetRequest;
 
 /**
  * Langfuse Unstable Dashboard Widgets API
  */
 public interface QuarkusUnstableDashboardWidgetsApi
-        extends io.quarkiverse.langfuse.api.unstableDashboardWidgets.UnstableDashboardWidgetsApi {
+        extends io.quarkiverse.aitelemetry.langfuse.api.unstableDashboardWidgets.UnstableDashboardWidgetsApi {
 
     /**
      * Create a dashboard widget.

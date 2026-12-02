@@ -1,14 +1,14 @@
-package io.quarkiverse.langfuse.api;
+package io.quarkiverse.aitelemetry.langfuse.api;
 
 import java.util.Optional;
 
-import io.quarkiverse.langfuse.api.model.ChatPrompt1;
-import io.quarkiverse.langfuse.api.model.CreateChatPromptRequest;
-import io.quarkiverse.langfuse.api.model.CreatePromptRequest;
-import io.quarkiverse.langfuse.api.model.CreateTextPromptRequest;
-import io.quarkiverse.langfuse.api.model.Prompt;
-import io.quarkiverse.langfuse.api.model.TextPrompt1;
-import io.quarkiverse.langfuse.util.ValidationUtils;
+import io.quarkiverse.aitelemetry.langfuse.api.model.ChatPrompt1;
+import io.quarkiverse.aitelemetry.langfuse.api.model.CreateChatPromptRequest;
+import io.quarkiverse.aitelemetry.langfuse.api.model.CreatePromptRequest;
+import io.quarkiverse.aitelemetry.langfuse.api.model.CreateTextPromptRequest;
+import io.quarkiverse.aitelemetry.langfuse.api.model.Prompt;
+import io.quarkiverse.aitelemetry.langfuse.api.model.TextPrompt1;
+import io.quarkiverse.aitelemetry.langfuse.util.ValidationUtils;
 
 /**
  * Extracts natural-key names from polymorphic prompt models.

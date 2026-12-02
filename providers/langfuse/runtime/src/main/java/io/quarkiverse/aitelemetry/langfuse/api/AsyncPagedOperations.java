@@ -1,10 +1,10 @@
-package io.quarkiverse.langfuse.api;
+package io.quarkiverse.aitelemetry.langfuse.api;
 
 import java.util.List;
 
-import io.quarkiverse.langfuse.api.paging.Page;
-import io.quarkiverse.langfuse.api.paging.PageSelection;
-import io.quarkiverse.langfuse.api.paging.PagedResult;
+import io.quarkiverse.aitelemetry.langfuse.api.paging.Page;
+import io.quarkiverse.aitelemetry.langfuse.api.paging.PageSelection;
+import io.quarkiverse.aitelemetry.langfuse.api.paging.PagedResult;
 import io.smallrye.mutiny.Multi;
 import io.smallrye.mutiny.Uni;
 
@@ -27,7 +27,7 @@ sealed interface AsyncPagedOperations<T>
 
     /**
      * All items, fetched using the page size configured by
-     * {@code quarkus.langfuse.api.default-page-size}.
+     * {@code quarkus.ai-telemetry.langfuse.api.default-page-size}.
      *
      * @return every item. Never {@code null}
      */

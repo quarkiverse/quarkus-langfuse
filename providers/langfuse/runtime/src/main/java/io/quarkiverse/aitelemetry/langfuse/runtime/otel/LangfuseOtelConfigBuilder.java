@@ -1,4 +1,4 @@
-package io.quarkiverse.langfuse.runtime.otel;
+package io.quarkiverse.aitelemetry.langfuse.runtime.otel;
 
 import io.quarkus.runtime.configuration.ConfigBuilder;
 import io.smallrye.config.SmallRyeConfigBuilder;
@@ -8,7 +8,7 @@ import io.smallrye.config.SmallRyeConfigBuilder;
  * derive OpenTelemetry OTLP exporter configuration from existing Langfuse connection properties.
  * <p>
  * This builder is conditionally activated at build time only when the {@code quarkus-opentelemetry}
- * extension is present and {@code quarkus.langfuse.otel.enabled} is {@code true}.
+ * extension is present and {@code quarkus.ai-telemetry.langfuse.otel.enabled} is {@code true}.
  *
  * @see LangfuseOtelConfigSourceFactory
  */

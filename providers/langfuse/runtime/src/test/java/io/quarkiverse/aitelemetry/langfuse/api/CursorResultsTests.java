@@ -1,4 +1,4 @@
-package io.quarkiverse.langfuse.api;
+package io.quarkiverse.aitelemetry.langfuse.api;
 
 import static org.assertj.core.api.Assertions.assertThat;
 
@@ -6,9 +6,9 @@ import java.util.List;
 
 import org.junit.jupiter.api.Test;
 
-import io.quarkiverse.langfuse.api.cursor.Cursor;
-import io.quarkiverse.langfuse.api.model.CursorMeta;
-import io.quarkiverse.langfuse.api.model.GetScoresV3Meta;
+import io.quarkiverse.aitelemetry.langfuse.api.cursor.Cursor;
+import io.quarkiverse.aitelemetry.langfuse.api.model.CursorMeta;
+import io.quarkiverse.aitelemetry.langfuse.api.model.GetScoresV3Meta;
 
 class CursorResultsTests {
 

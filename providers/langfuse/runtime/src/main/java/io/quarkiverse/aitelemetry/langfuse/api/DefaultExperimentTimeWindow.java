@@ -1,10 +1,10 @@
-package io.quarkiverse.langfuse.api;
+package io.quarkiverse.aitelemetry.langfuse.api;
 
 import java.time.OffsetDateTime;
 
-import io.quarkiverse.langfuse.api.experiments.ExperimentsApi;
-import io.quarkiverse.langfuse.config.LangfuseConfig;
-import io.quarkiverse.langfuse.util.ValidationUtils;
+import io.quarkiverse.aitelemetry.langfuse.api.experiments.ExperimentsApi;
+import io.quarkiverse.aitelemetry.langfuse.config.LangfuseConfig;
+import io.quarkiverse.aitelemetry.langfuse.util.ValidationUtils;
 
 // Both bounds are validated here rather than inside the operations, so an unusable window fails at
 // since(...) or between(...) instead of at the first traversal. The ordering check is duplicated in

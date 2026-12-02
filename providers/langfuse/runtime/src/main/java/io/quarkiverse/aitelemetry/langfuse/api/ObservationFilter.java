@@ -1,10 +1,10 @@
-package io.quarkiverse.langfuse.api;
+package io.quarkiverse.aitelemetry.langfuse.api;
 
 import java.time.OffsetDateTime;
 import java.util.List;
 import java.util.Optional;
 
-import io.quarkiverse.langfuse.api.model.ObservationLevel;
+import io.quarkiverse.aitelemetry.langfuse.api.model.ObservationLevel;
 
 /**
  * The criteria Langfuse applies when listing observations.
@@ -26,8 +26,8 @@ import io.quarkiverse.langfuse.api.model.ObservationLevel;
  * <p>
  * <strong>Paging is not a criterion.</strong> Langfuse accepts {@code limit} and {@code cursor} on
  * the same endpoint, but those belong to the traversal rather than to the selection: they are
- * supplied from the {@link io.quarkiverse.langfuse.api.cursor.CursorSelection} or
- * {@link io.quarkiverse.langfuse.api.cursor.Cursor} the operation was given. Exposing them here would
+ * supplied from the {@link io.quarkiverse.aitelemetry.langfuse.api.cursor.CursorSelection} or
+ * {@link io.quarkiverse.aitelemetry.langfuse.api.cursor.Cursor} the operation was given. Exposing them here would
  * let a caller fight the traversal.
  *
  * <p>

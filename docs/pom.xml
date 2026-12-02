@@ -2,19 +2,19 @@
 <project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
     <modelVersion>4.0.0</modelVersion>
     <parent>
-        <groupId>io.quarkiverse.langfuse</groupId>
-        <artifactId>quarkus-langfuse-parent</artifactId>
+        <groupId>io.quarkiverse.aitelemetry</groupId>
+        <artifactId>quarkus-ai-telemetry-parent</artifactId>
         <version>999-SNAPSHOT</version>
         <relativePath>../pom.xml</relativePath>
     </parent>
 
-    <artifactId>quarkus-langfuse-docs</artifactId>
-    <name>Quarkus Langfuse - Documentation</name>
+    <artifactId>quarkus-ai-telemetry-docs</artifactId>
+    <name>Quarkus AI Telemetry - Documentation</name>
 
     <dependencies>
 	      <dependency>
-		      <groupId>io.quarkiverse.langfuse</groupId>
-		      <artifactId>quarkus-langfuse</artifactId>
+		      <groupId>io.quarkiverse.aitelemetry</groupId>
+		      <artifactId>quarkus-ai-telemetry-langfuse</artifactId>
 		      <version>${project.version}</version>
 	      </dependency>
 	      <dependency>
@@ -29,8 +29,8 @@
 
         <!-- Make sure the doc is built after the other artifacts -->
         <dependency>
-            <groupId>io.quarkiverse.langfuse</groupId>
-            <artifactId>quarkus-langfuse-deployment</artifactId>
+            <groupId>io.quarkiverse.aitelemetry</groupId>
+            <artifactId>quarkus-ai-telemetry-langfuse-deployment</artifactId>
             <version>${project.version}</version>
             <type>pom</type>
             <scope>test</scope>

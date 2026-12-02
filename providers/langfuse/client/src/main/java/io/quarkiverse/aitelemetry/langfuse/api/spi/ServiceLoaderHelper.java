@@ -1,4 +1,4 @@
-package io.quarkiverse.langfuse.api.spi;
+package io.quarkiverse.aitelemetry.langfuse.api.spi;
 
 import java.util.ArrayList;
 import java.util.Collection;

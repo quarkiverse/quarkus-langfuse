@@ -1,4 +1,4 @@
-package io.quarkiverse.langfuse.api;
+package io.quarkiverse.aitelemetry.langfuse.api;
 
 import java.util.Arrays;
 import java.util.Optional;
@@ -29,8 +29,8 @@ import java.util.Set;
  * <p>
  * <strong>Paging is not a criterion.</strong> Langfuse accepts {@code limit} and {@code cursor} on
  * the same endpoint, but those belong to the traversal rather than to the selection: they are
- * supplied from the {@link io.quarkiverse.langfuse.api.cursor.CursorSelection} or
- * {@link io.quarkiverse.langfuse.api.cursor.Cursor} the operation was given. Exposing them here would
+ * supplied from the {@link io.quarkiverse.aitelemetry.langfuse.api.cursor.CursorSelection} or
+ * {@link io.quarkiverse.aitelemetry.langfuse.api.cursor.Cursor} the operation was given. Exposing them here would
  * let a caller fight the traversal.
  *
  * @see ExperimentOperations#matching(ExperimentFilter)

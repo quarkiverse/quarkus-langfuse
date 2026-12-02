@@ -1,11 +1,11 @@
-package io.quarkiverse.langfuse.deployment.devui;
+package io.quarkiverse.aitelemetry.langfuse.deployment.devui;
 
 import java.util.Map;
 
 import org.jboss.logging.Logger;
 
-import io.quarkiverse.langfuse.deployment.devservices.LangfuseDevServicesProcessor;
-import io.quarkiverse.langfuse.deployment.devservices.QuarkusLangfuseContainer;
+import io.quarkiverse.aitelemetry.langfuse.deployment.devservices.LangfuseDevServicesProcessor;
+import io.quarkiverse.aitelemetry.langfuse.deployment.devservices.QuarkusLangfuseContainer;
 import io.quarkus.deployment.IsLocalDevelopment;
 import io.quarkus.deployment.annotations.BuildStep;
 import io.quarkus.devui.spi.page.CardPageBuildItem;

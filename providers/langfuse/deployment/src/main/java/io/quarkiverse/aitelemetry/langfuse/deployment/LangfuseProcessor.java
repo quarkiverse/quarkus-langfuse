@@ -1,4 +1,4 @@
-package io.quarkiverse.langfuse.deployment;
+package io.quarkiverse.aitelemetry.langfuse.deployment;
 
 import java.util.Optional;
 
@@ -7,18 +7,18 @@ import jakarta.inject.Singleton;
 
 import org.jboss.jandex.ClassType;
 
-import io.quarkiverse.langfuse.api.AsyncLangfuseOperations;
-import io.quarkiverse.langfuse.api.LangfuseOperations;
-import io.quarkiverse.langfuse.api.spi.LangfuseApiBuilderFactory;
-import io.quarkiverse.langfuse.client.QuarkusLangfuseApiBuilderFactory;
-import io.quarkiverse.langfuse.deployment.config.LangfuseBuildTimeConfig;
-import io.quarkiverse.langfuse.deployment.config.LangfuseOtelBuildTimeConfig.ExportTarget;
-import io.quarkiverse.langfuse.runtime.LangfuseApiCreator;
-import io.quarkiverse.langfuse.runtime.QuarkusLangfuseAsyncClientCreator;
-import io.quarkiverse.langfuse.runtime.QuarkusLangfuseClientCreator;
-import io.quarkiverse.langfuse.runtime.langchain4j.LangfuseLangchain4jConfigBuilder;
-import io.quarkiverse.langfuse.runtime.otel.LangfuseOtelConfigBuilder;
-import io.quarkiverse.langfuse.runtime.otel.LangfuseSpanProcessorCreator;
+import io.quarkiverse.aitelemetry.langfuse.api.AsyncLangfuseOperations;
+import io.quarkiverse.aitelemetry.langfuse.api.LangfuseOperations;
+import io.quarkiverse.aitelemetry.langfuse.api.spi.LangfuseApiBuilderFactory;
+import io.quarkiverse.aitelemetry.langfuse.client.QuarkusLangfuseApiBuilderFactory;
+import io.quarkiverse.aitelemetry.langfuse.deployment.config.LangfuseBuildTimeConfig;
+import io.quarkiverse.aitelemetry.langfuse.deployment.config.LangfuseOtelBuildTimeConfig.ExportTarget;
+import io.quarkiverse.aitelemetry.langfuse.runtime.LangfuseApiCreator;
+import io.quarkiverse.aitelemetry.langfuse.runtime.QuarkusLangfuseAsyncClientCreator;
+import io.quarkiverse.aitelemetry.langfuse.runtime.QuarkusLangfuseClientCreator;
+import io.quarkiverse.aitelemetry.langfuse.runtime.langchain4j.LangfuseLangchain4jConfigBuilder;
+import io.quarkiverse.aitelemetry.langfuse.runtime.otel.LangfuseOtelConfigBuilder;
+import io.quarkiverse.aitelemetry.langfuse.runtime.otel.LangfuseSpanProcessorCreator;
 import io.quarkus.arc.deployment.AdditionalBeanBuildItem;
 import io.quarkus.arc.deployment.SyntheticBeanBuildItem;
 import io.quarkus.deployment.annotations.BuildProducer;

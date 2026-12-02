@@ -1,4 +1,4 @@
-package io.quarkiverse.langfuse.client.jaxrs;
+package io.quarkiverse.aitelemetry.langfuse.client.jaxrs;
 
 import jakarta.ws.rs.Consumes;
 import jakarta.ws.rs.DELETE;
@@ -11,20 +11,21 @@ import jakarta.ws.rs.Produces;
 import jakarta.ws.rs.QueryParam;
 import jakarta.ws.rs.core.MediaType;
 
-import io.quarkiverse.langfuse.api.model.UnstableCreateDashboardPlacementRequest;
-import io.quarkiverse.langfuse.api.model.UnstableCreateDashboardRequest;
-import io.quarkiverse.langfuse.api.model.UnstableDashboard;
-import io.quarkiverse.langfuse.api.model.UnstableDashboardList;
-import io.quarkiverse.langfuse.api.model.UnstableDashboardPlacement;
-import io.quarkiverse.langfuse.api.model.UnstableDeleteDashboardPlacementResponse;
-import io.quarkiverse.langfuse.api.model.UnstableDeleteDashboardResponse;
-import io.quarkiverse.langfuse.api.model.UnstableUpdateDashboardPlacementRequest;
-import io.quarkiverse.langfuse.api.model.UnstableUpdateDashboardRequest;
+import io.quarkiverse.aitelemetry.langfuse.api.model.UnstableCreateDashboardPlacementRequest;
+import io.quarkiverse.aitelemetry.langfuse.api.model.UnstableCreateDashboardRequest;
+import io.quarkiverse.aitelemetry.langfuse.api.model.UnstableDashboard;
+import io.quarkiverse.aitelemetry.langfuse.api.model.UnstableDashboardList;
+import io.quarkiverse.aitelemetry.langfuse.api.model.UnstableDashboardPlacement;
+import io.quarkiverse.aitelemetry.langfuse.api.model.UnstableDeleteDashboardPlacementResponse;
+import io.quarkiverse.aitelemetry.langfuse.api.model.UnstableDeleteDashboardResponse;
+import io.quarkiverse.aitelemetry.langfuse.api.model.UnstableUpdateDashboardPlacementRequest;
+import io.quarkiverse.aitelemetry.langfuse.api.model.UnstableUpdateDashboardRequest;
 
 /**
  * Langfuse Unstable Dashboards API
  */
-public interface QuarkusUnstableDashboardsApi extends io.quarkiverse.langfuse.api.unstableDashboards.UnstableDashboardsApi {
+public interface QuarkusUnstableDashboardsApi
+        extends io.quarkiverse.aitelemetry.langfuse.api.unstableDashboards.UnstableDashboardsApi {
 
     /**
      * Add a placement to a dashboard.

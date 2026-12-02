@@ -1,4 +1,4 @@
-package io.quarkiverse.langfuse.api;
+package io.quarkiverse.aitelemetry.langfuse.api;
 
 import static org.assertj.core.api.Assertions.assertThat;
 
@@ -7,8 +7,8 @@ import java.util.Set;
 
 import org.junit.jupiter.api.Test;
 
-import io.quarkiverse.langfuse.api.model.ScoreDataType;
-import io.quarkiverse.langfuse.api.model.ScoreSource;
+import io.quarkiverse.aitelemetry.langfuse.api.model.ScoreDataType;
+import io.quarkiverse.aitelemetry.langfuse.api.model.ScoreSource;
 
 class ScoreFilterTests {
     private static final OffsetDateTime FROM_TIMESTAMP = OffsetDateTime.parse("2024-01-02T03:04:05Z");

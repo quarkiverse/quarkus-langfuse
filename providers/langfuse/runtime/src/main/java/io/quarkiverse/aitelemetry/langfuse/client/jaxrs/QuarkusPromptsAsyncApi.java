@@ -1,4 +1,4 @@
-package io.quarkiverse.langfuse.client.jaxrs;
+package io.quarkiverse.aitelemetry.langfuse.client.jaxrs;
 
 import java.time.OffsetDateTime;
 import java.util.concurrent.CompletionStage;
@@ -13,18 +13,18 @@ import jakarta.ws.rs.Produces;
 import jakarta.ws.rs.QueryParam;
 import jakarta.ws.rs.core.MediaType;
 
-import io.quarkiverse.langfuse.api.model.CreatePromptRequest;
-import io.quarkiverse.langfuse.api.model.Prompt;
-import io.quarkiverse.langfuse.api.model.PromptMetaListResponse;
-import io.quarkiverse.langfuse.api.prompts.PromptsApi.APIPromptsCreateRequest;
-import io.quarkiverse.langfuse.api.prompts.PromptsApi.APIPromptsDeleteRequest;
-import io.quarkiverse.langfuse.api.prompts.PromptsApi.APIPromptsGetRequest;
-import io.quarkiverse.langfuse.api.prompts.PromptsApi.APIPromptsListRequest;
+import io.quarkiverse.aitelemetry.langfuse.api.model.CreatePromptRequest;
+import io.quarkiverse.aitelemetry.langfuse.api.model.Prompt;
+import io.quarkiverse.aitelemetry.langfuse.api.model.PromptMetaListResponse;
+import io.quarkiverse.aitelemetry.langfuse.api.prompts.PromptsApi.APIPromptsCreateRequest;
+import io.quarkiverse.aitelemetry.langfuse.api.prompts.PromptsApi.APIPromptsDeleteRequest;
+import io.quarkiverse.aitelemetry.langfuse.api.prompts.PromptsApi.APIPromptsGetRequest;
+import io.quarkiverse.aitelemetry.langfuse.api.prompts.PromptsApi.APIPromptsListRequest;
 
 /**
  * Langfuse Prompts Async API
  */
-public interface QuarkusPromptsAsyncApi extends io.quarkiverse.langfuse.api.prompts.async.PromptsApi {
+public interface QuarkusPromptsAsyncApi extends io.quarkiverse.aitelemetry.langfuse.api.prompts.async.PromptsApi {
 
     /**
      * Create a new version for the prompt with the given name

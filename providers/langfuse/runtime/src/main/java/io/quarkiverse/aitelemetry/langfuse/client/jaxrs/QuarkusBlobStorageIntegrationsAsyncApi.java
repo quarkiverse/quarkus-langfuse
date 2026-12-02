@@ -1,4 +1,4 @@
-package io.quarkiverse.langfuse.client.jaxrs;
+package io.quarkiverse.aitelemetry.langfuse.client.jaxrs;
 
 import java.util.concurrent.CompletionStage;
 
@@ -11,20 +11,20 @@ import jakarta.ws.rs.PathParam;
 import jakarta.ws.rs.Produces;
 import jakarta.ws.rs.core.MediaType;
 
-import io.quarkiverse.langfuse.api.blobStorageIntegrations.BlobStorageIntegrationsApi.APIBlobStorageIntegrationsDeleteBlobStorageIntegrationRequest;
-import io.quarkiverse.langfuse.api.blobStorageIntegrations.BlobStorageIntegrationsApi.APIBlobStorageIntegrationsGetBlobStorageIntegrationStatusRequest;
-import io.quarkiverse.langfuse.api.blobStorageIntegrations.BlobStorageIntegrationsApi.APIBlobStorageIntegrationsUpsertBlobStorageIntegrationRequest;
-import io.quarkiverse.langfuse.api.model.BlobStorageIntegrationDeletionResponse;
-import io.quarkiverse.langfuse.api.model.BlobStorageIntegrationResponse;
-import io.quarkiverse.langfuse.api.model.BlobStorageIntegrationStatusResponse;
-import io.quarkiverse.langfuse.api.model.BlobStorageIntegrationsResponse;
-import io.quarkiverse.langfuse.api.model.CreateBlobStorageIntegrationRequest;
+import io.quarkiverse.aitelemetry.langfuse.api.blobStorageIntegrations.BlobStorageIntegrationsApi.APIBlobStorageIntegrationsDeleteBlobStorageIntegrationRequest;
+import io.quarkiverse.aitelemetry.langfuse.api.blobStorageIntegrations.BlobStorageIntegrationsApi.APIBlobStorageIntegrationsGetBlobStorageIntegrationStatusRequest;
+import io.quarkiverse.aitelemetry.langfuse.api.blobStorageIntegrations.BlobStorageIntegrationsApi.APIBlobStorageIntegrationsUpsertBlobStorageIntegrationRequest;
+import io.quarkiverse.aitelemetry.langfuse.api.model.BlobStorageIntegrationDeletionResponse;
+import io.quarkiverse.aitelemetry.langfuse.api.model.BlobStorageIntegrationResponse;
+import io.quarkiverse.aitelemetry.langfuse.api.model.BlobStorageIntegrationStatusResponse;
+import io.quarkiverse.aitelemetry.langfuse.api.model.BlobStorageIntegrationsResponse;
+import io.quarkiverse.aitelemetry.langfuse.api.model.CreateBlobStorageIntegrationRequest;
 
 /**
  * Langfuse Blob Storage Integrations Async API
  */
 public interface QuarkusBlobStorageIntegrationsAsyncApi
-        extends io.quarkiverse.langfuse.api.blobStorageIntegrations.async.BlobStorageIntegrationsApi {
+        extends io.quarkiverse.aitelemetry.langfuse.api.blobStorageIntegrations.async.BlobStorageIntegrationsApi {
 
     /**
      * Delete a blob storage integration by ID

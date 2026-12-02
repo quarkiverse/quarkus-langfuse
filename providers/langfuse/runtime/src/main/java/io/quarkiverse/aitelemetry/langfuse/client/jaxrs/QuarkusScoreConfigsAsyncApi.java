@@ -1,4 +1,4 @@
-package io.quarkiverse.langfuse.client.jaxrs;
+package io.quarkiverse.aitelemetry.langfuse.client.jaxrs;
 
 import java.util.concurrent.CompletionStage;
 
@@ -12,19 +12,20 @@ import jakarta.ws.rs.Produces;
 import jakarta.ws.rs.QueryParam;
 import jakarta.ws.rs.core.MediaType;
 
-import io.quarkiverse.langfuse.api.model.CreateScoreConfigRequest;
-import io.quarkiverse.langfuse.api.model.ScoreConfig;
-import io.quarkiverse.langfuse.api.model.ScoreConfigs;
-import io.quarkiverse.langfuse.api.model.UpdateScoreConfigRequest;
-import io.quarkiverse.langfuse.api.scoreConfigs.ScoreConfigsApi.APIScoreConfigsCreateRequest;
-import io.quarkiverse.langfuse.api.scoreConfigs.ScoreConfigsApi.APIScoreConfigsGetByIdRequest;
-import io.quarkiverse.langfuse.api.scoreConfigs.ScoreConfigsApi.APIScoreConfigsGetRequest;
-import io.quarkiverse.langfuse.api.scoreConfigs.ScoreConfigsApi.APIScoreConfigsUpdateRequest;
+import io.quarkiverse.aitelemetry.langfuse.api.model.CreateScoreConfigRequest;
+import io.quarkiverse.aitelemetry.langfuse.api.model.ScoreConfig;
+import io.quarkiverse.aitelemetry.langfuse.api.model.ScoreConfigs;
+import io.quarkiverse.aitelemetry.langfuse.api.model.UpdateScoreConfigRequest;
+import io.quarkiverse.aitelemetry.langfuse.api.scoreConfigs.ScoreConfigsApi.APIScoreConfigsCreateRequest;
+import io.quarkiverse.aitelemetry.langfuse.api.scoreConfigs.ScoreConfigsApi.APIScoreConfigsGetByIdRequest;
+import io.quarkiverse.aitelemetry.langfuse.api.scoreConfigs.ScoreConfigsApi.APIScoreConfigsGetRequest;
+import io.quarkiverse.aitelemetry.langfuse.api.scoreConfigs.ScoreConfigsApi.APIScoreConfigsUpdateRequest;
 
 /**
  * Langfuse ScoreConfigs Async API
  */
-public interface QuarkusScoreConfigsAsyncApi extends io.quarkiverse.langfuse.api.scoreConfigs.async.ScoreConfigsApi {
+public interface QuarkusScoreConfigsAsyncApi
+        extends io.quarkiverse.aitelemetry.langfuse.api.scoreConfigs.async.ScoreConfigsApi {
 
     /**
      * Create a score configuration (config).

@@ -1,4 +1,4 @@
-package io.quarkiverse.langfuse.client.jaxrs;
+package io.quarkiverse.aitelemetry.langfuse.client.jaxrs;
 
 import java.time.OffsetDateTime;
 import java.util.List;
@@ -10,14 +10,15 @@ import jakarta.ws.rs.Produces;
 import jakarta.ws.rs.QueryParam;
 import jakarta.ws.rs.core.MediaType;
 
-import io.quarkiverse.langfuse.api.model.ObservationLevel;
-import io.quarkiverse.langfuse.api.model.ObservationsV2Response;
-import io.quarkiverse.langfuse.api.observations.ObservationsApi.APIObservationsGetManyRequest;
+import io.quarkiverse.aitelemetry.langfuse.api.model.ObservationLevel;
+import io.quarkiverse.aitelemetry.langfuse.api.model.ObservationsV2Response;
+import io.quarkiverse.aitelemetry.langfuse.api.observations.ObservationsApi.APIObservationsGetManyRequest;
 
 /**
  * Langfuse Observations Async API
  */
-public interface QuarkusObservationsAsyncApi extends io.quarkiverse.langfuse.api.observations.async.ObservationsApi {
+public interface QuarkusObservationsAsyncApi
+        extends io.quarkiverse.aitelemetry.langfuse.api.observations.async.ObservationsApi {
 
     /**
      * Get a list of observations with cursor-based pagination and flexible field selection.

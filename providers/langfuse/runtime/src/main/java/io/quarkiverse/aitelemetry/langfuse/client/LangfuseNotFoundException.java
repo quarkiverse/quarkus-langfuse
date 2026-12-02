@@ -1,7 +1,7 @@
-package io.quarkiverse.langfuse.client;
+package io.quarkiverse.aitelemetry.langfuse.client;
 
-import io.quarkiverse.langfuse.api.LangfuseApiException;
-import io.quarkiverse.langfuse.api.LangfuseErrorBody;
+import io.quarkiverse.aitelemetry.langfuse.api.LangfuseApiException;
+import io.quarkiverse.aitelemetry.langfuse.api.LangfuseErrorBody;
 
 /**
  * Thrown when Langfuse answers a request with HTTP {@code 404}.

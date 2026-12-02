@@ -1,4 +1,4 @@
-package io.quarkiverse.langfuse.deployment.devservices.config;
+package io.quarkiverse.aitelemetry.langfuse.deployment.devservices.config;
 
 import static org.assertj.core.api.Assertions.assertThat;
 
@@ -7,7 +7,7 @@ import java.util.Map;
 
 import org.junit.jupiter.api.Test;
 
-import io.quarkiverse.langfuse.testcontainers.config.LangfuseConfig;
+import io.quarkiverse.aitelemetry.langfuse.testcontainers.config.LangfuseConfig;
 import io.quarkus.runtime.configuration.DurationConverter;
 import io.smallrye.config.PropertiesConfigSource;
 import io.smallrye.config.SmallRyeConfigBuilder;
@@ -17,10 +17,10 @@ class ImageVersionConfigTests {
         return new SmallRyeConfigBuilder()
                 .addDefaultInterceptors()
                 .withConverter(Duration.class, 100, new DurationConverter())
-                .withMapping(LangfuseDevServicesConfig.class, "quarkus.langfuse.devservices")
+                .withMapping(LangfuseDevServicesConfig.class, "quarkus.ai-telemetry.langfuse.devservices")
                 .withSources(new PropertiesConfigSource(properties, "test", 100))
                 .build()
-                .getConfigMapping(LangfuseDevServicesConfig.class, "quarkus.langfuse.devservices");
+                .getConfigMapping(LangfuseDevServicesConfig.class, "quarkus.ai-telemetry.langfuse.devservices");
     }
 
     @Test
@@ -39,7 +39,7 @@ class ImageVersionConfigTests {
 
     @Test
     void imageVersionMovesTheServerAndTheWorkerTogether() {
-        var config = config(Map.of("quarkus.langfuse.devservices.langfuse.image-version", "4.55.0"));
+        var config = config(Map.of("quarkus.ai-telemetry.langfuse.devservices.langfuse.image-version", "4.55.0"));
 
         assertThat(config.langfuse().imageName())
                 .isEqualTo("docker.io/langfuse/langfuse:4.55.0");
@@ -51,9 +51,9 @@ class ImageVersionConfigTests {
     @Test
     void explicitImageNamesTakePrecedenceOverImageVersion() {
         var config = config(Map.of(
-                "quarkus.langfuse.devservices.langfuse.image-version", "4.55.0",
-                "quarkus.langfuse.devservices.langfuse.image-name", "registry.example.com/lf/langfuse:custom",
-                "quarkus.langfuse.devservices.worker.image-name", "registry.example.com/lf/worker:custom"));
+                "quarkus.ai-telemetry.langfuse.devservices.langfuse.image-version", "4.55.0",
+                "quarkus.ai-telemetry.langfuse.devservices.langfuse.image-name", "registry.example.com/lf/langfuse:custom",
+                "quarkus.ai-telemetry.langfuse.devservices.worker.image-name", "registry.example.com/lf/worker:custom"));
 
         assertThat(config.langfuse().imageName())
                 .isEqualTo("registry.example.com/lf/langfuse:custom");

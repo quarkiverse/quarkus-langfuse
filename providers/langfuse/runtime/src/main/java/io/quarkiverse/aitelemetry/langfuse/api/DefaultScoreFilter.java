@@ -1,11 +1,11 @@
-package io.quarkiverse.langfuse.api;
+package io.quarkiverse.aitelemetry.langfuse.api;
 
 import java.time.OffsetDateTime;
 import java.util.Optional;
 import java.util.Set;
 
-import io.quarkiverse.langfuse.api.model.ScoreDataType;
-import io.quarkiverse.langfuse.api.model.ScoreSource;
+import io.quarkiverse.aitelemetry.langfuse.api.model.ScoreDataType;
+import io.quarkiverse.aitelemetry.langfuse.api.model.ScoreSource;
 
 // The components carry the raw nullable values and are renamed, because a record component and an
 // Optional-returning accessor cannot share a name. Same shape as DefaultCursor.cursorValue backing

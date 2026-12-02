@@ -1,4 +1,4 @@
-package io.quarkiverse.langfuse.it;
+package io.quarkiverse.aitelemetry.langfuse.it;
 
 import static org.assertj.core.api.Assertions.assertThat;
 
@@ -12,12 +12,12 @@ import org.junit.jupiter.api.Order;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.TestMethodOrder;
 
-import io.quarkiverse.langfuse.api.LangfuseApi;
-import io.quarkiverse.langfuse.api.model.ScimCreateUserRequest;
-import io.quarkiverse.langfuse.api.scim.ScimApi.APIScimCreateUserRequest;
-import io.quarkiverse.langfuse.api.scim.ScimApi.APIScimDeleteUserRequest;
-import io.quarkiverse.langfuse.api.scim.ScimApi.APIScimGetUserRequest;
-import io.quarkiverse.langfuse.api.scim.ScimApi.APIScimListUsersRequest;
+import io.quarkiverse.aitelemetry.langfuse.api.LangfuseApi;
+import io.quarkiverse.aitelemetry.langfuse.api.model.ScimCreateUserRequest;
+import io.quarkiverse.aitelemetry.langfuse.api.scim.ScimApi.APIScimCreateUserRequest;
+import io.quarkiverse.aitelemetry.langfuse.api.scim.ScimApi.APIScimDeleteUserRequest;
+import io.quarkiverse.aitelemetry.langfuse.api.scim.ScimApi.APIScimGetUserRequest;
+import io.quarkiverse.aitelemetry.langfuse.api.scim.ScimApi.APIScimListUsersRequest;
 import io.quarkus.test.junit.QuarkusTest;
 
 @Disabled("Requires org-admin role")

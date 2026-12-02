@@ -1,4 +1,4 @@
-package io.quarkiverse.langfuse.client.jaxrs;
+package io.quarkiverse.aitelemetry.langfuse.client.jaxrs;
 
 import jakarta.ws.rs.Consumes;
 import jakarta.ws.rs.DELETE;
@@ -11,18 +11,18 @@ import jakarta.ws.rs.Produces;
 import jakarta.ws.rs.QueryParam;
 import jakarta.ws.rs.core.MediaType;
 
-import io.quarkiverse.langfuse.api.model.AnnotationQueue;
-import io.quarkiverse.langfuse.api.model.AnnotationQueueAssignmentRequest;
-import io.quarkiverse.langfuse.api.model.AnnotationQueueItem;
-import io.quarkiverse.langfuse.api.model.AnnotationQueueStatus;
-import io.quarkiverse.langfuse.api.model.CreateAnnotationQueueAssignmentResponse;
-import io.quarkiverse.langfuse.api.model.CreateAnnotationQueueItemRequest;
-import io.quarkiverse.langfuse.api.model.CreateAnnotationQueueRequest;
-import io.quarkiverse.langfuse.api.model.DeleteAnnotationQueueAssignmentResponse;
-import io.quarkiverse.langfuse.api.model.DeleteAnnotationQueueItemResponse;
-import io.quarkiverse.langfuse.api.model.PaginatedAnnotationQueueItems;
-import io.quarkiverse.langfuse.api.model.PaginatedAnnotationQueues;
-import io.quarkiverse.langfuse.api.model.UpdateAnnotationQueueItemRequest;
+import io.quarkiverse.aitelemetry.langfuse.api.model.AnnotationQueue;
+import io.quarkiverse.aitelemetry.langfuse.api.model.AnnotationQueueAssignmentRequest;
+import io.quarkiverse.aitelemetry.langfuse.api.model.AnnotationQueueItem;
+import io.quarkiverse.aitelemetry.langfuse.api.model.AnnotationQueueStatus;
+import io.quarkiverse.aitelemetry.langfuse.api.model.CreateAnnotationQueueAssignmentResponse;
+import io.quarkiverse.aitelemetry.langfuse.api.model.CreateAnnotationQueueItemRequest;
+import io.quarkiverse.aitelemetry.langfuse.api.model.CreateAnnotationQueueRequest;
+import io.quarkiverse.aitelemetry.langfuse.api.model.DeleteAnnotationQueueAssignmentResponse;
+import io.quarkiverse.aitelemetry.langfuse.api.model.DeleteAnnotationQueueItemResponse;
+import io.quarkiverse.aitelemetry.langfuse.api.model.PaginatedAnnotationQueueItems;
+import io.quarkiverse.aitelemetry.langfuse.api.model.PaginatedAnnotationQueues;
+import io.quarkiverse.aitelemetry.langfuse.api.model.UpdateAnnotationQueueItemRequest;
 
 /**
  * langfuse
@@ -32,7 +32,8 @@ import io.quarkiverse.langfuse.api.model.UpdateAnnotationQueueItemRequest;
  * spec: https://cloud.langfuse.com/generated/api/openapi.yml
  * </p>
  */
-public interface QuarkusAnnotationQueuesApi extends io.quarkiverse.langfuse.api.annotationQueues.AnnotationQueuesApi {
+public interface QuarkusAnnotationQueuesApi
+        extends io.quarkiverse.aitelemetry.langfuse.api.annotationQueues.AnnotationQueuesApi {
 
     /**
      * Create an annotation queue

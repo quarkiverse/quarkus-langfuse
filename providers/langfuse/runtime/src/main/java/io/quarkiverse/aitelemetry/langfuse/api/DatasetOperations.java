@@ -1,11 +1,11 @@
-package io.quarkiverse.langfuse.api;
+package io.quarkiverse.aitelemetry.langfuse.api;
 
 import java.util.Optional;
 
-import io.quarkiverse.langfuse.api.model.CreateDatasetRequest;
-import io.quarkiverse.langfuse.api.model.Dataset;
-import io.quarkiverse.langfuse.api.paging.Page;
-import io.quarkiverse.langfuse.api.paging.PageSelection;
+import io.quarkiverse.aitelemetry.langfuse.api.model.CreateDatasetRequest;
+import io.quarkiverse.aitelemetry.langfuse.api.model.Dataset;
+import io.quarkiverse.aitelemetry.langfuse.api.paging.Page;
+import io.quarkiverse.aitelemetry.langfuse.api.paging.PageSelection;
 
 /**
  * Higher-level operations over Langfuse datasets.
@@ -30,7 +30,7 @@ public sealed interface DatasetOperations extends PagedOperations<Dataset> permi
      * @param datasetName the dataset name to look for, must not be {@code null} or blank
      * @return the matching dataset, or empty if no dataset has that name
      * @throws IllegalArgumentException if {@code datasetName} is {@code null} or blank
-     * @throws io.quarkiverse.langfuse.api.LangfuseApiException if the request fails for any reason other than the
+     * @throws io.quarkiverse.aitelemetry.langfuse.api.LangfuseApiException if the request fails for any reason other than the
      *         dataset not existing
      */
     Optional<Dataset> findByName(String datasetName);
@@ -41,7 +41,7 @@ public sealed interface DatasetOperations extends PagedOperations<Dataset> permi
      * @param datasetName the dataset name to look for, must not be {@code null} or blank
      * @return {@code true} if a dataset with that name exists
      * @throws IllegalArgumentException if {@code datasetName} is {@code null} or blank
-     * @throws io.quarkiverse.langfuse.api.LangfuseApiException if the request fails for any reason other than the
+     * @throws io.quarkiverse.aitelemetry.langfuse.api.LangfuseApiException if the request fails for any reason other than the
      *         dataset not existing
      */
     default boolean exists(String datasetName) {

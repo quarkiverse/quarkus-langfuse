@@ -1,11 +1,11 @@
-package io.quarkiverse.langfuse.api;
+package io.quarkiverse.aitelemetry.langfuse.api;
 
 import java.util.Optional;
 
-import io.quarkiverse.langfuse.api.model.CreateScoreConfigRequest;
-import io.quarkiverse.langfuse.api.model.ScoreConfig;
-import io.quarkiverse.langfuse.api.paging.Page;
-import io.quarkiverse.langfuse.api.paging.PageSelection;
+import io.quarkiverse.aitelemetry.langfuse.api.model.CreateScoreConfigRequest;
+import io.quarkiverse.aitelemetry.langfuse.api.model.ScoreConfig;
+import io.quarkiverse.aitelemetry.langfuse.api.paging.Page;
+import io.quarkiverse.aitelemetry.langfuse.api.paging.PageSelection;
 
 /**
  * Higher-level operations over Langfuse score configs.
@@ -30,7 +30,7 @@ public sealed interface ScoreConfigOperations extends PagedOperations<ScoreConfi
      * @param id the score config id to look for, must not be {@code null} or blank
      * @return the matching score config, or empty if no config has that id
      * @throws IllegalArgumentException if {@code id} is {@code null} or blank
-     * @throws io.quarkiverse.langfuse.api.LangfuseApiException if the request fails for any reason other than the
+     * @throws io.quarkiverse.aitelemetry.langfuse.api.LangfuseApiException if the request fails for any reason other than the
      *         config not existing
      */
     Optional<ScoreConfig> findById(String id);
@@ -45,7 +45,7 @@ public sealed interface ScoreConfigOperations extends PagedOperations<ScoreConfi
      * @param configName the score config name to look for, must not be {@code null} or blank
      * @return the matching score config, or empty if no config has that name
      * @throws IllegalArgumentException if {@code configName} is {@code null} or blank
-     * @throws io.quarkiverse.langfuse.api.LangfuseApiException if the request fails for any reason other than the
+     * @throws io.quarkiverse.aitelemetry.langfuse.api.LangfuseApiException if the request fails for any reason other than the
      *         config not existing
      */
     Optional<ScoreConfig> findByName(String configName);
@@ -56,7 +56,7 @@ public sealed interface ScoreConfigOperations extends PagedOperations<ScoreConfi
      * @param configName the score config name to look for, must not be {@code null} or blank
      * @return {@code true} if a config with that name exists
      * @throws IllegalArgumentException if {@code configName} is {@code null} or blank
-     * @throws io.quarkiverse.langfuse.api.LangfuseApiException if the request fails for any reason other than the
+     * @throws io.quarkiverse.aitelemetry.langfuse.api.LangfuseApiException if the request fails for any reason other than the
      *         config not existing
      */
     default boolean exists(String configName) {

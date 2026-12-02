@@ -1,11 +1,11 @@
-package io.quarkiverse.langfuse.deployment.config;
+package io.quarkiverse.aitelemetry.langfuse.deployment.config;
 
 import io.quarkus.runtime.annotations.ConfigGroup;
 import io.smallrye.config.WithDefault;
 
 /**
  * Build-time configuration group for automatic OpenTelemetry integration,
- * mapped to properties under {@code quarkus.langfuse.otel}.
+ * mapped to properties under {@code quarkus.ai-telemetry.langfuse.otel}.
  */
 @ConfigGroup
 public interface LangfuseOtelBuildTimeConfig {

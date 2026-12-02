@@ -1,21 +1,21 @@
-package io.quarkiverse.langfuse.api;
+package io.quarkiverse.aitelemetry.langfuse.api;
 
 import java.util.Collection;
 import java.util.Optional;
 
-import io.quarkiverse.langfuse.api.datasetItems.DatasetItemsApi;
-import io.quarkiverse.langfuse.api.datasetItems.DatasetItemsApi.APIDatasetItemsCreateRequest;
-import io.quarkiverse.langfuse.api.datasetItems.DatasetItemsApi.APIDatasetItemsDeleteRequest;
-import io.quarkiverse.langfuse.api.datasetItems.DatasetItemsApi.APIDatasetItemsGetRequest;
-import io.quarkiverse.langfuse.api.datasetItems.DatasetItemsApi.APIDatasetItemsListRequest;
-import io.quarkiverse.langfuse.api.deletion.DeletionResult;
-import io.quarkiverse.langfuse.api.model.CreateDatasetItemRequest;
-import io.quarkiverse.langfuse.api.model.DatasetItem;
-import io.quarkiverse.langfuse.api.paging.Page;
-import io.quarkiverse.langfuse.api.paging.PagedResult;
-import io.quarkiverse.langfuse.client.LangfuseNotFoundException;
-import io.quarkiverse.langfuse.config.LangfuseConfig;
-import io.quarkiverse.langfuse.util.ValidationUtils;
+import io.quarkiverse.aitelemetry.langfuse.api.datasetItems.DatasetItemsApi;
+import io.quarkiverse.aitelemetry.langfuse.api.datasetItems.DatasetItemsApi.APIDatasetItemsCreateRequest;
+import io.quarkiverse.aitelemetry.langfuse.api.datasetItems.DatasetItemsApi.APIDatasetItemsDeleteRequest;
+import io.quarkiverse.aitelemetry.langfuse.api.datasetItems.DatasetItemsApi.APIDatasetItemsGetRequest;
+import io.quarkiverse.aitelemetry.langfuse.api.datasetItems.DatasetItemsApi.APIDatasetItemsListRequest;
+import io.quarkiverse.aitelemetry.langfuse.api.deletion.DeletionResult;
+import io.quarkiverse.aitelemetry.langfuse.api.model.CreateDatasetItemRequest;
+import io.quarkiverse.aitelemetry.langfuse.api.model.DatasetItem;
+import io.quarkiverse.aitelemetry.langfuse.api.paging.Page;
+import io.quarkiverse.aitelemetry.langfuse.api.paging.PagedResult;
+import io.quarkiverse.aitelemetry.langfuse.client.LangfuseNotFoundException;
+import io.quarkiverse.aitelemetry.langfuse.config.LangfuseConfig;
+import io.quarkiverse.aitelemetry.langfuse.util.ValidationUtils;
 
 final class DefaultDatasetItemOperations extends AbstractPagedOperations<DatasetItem> implements DatasetItemOperations {
     private final DatasetItemsApi datasetItemsApi;

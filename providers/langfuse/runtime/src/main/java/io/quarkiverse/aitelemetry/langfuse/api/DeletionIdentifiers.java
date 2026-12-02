@@ -1,9 +1,9 @@
-package io.quarkiverse.langfuse.api;
+package io.quarkiverse.aitelemetry.langfuse.api;
 
 import java.util.Collection;
 import java.util.List;
 
-import io.quarkiverse.langfuse.util.ValidationUtils;
+import io.quarkiverse.aitelemetry.langfuse.util.ValidationUtils;
 
 /**
  * Prepares the identifier set a batch delete will act on: validate everything, then deduplicate.

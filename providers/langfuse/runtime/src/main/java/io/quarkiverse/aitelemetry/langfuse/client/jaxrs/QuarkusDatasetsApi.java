@@ -1,4 +1,4 @@
-package io.quarkiverse.langfuse.client.jaxrs;
+package io.quarkiverse.aitelemetry.langfuse.client.jaxrs;
 
 import jakarta.ws.rs.Consumes;
 import jakarta.ws.rs.GET;
@@ -9,14 +9,14 @@ import jakarta.ws.rs.Produces;
 import jakarta.ws.rs.QueryParam;
 import jakarta.ws.rs.core.MediaType;
 
-import io.quarkiverse.langfuse.api.model.CreateDatasetRequest;
-import io.quarkiverse.langfuse.api.model.Dataset;
-import io.quarkiverse.langfuse.api.model.PaginatedDatasets;
+import io.quarkiverse.aitelemetry.langfuse.api.model.CreateDatasetRequest;
+import io.quarkiverse.aitelemetry.langfuse.api.model.Dataset;
+import io.quarkiverse.aitelemetry.langfuse.api.model.PaginatedDatasets;
 
 /**
  * Langfuse Datasets API
  */
-public interface QuarkusDatasetsApi extends io.quarkiverse.langfuse.api.datasets.DatasetsApi {
+public interface QuarkusDatasetsApi extends io.quarkiverse.aitelemetry.langfuse.api.datasets.DatasetsApi {
 
     /**
      * Create a dataset

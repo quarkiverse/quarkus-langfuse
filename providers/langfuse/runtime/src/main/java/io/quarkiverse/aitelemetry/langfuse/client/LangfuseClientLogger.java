@@ -1,4 +1,4 @@
-package io.quarkiverse.langfuse.client;
+package io.quarkiverse.aitelemetry.langfuse.client;
 
 import static java.util.stream.Collectors.joining;
 import static java.util.stream.StreamSupport.stream;

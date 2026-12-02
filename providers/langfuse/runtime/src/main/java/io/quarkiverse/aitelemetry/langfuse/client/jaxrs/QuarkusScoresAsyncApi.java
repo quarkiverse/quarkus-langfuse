@@ -1,4 +1,4 @@
-package io.quarkiverse.langfuse.client.jaxrs;
+package io.quarkiverse.aitelemetry.langfuse.client.jaxrs;
 
 import java.time.OffsetDateTime;
 import java.util.List;
@@ -14,17 +14,17 @@ import jakarta.ws.rs.Produces;
 import jakarta.ws.rs.QueryParam;
 import jakarta.ws.rs.core.MediaType;
 
-import io.quarkiverse.langfuse.api.model.CreateScoreRequest;
-import io.quarkiverse.langfuse.api.model.CreateScoresResponse;
-import io.quarkiverse.langfuse.api.model.GetScoresV3Response;
-import io.quarkiverse.langfuse.api.scores.ScoresApi.APIScoresCreateRequest;
-import io.quarkiverse.langfuse.api.scores.ScoresApi.APIScoresDeleteRequest;
-import io.quarkiverse.langfuse.api.scores.ScoresApi.APIScoresGetManyRequest;
+import io.quarkiverse.aitelemetry.langfuse.api.model.CreateScoreRequest;
+import io.quarkiverse.aitelemetry.langfuse.api.model.CreateScoresResponse;
+import io.quarkiverse.aitelemetry.langfuse.api.model.GetScoresV3Response;
+import io.quarkiverse.aitelemetry.langfuse.api.scores.ScoresApi.APIScoresCreateRequest;
+import io.quarkiverse.aitelemetry.langfuse.api.scores.ScoresApi.APIScoresDeleteRequest;
+import io.quarkiverse.aitelemetry.langfuse.api.scores.ScoresApi.APIScoresGetManyRequest;
 
 /**
  * Langfuse Scores Async API
  */
-public interface QuarkusScoresAsyncApi extends io.quarkiverse.langfuse.api.scores.async.ScoresApi {
+public interface QuarkusScoresAsyncApi extends io.quarkiverse.aitelemetry.langfuse.api.scores.async.ScoresApi {
 
     /**
      * Create scores asynchronously from a list of scores.

@@ -1,4 +1,4 @@
-package io.quarkiverse.langfuse.it;
+package io.quarkiverse.aitelemetry.langfuse.it;
 
 import static org.assertj.core.api.Assertions.assertThat;
 
@@ -13,13 +13,13 @@ import org.junit.jupiter.api.Order;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.TestMethodOrder;
 
-import io.quarkiverse.langfuse.api.LangfuseApi;
-import io.quarkiverse.langfuse.api.datasetItems.DatasetItemsApi.APIDatasetItemsCreateRequest;
-import io.quarkiverse.langfuse.api.datasets.DatasetsApi.APIDatasetsCreateRequest;
-import io.quarkiverse.langfuse.api.experiments.ExperimentsApi.APIExperimentsListItemsRequest;
-import io.quarkiverse.langfuse.api.experiments.ExperimentsApi.APIExperimentsListRequest;
-import io.quarkiverse.langfuse.api.model.CreateDatasetItemRequest;
-import io.quarkiverse.langfuse.api.model.CreateDatasetRequest;
+import io.quarkiverse.aitelemetry.langfuse.api.LangfuseApi;
+import io.quarkiverse.aitelemetry.langfuse.api.datasetItems.DatasetItemsApi.APIDatasetItemsCreateRequest;
+import io.quarkiverse.aitelemetry.langfuse.api.datasets.DatasetsApi.APIDatasetsCreateRequest;
+import io.quarkiverse.aitelemetry.langfuse.api.experiments.ExperimentsApi.APIExperimentsListItemsRequest;
+import io.quarkiverse.aitelemetry.langfuse.api.experiments.ExperimentsApi.APIExperimentsListRequest;
+import io.quarkiverse.aitelemetry.langfuse.api.model.CreateDatasetItemRequest;
+import io.quarkiverse.aitelemetry.langfuse.api.model.CreateDatasetRequest;
 import io.quarkus.test.junit.QuarkusTest;
 
 @TestMethodOrder(MethodOrderer.OrderAnnotation.class)

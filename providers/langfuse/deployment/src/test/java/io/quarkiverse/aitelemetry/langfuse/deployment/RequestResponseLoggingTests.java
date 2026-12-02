@@ -1,4 +1,4 @@
-package io.quarkiverse.langfuse.deployment;
+package io.quarkiverse.aitelemetry.langfuse.deployment;
 
 import static com.github.tomakehurst.wiremock.client.WireMock.equalTo;
 import static com.github.tomakehurst.wiremock.client.WireMock.get;
@@ -12,7 +12,7 @@ import jakarta.ws.rs.core.MediaType;
 
 import org.junit.jupiter.api.BeforeEach;
 
-import io.quarkiverse.langfuse.client.LangfuseClientLogger;
+import io.quarkiverse.aitelemetry.langfuse.client.LangfuseClientLogger;
 import io.quarkus.test.InMemoryLogHandler;
 
 abstract class RequestResponseLoggingTests extends WiremockAware {

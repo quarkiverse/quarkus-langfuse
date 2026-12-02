@@ -1,16 +1,16 @@
-package io.quarkiverse.langfuse.client.jaxrs;
+package io.quarkiverse.aitelemetry.langfuse.client.jaxrs;
 
 import jakarta.ws.rs.GET;
 import jakarta.ws.rs.Path;
 import jakarta.ws.rs.Produces;
 import jakarta.ws.rs.core.MediaType;
 
-import io.quarkiverse.langfuse.api.model.HealthResponse;
+import io.quarkiverse.aitelemetry.langfuse.api.model.HealthResponse;
 
 /**
  * Langfuse Health API
  */
-public interface QuarkusHealthApi extends io.quarkiverse.langfuse.api.health.HealthApi {
+public interface QuarkusHealthApi extends io.quarkiverse.aitelemetry.langfuse.api.health.HealthApi {
 
     /**
      * Check health of API and database
