@@ -11,19 +11,14 @@ import jakarta.ws.rs.Produces;
 import jakarta.ws.rs.QueryParam;
 import jakarta.ws.rs.core.MediaType;
 
-import com.langfuse.api.model.CreateModelRequest;
-import com.langfuse.api.model.Model;
-import com.langfuse.api.model.PaginatedModels;
-import com.langfuse.api.models.ModelsApi.APIModelsCreateRequest;
-import com.langfuse.api.models.ModelsApi.APIModelsDeleteRequest;
-import com.langfuse.api.models.ModelsApi.APIModelsGetRequest;
-import com.langfuse.api.models.ModelsApi.APIModelsListRequest;
-import com.langfuse.api.models.ModelsApi.APIModelsUpsertRequest;
+import io.quarkiverse.langfuse.api.model.CreateModelRequest;
+import io.quarkiverse.langfuse.api.model.Model;
+import io.quarkiverse.langfuse.api.model.PaginatedModels;
 
 /**
  * Langfuse Models API
  */
-public interface QuarkusModelsApi extends com.langfuse.api.models.ModelsApi {
+public interface QuarkusModelsApi extends io.quarkiverse.langfuse.api.models.ModelsApi {
 
     /**
      * Create a model

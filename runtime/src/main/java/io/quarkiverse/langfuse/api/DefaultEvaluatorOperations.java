@@ -3,18 +3,17 @@ package io.quarkiverse.langfuse.api;
 import java.util.Collection;
 import java.util.Optional;
 
-import com.langfuse.api.evaluators.EvaluatorsApi;
-import com.langfuse.api.evaluators.EvaluatorsApi.APIEvaluatorsCreateRequest;
-import com.langfuse.api.evaluators.EvaluatorsApi.APIEvaluatorsDeleteRequest;
-import com.langfuse.api.evaluators.EvaluatorsApi.APIEvaluatorsGetRequest;
-import com.langfuse.api.evaluators.EvaluatorsApi.APIEvaluatorsListRequest;
-import com.langfuse.api.model.CreateEvaluatorRequest;
-import com.langfuse.api.model.CursorMeta;
-import com.langfuse.api.model.Evaluator;
-
 import io.quarkiverse.langfuse.api.cursor.Cursor;
 import io.quarkiverse.langfuse.api.cursor.CursorResult;
 import io.quarkiverse.langfuse.api.deletion.DeletionResult;
+import io.quarkiverse.langfuse.api.evaluators.EvaluatorsApi;
+import io.quarkiverse.langfuse.api.evaluators.EvaluatorsApi.APIEvaluatorsCreateRequest;
+import io.quarkiverse.langfuse.api.evaluators.EvaluatorsApi.APIEvaluatorsDeleteRequest;
+import io.quarkiverse.langfuse.api.evaluators.EvaluatorsApi.APIEvaluatorsGetRequest;
+import io.quarkiverse.langfuse.api.evaluators.EvaluatorsApi.APIEvaluatorsListRequest;
+import io.quarkiverse.langfuse.api.model.CreateEvaluatorRequest;
+import io.quarkiverse.langfuse.api.model.CursorMeta;
+import io.quarkiverse.langfuse.api.model.Evaluator;
 import io.quarkiverse.langfuse.client.LangfuseNotFoundException;
 import io.quarkiverse.langfuse.config.LangfuseConfig;
 import io.quarkiverse.langfuse.util.ValidationUtils;

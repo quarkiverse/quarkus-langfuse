@@ -7,18 +7,17 @@ import java.util.Optional;
 import java.util.Set;
 import java.util.stream.Collectors;
 
-import com.langfuse.api.model.CreateScoreRequest;
-import com.langfuse.api.model.CreateScoresResponse;
-import com.langfuse.api.model.GetScoresV3Meta;
-import com.langfuse.api.model.ScoreV3;
-import com.langfuse.api.scores.ScoresApi;
-import com.langfuse.api.scores.ScoresApi.APIScoresCreateRequest;
-import com.langfuse.api.scores.ScoresApi.APIScoresDeleteRequest;
-import com.langfuse.api.scores.ScoresApi.APIScoresGetManyRequest;
-
 import io.quarkiverse.langfuse.api.cursor.Cursor;
 import io.quarkiverse.langfuse.api.cursor.CursorResult;
 import io.quarkiverse.langfuse.api.deletion.DeletionResult;
+import io.quarkiverse.langfuse.api.model.CreateScoreRequest;
+import io.quarkiverse.langfuse.api.model.CreateScoresResponse;
+import io.quarkiverse.langfuse.api.model.GetScoresV3Meta;
+import io.quarkiverse.langfuse.api.model.ScoreV3;
+import io.quarkiverse.langfuse.api.scores.ScoresApi;
+import io.quarkiverse.langfuse.api.scores.ScoresApi.APIScoresCreateRequest;
+import io.quarkiverse.langfuse.api.scores.ScoresApi.APIScoresDeleteRequest;
+import io.quarkiverse.langfuse.api.scores.ScoresApi.APIScoresGetManyRequest;
 import io.quarkiverse.langfuse.config.LangfuseConfig;
 import io.quarkiverse.langfuse.util.ValidationUtils;
 

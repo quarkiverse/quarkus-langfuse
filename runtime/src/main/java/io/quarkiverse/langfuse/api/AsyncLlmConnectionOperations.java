@@ -5,11 +5,10 @@ import java.util.Collection;
 import java.util.Collections;
 import java.util.Objects;
 
-import com.langfuse.api.model.LlmConnection;
-import com.langfuse.api.model.UpsertLlmConnectionRequest;
-
 import io.quarkiverse.langfuse.api.deletion.DeletionOutcome;
 import io.quarkiverse.langfuse.api.deletion.DeletionResult;
+import io.quarkiverse.langfuse.api.model.LlmConnection;
+import io.quarkiverse.langfuse.api.model.UpsertLlmConnectionRequest;
 import io.smallrye.mutiny.Uni;
 
 /**

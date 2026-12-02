@@ -7,8 +7,8 @@ import java.util.Set;
 
 import org.junit.jupiter.api.Test;
 
-import com.langfuse.api.model.ScoreDataType;
-import com.langfuse.api.model.ScoreSource;
+import io.quarkiverse.langfuse.api.model.ScoreDataType;
+import io.quarkiverse.langfuse.api.model.ScoreSource;
 
 class ScoreFilterTests {
     private static final OffsetDateTime FROM_TIMESTAMP = OffsetDateTime.parse("2024-01-02T03:04:05Z");

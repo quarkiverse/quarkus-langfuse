@@ -6,13 +6,12 @@ import jakarta.ws.rs.Path;
 import jakarta.ws.rs.Produces;
 import jakarta.ws.rs.core.MediaType;
 
-import com.langfuse.api.model.OpentelemetryExportTracesRequest;
-import com.langfuse.api.opentelemetry.OpentelemetryApi.APIOpentelemetryExportTracesRequest;
+import io.quarkiverse.langfuse.api.model.OpentelemetryExportTracesRequest;
 
 /**
  * Langfuse Opentelemetry API
  */
-public interface QuarkusOpentelemetryApi extends com.langfuse.api.opentelemetry.OpentelemetryApi {
+public interface QuarkusOpentelemetryApi extends io.quarkiverse.langfuse.api.opentelemetry.OpentelemetryApi {
 
     /**
      * OpenTelemetry Traces Ingestion Endpoint

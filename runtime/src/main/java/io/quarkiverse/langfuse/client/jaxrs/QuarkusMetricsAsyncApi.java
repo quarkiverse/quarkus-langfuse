@@ -8,13 +8,13 @@ import jakarta.ws.rs.Produces;
 import jakarta.ws.rs.QueryParam;
 import jakarta.ws.rs.core.MediaType;
 
-import com.langfuse.api.metrics.MetricsApi.APIMetricsMetricsRequest;
-import com.langfuse.api.model.MetricsV2Response;
+import io.quarkiverse.langfuse.api.metrics.MetricsApi.APIMetricsMetricsRequest;
+import io.quarkiverse.langfuse.api.model.MetricsV2Response;
 
 /**
  * Langfuse Metrics Async API
  */
-public interface QuarkusMetricsAsyncApi extends com.langfuse.api.metrics.async.MetricsApi {
+public interface QuarkusMetricsAsyncApi extends io.quarkiverse.langfuse.api.metrics.async.MetricsApi {
 
     /**
      * Get metrics from the Langfuse project

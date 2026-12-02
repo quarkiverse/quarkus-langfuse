@@ -476,7 +476,7 @@ Every failed request raises a `LangfuseApiException`, or one of its subtypes whe
 [source]
 ----
 RuntimeException
-└── LangfuseApiException                  (com.langfuse.api)
+└── LangfuseApiException                  (io.quarkiverse.langfuse.api)
     │                                     getStatusCode()    - the HTTP status
     │                                     getServerMessage() - the server's own words
     │                                     getErrorBody()     - the response body, typed
@@ -564,7 +564,7 @@ When the failure carried no response body at all - a transport error that never 
 
 ==== The Full Body: `getErrorBody()`
 
-`getErrorBody()` answers a `com.langfuse.api.LangfuseErrorBody` and **never returns `null`** - a failure that carried no body answers an empty one. The type is a sealed interface with three accessors:
+`getErrorBody()` answers a `io.quarkiverse.langfuse.api.LangfuseErrorBody` and **never returns `null`** - a failure that carried no body answers an empty one. The type is a sealed interface with three accessors:
 
 [cols="1,3",options="header"]
 |===

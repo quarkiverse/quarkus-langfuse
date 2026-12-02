@@ -59,7 +59,7 @@ sealed interface CursorOperations<T>
      * <p>
      * No request is made until the stream is consumed, and each batch is fetched only once the
      * previous one has been exhausted. Because requests happen during traversal, a
-     * {@link com.langfuse.api.LangfuseApiException} may be thrown from a terminal operation rather
+     * {@link io.quarkiverse.langfuse.api.LangfuseApiException} may be thrown from a terminal operation rather
      * than from this method.
      *
      * @param selection which batches to fetch

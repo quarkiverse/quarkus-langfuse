@@ -16,13 +16,12 @@ import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.RegisterExtension;
 
-import com.langfuse.api.model.CreateDatasetItemRequest;
-import com.langfuse.api.model.DatasetItem;
-
 import io.quarkiverse.langfuse.api.AsyncLangfuseOperations;
 import io.quarkiverse.langfuse.api.DatasetItemFilter;
 import io.quarkiverse.langfuse.api.LangfuseOperations;
 import io.quarkiverse.langfuse.api.deletion.DeletionOutcome;
+import io.quarkiverse.langfuse.api.model.CreateDatasetItemRequest;
+import io.quarkiverse.langfuse.api.model.DatasetItem;
 import io.quarkiverse.langfuse.api.paging.Page;
 import io.quarkiverse.langfuse.api.paging.PageSelection;
 import io.quarkiverse.langfuse.api.paging.PagedResult;

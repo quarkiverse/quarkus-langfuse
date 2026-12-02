@@ -6,9 +6,8 @@ import jakarta.inject.Inject;
 
 import org.junit.jupiter.api.Test;
 
-import com.langfuse.api.LangfuseApi;
-import com.langfuse.api.metrics.MetricsApi.APIMetricsMetricsRequest;
-
+import io.quarkiverse.langfuse.api.LangfuseApi;
+import io.quarkiverse.langfuse.api.metrics.MetricsApi.APIMetricsMetricsRequest;
 import io.quarkus.test.junit.QuarkusTest;
 
 @QuarkusTest

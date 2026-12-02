@@ -13,19 +13,19 @@ import jakarta.ws.rs.Produces;
 import jakarta.ws.rs.QueryParam;
 import jakarta.ws.rs.core.MediaType;
 
-import com.langfuse.api.datasetItems.DatasetItemsApi.APIDatasetItemsCreateRequest;
-import com.langfuse.api.datasetItems.DatasetItemsApi.APIDatasetItemsDeleteRequest;
-import com.langfuse.api.datasetItems.DatasetItemsApi.APIDatasetItemsGetRequest;
-import com.langfuse.api.datasetItems.DatasetItemsApi.APIDatasetItemsListRequest;
-import com.langfuse.api.model.CreateDatasetItemRequest;
-import com.langfuse.api.model.DatasetItem;
-import com.langfuse.api.model.DeleteDatasetItemResponse;
-import com.langfuse.api.model.PaginatedDatasetItems;
+import io.quarkiverse.langfuse.api.datasetItems.DatasetItemsApi.APIDatasetItemsCreateRequest;
+import io.quarkiverse.langfuse.api.datasetItems.DatasetItemsApi.APIDatasetItemsDeleteRequest;
+import io.quarkiverse.langfuse.api.datasetItems.DatasetItemsApi.APIDatasetItemsGetRequest;
+import io.quarkiverse.langfuse.api.datasetItems.DatasetItemsApi.APIDatasetItemsListRequest;
+import io.quarkiverse.langfuse.api.model.CreateDatasetItemRequest;
+import io.quarkiverse.langfuse.api.model.DatasetItem;
+import io.quarkiverse.langfuse.api.model.DeleteDatasetItemResponse;
+import io.quarkiverse.langfuse.api.model.PaginatedDatasetItems;
 
 /**
  * Langfuse DatasetItems Async API
  */
-public interface QuarkusDatasetItemsAsyncApi extends com.langfuse.api.datasetItems.async.DatasetItemsApi {
+public interface QuarkusDatasetItemsAsyncApi extends io.quarkiverse.langfuse.api.datasetItems.async.DatasetItemsApi {
 
     /**
      * Create a dataset item

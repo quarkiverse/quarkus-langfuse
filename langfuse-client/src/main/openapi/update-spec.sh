@@ -29,7 +29,7 @@ set -euo pipefail
 REPO_ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/../../../.." && pwd)"
 readonly REPO_ROOT
 readonly SPEC_FILE="${REPO_ROOT}/langfuse-client/src/main/openapi/langfuse.yml"
-readonly VERSION_FILE="${REPO_ROOT}/langfuse-testcontainers/src/main/java/com/langfuse/testcontainers/config/LangfuseConfig.java"
+readonly VERSION_FILE="${REPO_ROOT}/langfuse-testcontainers/src/main/java/io/quarkiverse/langfuse/testcontainers/config/LangfuseConfig.java"
 readonly VERSION_PATTERN='^[0-9]+\.[0-9]+\.[0-9]+$'
 
 resolve_latest_version() {

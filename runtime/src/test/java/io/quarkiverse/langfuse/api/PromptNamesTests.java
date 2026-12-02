@@ -7,15 +7,14 @@ import java.util.List;
 
 import org.junit.jupiter.api.Test;
 
-import com.langfuse.api.model.ChatPrompt1;
-import com.langfuse.api.model.CreateChatPromptRequest;
-import com.langfuse.api.model.CreateChatPromptType;
-import com.langfuse.api.model.CreatePromptRequest;
-import com.langfuse.api.model.CreateTextPromptRequest;
-import com.langfuse.api.model.CreateTextPromptType;
-import com.langfuse.api.model.Prompt;
-import com.langfuse.api.model.TextPrompt1;
-
+import io.quarkiverse.langfuse.api.model.ChatPrompt1;
+import io.quarkiverse.langfuse.api.model.CreateChatPromptRequest;
+import io.quarkiverse.langfuse.api.model.CreateChatPromptType;
+import io.quarkiverse.langfuse.api.model.CreatePromptRequest;
+import io.quarkiverse.langfuse.api.model.CreateTextPromptRequest;
+import io.quarkiverse.langfuse.api.model.CreateTextPromptType;
+import io.quarkiverse.langfuse.api.model.Prompt;
+import io.quarkiverse.langfuse.api.model.TextPrompt1;
 import tools.jackson.databind.json.JsonMapper;
 
 class PromptNamesTests {

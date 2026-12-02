@@ -15,13 +15,12 @@ import org.junit.jupiter.api.Order;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.TestMethodOrder;
 
-import com.langfuse.api.model.CreateModelRequest;
-import com.langfuse.api.model.ModelTokenizerId;
-import com.langfuse.api.model.ModelUsageUnit;
-
 import io.quarkiverse.langfuse.api.AsyncLangfuseOperations;
 import io.quarkiverse.langfuse.api.LangfuseOperations;
 import io.quarkiverse.langfuse.api.deletion.DeletionOutcome;
+import io.quarkiverse.langfuse.api.model.CreateModelRequest;
+import io.quarkiverse.langfuse.api.model.ModelTokenizerId;
+import io.quarkiverse.langfuse.api.model.ModelUsageUnit;
 import io.quarkiverse.langfuse.config.LangfuseConfig;
 import io.quarkus.test.junit.QuarkusTest;
 import io.quarkus.test.junit.QuarkusTestProfile;

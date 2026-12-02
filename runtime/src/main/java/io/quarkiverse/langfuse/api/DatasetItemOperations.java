@@ -5,11 +5,10 @@ import java.util.Collection;
 import java.util.Collections;
 import java.util.Optional;
 
-import com.langfuse.api.model.CreateDatasetItemRequest;
-import com.langfuse.api.model.DatasetItem;
-
 import io.quarkiverse.langfuse.api.deletion.DeletionOutcome;
 import io.quarkiverse.langfuse.api.deletion.DeletionResult;
+import io.quarkiverse.langfuse.api.model.CreateDatasetItemRequest;
+import io.quarkiverse.langfuse.api.model.DatasetItem;
 import io.quarkiverse.langfuse.api.paging.Page;
 import io.quarkiverse.langfuse.api.paging.PageSelection;
 
@@ -75,7 +74,7 @@ public sealed interface DatasetItemOperations extends PagedOperations<DatasetIte
      * @param id the dataset item id to look for, must not be {@code null} or blank
      * @return the matching dataset item, or empty if no item has that id
      * @throws IllegalArgumentException if {@code id} is {@code null} or blank
-     * @throws com.langfuse.api.LangfuseApiException if the request fails for any reason other than the
+     * @throws io.quarkiverse.langfuse.api.LangfuseApiException if the request fails for any reason other than the
      *         item not existing
      */
     Optional<DatasetItem> findById(String id);
@@ -90,7 +89,7 @@ public sealed interface DatasetItemOperations extends PagedOperations<DatasetIte
      * @param request the dataset item to create, must not be {@code null}
      * @return the created dataset item
      * @throws IllegalArgumentException if {@code request} is {@code null}
-     * @throws com.langfuse.api.LangfuseApiException if the request fails
+     * @throws io.quarkiverse.langfuse.api.LangfuseApiException if the request fails
      */
     DatasetItem create(CreateDatasetItemRequest request);
 

@@ -9,7 +9,7 @@
 	</parent>
 	<artifactId>quarkus-langfuse-testcontainers</artifactId>
 	<name>Quarkus Langfuse - Testcontainers</name>
-	<description>Temporary local copy of langfuse-java-testcontainers until https://github.com/langfuse/langfuse-java/pull/36 is merged and released.</description>
+	<description>Langfuse Testcontainers support for Quarkus Dev Services.</description>
 
 	<properties>
 		<maven.deploy.skip>true</maven.deploy.skip>

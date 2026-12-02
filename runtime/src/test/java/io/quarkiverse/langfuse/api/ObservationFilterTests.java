@@ -8,7 +8,7 @@ import java.util.List;
 
 import org.junit.jupiter.api.Test;
 
-import com.langfuse.api.model.ObservationLevel;
+import io.quarkiverse.langfuse.api.model.ObservationLevel;
 
 class ObservationFilterTests {
     private static final OffsetDateTime FROM_START_TIME = OffsetDateTime.parse("2024-01-02T03:04:05Z");

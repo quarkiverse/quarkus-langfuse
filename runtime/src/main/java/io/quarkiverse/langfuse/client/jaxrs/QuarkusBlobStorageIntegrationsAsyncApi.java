@@ -11,20 +11,20 @@ import jakarta.ws.rs.PathParam;
 import jakarta.ws.rs.Produces;
 import jakarta.ws.rs.core.MediaType;
 
-import com.langfuse.api.blobStorageIntegrations.BlobStorageIntegrationsApi.APIBlobStorageIntegrationsDeleteBlobStorageIntegrationRequest;
-import com.langfuse.api.blobStorageIntegrations.BlobStorageIntegrationsApi.APIBlobStorageIntegrationsGetBlobStorageIntegrationStatusRequest;
-import com.langfuse.api.blobStorageIntegrations.BlobStorageIntegrationsApi.APIBlobStorageIntegrationsUpsertBlobStorageIntegrationRequest;
-import com.langfuse.api.model.BlobStorageIntegrationDeletionResponse;
-import com.langfuse.api.model.BlobStorageIntegrationResponse;
-import com.langfuse.api.model.BlobStorageIntegrationStatusResponse;
-import com.langfuse.api.model.BlobStorageIntegrationsResponse;
-import com.langfuse.api.model.CreateBlobStorageIntegrationRequest;
+import io.quarkiverse.langfuse.api.blobStorageIntegrations.BlobStorageIntegrationsApi.APIBlobStorageIntegrationsDeleteBlobStorageIntegrationRequest;
+import io.quarkiverse.langfuse.api.blobStorageIntegrations.BlobStorageIntegrationsApi.APIBlobStorageIntegrationsGetBlobStorageIntegrationStatusRequest;
+import io.quarkiverse.langfuse.api.blobStorageIntegrations.BlobStorageIntegrationsApi.APIBlobStorageIntegrationsUpsertBlobStorageIntegrationRequest;
+import io.quarkiverse.langfuse.api.model.BlobStorageIntegrationDeletionResponse;
+import io.quarkiverse.langfuse.api.model.BlobStorageIntegrationResponse;
+import io.quarkiverse.langfuse.api.model.BlobStorageIntegrationStatusResponse;
+import io.quarkiverse.langfuse.api.model.BlobStorageIntegrationsResponse;
+import io.quarkiverse.langfuse.api.model.CreateBlobStorageIntegrationRequest;
 
 /**
  * Langfuse Blob Storage Integrations Async API
  */
 public interface QuarkusBlobStorageIntegrationsAsyncApi
-        extends com.langfuse.api.blobStorageIntegrations.async.BlobStorageIntegrationsApi {
+        extends io.quarkiverse.langfuse.api.blobStorageIntegrations.async.BlobStorageIntegrationsApi {
 
     /**
      * Delete a blob storage integration by ID

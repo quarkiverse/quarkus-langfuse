@@ -10,15 +10,15 @@ import jakarta.ws.rs.Produces;
 import jakarta.ws.rs.QueryParam;
 import jakarta.ws.rs.core.MediaType;
 
-import com.langfuse.api.model.DeleteLlmConnectionResponse;
-import com.langfuse.api.model.LlmConnection;
-import com.langfuse.api.model.PaginatedLlmConnections;
-import com.langfuse.api.model.UpsertLlmConnectionRequest;
+import io.quarkiverse.langfuse.api.model.DeleteLlmConnectionResponse;
+import io.quarkiverse.langfuse.api.model.LlmConnection;
+import io.quarkiverse.langfuse.api.model.PaginatedLlmConnections;
+import io.quarkiverse.langfuse.api.model.UpsertLlmConnectionRequest;
 
 /**
  * Langfuse LLM Connections API
  */
-public interface QuarkusLlmConnectionsApi extends com.langfuse.api.llmConnections.LlmConnectionsApi {
+public interface QuarkusLlmConnectionsApi extends io.quarkiverse.langfuse.api.llmConnections.LlmConnectionsApi {
 
     /**
      * Delete an LLM connection by id

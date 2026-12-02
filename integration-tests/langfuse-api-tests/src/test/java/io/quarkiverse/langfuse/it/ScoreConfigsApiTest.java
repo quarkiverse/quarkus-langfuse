@@ -11,13 +11,12 @@ import org.junit.jupiter.api.Order;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.TestMethodOrder;
 
-import com.langfuse.api.LangfuseApi;
-import com.langfuse.api.model.CreateScoreConfigRequest;
-import com.langfuse.api.model.ScoreConfig;
-import com.langfuse.api.model.ScoreConfigDataType;
-import com.langfuse.api.model.UpdateScoreConfigRequest;
-import com.langfuse.api.scoreConfigs.ScoreConfigsApi;
-
+import io.quarkiverse.langfuse.api.LangfuseApi;
+import io.quarkiverse.langfuse.api.model.CreateScoreConfigRequest;
+import io.quarkiverse.langfuse.api.model.ScoreConfig;
+import io.quarkiverse.langfuse.api.model.ScoreConfigDataType;
+import io.quarkiverse.langfuse.api.model.UpdateScoreConfigRequest;
+import io.quarkiverse.langfuse.api.scoreConfigs.ScoreConfigsApi;
 import io.quarkus.test.junit.QuarkusTest;
 
 /**

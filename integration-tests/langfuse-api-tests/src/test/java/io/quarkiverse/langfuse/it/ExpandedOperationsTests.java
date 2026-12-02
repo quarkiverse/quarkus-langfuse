@@ -18,34 +18,33 @@ import org.junit.jupiter.api.Order;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.TestMethodOrder;
 
-import com.langfuse.api.LangfuseApi;
-import com.langfuse.api.LangfuseApiException;
-import com.langfuse.api.experiments.ExperimentsApi.APIExperimentsListItemsRequest;
-import com.langfuse.api.experiments.ExperimentsApi.APIExperimentsListRequest;
-import com.langfuse.api.model.AnnotationQueueObjectType;
-import com.langfuse.api.model.AnnotationQueueStatus;
-import com.langfuse.api.model.CommentObjectType;
-import com.langfuse.api.model.CreateAnnotationQueueItemRequest;
-import com.langfuse.api.model.CreateAnnotationQueueRequest;
-import com.langfuse.api.model.CreateCommentRequest;
-import com.langfuse.api.model.CreateDatasetItemRequest;
-import com.langfuse.api.model.CreateDatasetRequest;
-import com.langfuse.api.model.CreatePromptRequest;
-import com.langfuse.api.model.CreateScoreConfigRequest;
-import com.langfuse.api.model.CreateTextPromptRequest;
-import com.langfuse.api.model.CreateTextPromptType;
-import com.langfuse.api.model.DatasetItem;
-import com.langfuse.api.model.PromptMeta;
-import com.langfuse.api.model.ScoreConfigDataType;
-import com.langfuse.api.model.UpdateAnnotationQueueItemRequest;
-import com.langfuse.api.prompts.PromptsApi.APIPromptsCreateRequest;
-
 import io.quarkiverse.langfuse.api.AsyncLangfuseOperations;
 import io.quarkiverse.langfuse.api.CommentFilter;
 import io.quarkiverse.langfuse.api.DatasetItemFilter;
+import io.quarkiverse.langfuse.api.LangfuseApi;
+import io.quarkiverse.langfuse.api.LangfuseApiException;
 import io.quarkiverse.langfuse.api.LangfuseOperations;
 import io.quarkiverse.langfuse.api.deletion.DeletionOutcome;
+import io.quarkiverse.langfuse.api.experiments.ExperimentsApi.APIExperimentsListItemsRequest;
+import io.quarkiverse.langfuse.api.experiments.ExperimentsApi.APIExperimentsListRequest;
+import io.quarkiverse.langfuse.api.model.AnnotationQueueObjectType;
+import io.quarkiverse.langfuse.api.model.AnnotationQueueStatus;
+import io.quarkiverse.langfuse.api.model.CommentObjectType;
+import io.quarkiverse.langfuse.api.model.CreateAnnotationQueueItemRequest;
+import io.quarkiverse.langfuse.api.model.CreateAnnotationQueueRequest;
+import io.quarkiverse.langfuse.api.model.CreateCommentRequest;
+import io.quarkiverse.langfuse.api.model.CreateDatasetItemRequest;
+import io.quarkiverse.langfuse.api.model.CreateDatasetRequest;
+import io.quarkiverse.langfuse.api.model.CreatePromptRequest;
+import io.quarkiverse.langfuse.api.model.CreateScoreConfigRequest;
+import io.quarkiverse.langfuse.api.model.CreateTextPromptRequest;
+import io.quarkiverse.langfuse.api.model.CreateTextPromptType;
+import io.quarkiverse.langfuse.api.model.DatasetItem;
+import io.quarkiverse.langfuse.api.model.PromptMeta;
+import io.quarkiverse.langfuse.api.model.ScoreConfigDataType;
+import io.quarkiverse.langfuse.api.model.UpdateAnnotationQueueItemRequest;
 import io.quarkiverse.langfuse.api.paging.PageSelection;
+import io.quarkiverse.langfuse.api.prompts.PromptsApi.APIPromptsCreateRequest;
 import io.quarkus.test.junit.QuarkusTest;
 import io.smallrye.mutiny.Uni;
 
@@ -451,10 +450,10 @@ class ExpandedOperationsTests {
         assertThat(await(this.asyncLangfuse.datasetItems().findById(present))).isNull();
     }
 
-    private com.langfuse.api.model.AnnotationQueueItem awaitQueueItem(String queue) {
+    private io.quarkiverse.langfuse.api.model.AnnotationQueueItem awaitQueueItem(String queue) {
         // The item references a trace, and OTel ingestion is eventually consistent, so creation is
         // retried rather than asserted read-after-write.
-        var created = new java.util.concurrent.atomic.AtomicReference<com.langfuse.api.model.AnnotationQueueItem>();
+        var created = new java.util.concurrent.atomic.AtomicReference<io.quarkiverse.langfuse.api.model.AnnotationQueueItem>();
 
         // Awaitility is qualified rather than statically imported: this class also carries the module's
         // await(Uni) helper, and the two names collide.

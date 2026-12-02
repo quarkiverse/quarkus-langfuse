@@ -5,14 +5,14 @@ import java.util.List;
 import java.util.UUID;
 import java.util.concurrent.CompletionStage;
 
-import com.langfuse.api.LangfuseApi;
-import com.langfuse.api.model.OpentelemetryExportTracesRequest;
-import com.langfuse.api.model.OtelAttribute;
-import com.langfuse.api.model.OtelAttributeValue;
-import com.langfuse.api.model.OtelResourceSpan;
-import com.langfuse.api.model.OtelScopeSpan;
-import com.langfuse.api.model.OtelSpan;
-import com.langfuse.api.opentelemetry.OpentelemetryApi;
+import io.quarkiverse.langfuse.api.LangfuseApi;
+import io.quarkiverse.langfuse.api.model.OpentelemetryExportTracesRequest;
+import io.quarkiverse.langfuse.api.model.OtelAttribute;
+import io.quarkiverse.langfuse.api.model.OtelAttributeValue;
+import io.quarkiverse.langfuse.api.model.OtelResourceSpan;
+import io.quarkiverse.langfuse.api.model.OtelScopeSpan;
+import io.quarkiverse.langfuse.api.model.OtelSpan;
+import io.quarkiverse.langfuse.api.opentelemetry.OpentelemetryApi;
 
 final class OtelTestHelper {
 

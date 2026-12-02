@@ -9,16 +9,15 @@ import jakarta.inject.Inject;
 import org.junit.jupiter.api.Disabled;
 import org.junit.jupiter.api.Test;
 
-import com.langfuse.api.LangfuseApi;
-import com.langfuse.api.model.DeleteMembershipRequest;
-import com.langfuse.api.model.MembershipRequest;
-import com.langfuse.api.model.MembershipRole;
-import com.langfuse.api.organizations.OrganizationsApi.APIOrganizationsDeleteOrganizationMembershipRequest;
-import com.langfuse.api.organizations.OrganizationsApi.APIOrganizationsDeleteProjectMembershipRequest;
-import com.langfuse.api.organizations.OrganizationsApi.APIOrganizationsGetProjectMembershipsRequest;
-import com.langfuse.api.organizations.OrganizationsApi.APIOrganizationsUpdateOrganizationMembershipRequest;
-import com.langfuse.api.organizations.OrganizationsApi.APIOrganizationsUpdateProjectMembershipRequest;
-
+import io.quarkiverse.langfuse.api.LangfuseApi;
+import io.quarkiverse.langfuse.api.model.DeleteMembershipRequest;
+import io.quarkiverse.langfuse.api.model.MembershipRequest;
+import io.quarkiverse.langfuse.api.model.MembershipRole;
+import io.quarkiverse.langfuse.api.organizations.OrganizationsApi.APIOrganizationsDeleteOrganizationMembershipRequest;
+import io.quarkiverse.langfuse.api.organizations.OrganizationsApi.APIOrganizationsDeleteProjectMembershipRequest;
+import io.quarkiverse.langfuse.api.organizations.OrganizationsApi.APIOrganizationsGetProjectMembershipsRequest;
+import io.quarkiverse.langfuse.api.organizations.OrganizationsApi.APIOrganizationsUpdateOrganizationMembershipRequest;
+import io.quarkiverse.langfuse.api.organizations.OrganizationsApi.APIOrganizationsUpdateProjectMembershipRequest;
 import io.quarkus.test.junit.QuarkusTest;
 
 @Disabled("Requires org-admin role")

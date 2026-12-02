@@ -3,17 +3,16 @@ package io.quarkiverse.langfuse.api;
 import java.util.Collection;
 import java.util.Optional;
 
-import com.langfuse.api.annotationQueues.AnnotationQueuesApi;
-import com.langfuse.api.annotationQueues.AnnotationQueuesApi.APIAnnotationQueuesCreateQueueItemRequest;
-import com.langfuse.api.annotationQueues.AnnotationQueuesApi.APIAnnotationQueuesDeleteQueueItemRequest;
-import com.langfuse.api.annotationQueues.AnnotationQueuesApi.APIAnnotationQueuesGetQueueItemRequest;
-import com.langfuse.api.annotationQueues.AnnotationQueuesApi.APIAnnotationQueuesListQueueItemsRequest;
-import com.langfuse.api.annotationQueues.AnnotationQueuesApi.APIAnnotationQueuesUpdateQueueItemRequest;
-import com.langfuse.api.model.AnnotationQueueItem;
-import com.langfuse.api.model.CreateAnnotationQueueItemRequest;
-import com.langfuse.api.model.UpdateAnnotationQueueItemRequest;
-
+import io.quarkiverse.langfuse.api.annotationQueues.AnnotationQueuesApi;
+import io.quarkiverse.langfuse.api.annotationQueues.AnnotationQueuesApi.APIAnnotationQueuesCreateQueueItemRequest;
+import io.quarkiverse.langfuse.api.annotationQueues.AnnotationQueuesApi.APIAnnotationQueuesDeleteQueueItemRequest;
+import io.quarkiverse.langfuse.api.annotationQueues.AnnotationQueuesApi.APIAnnotationQueuesGetQueueItemRequest;
+import io.quarkiverse.langfuse.api.annotationQueues.AnnotationQueuesApi.APIAnnotationQueuesListQueueItemsRequest;
+import io.quarkiverse.langfuse.api.annotationQueues.AnnotationQueuesApi.APIAnnotationQueuesUpdateQueueItemRequest;
 import io.quarkiverse.langfuse.api.deletion.DeletionResult;
+import io.quarkiverse.langfuse.api.model.AnnotationQueueItem;
+import io.quarkiverse.langfuse.api.model.CreateAnnotationQueueItemRequest;
+import io.quarkiverse.langfuse.api.model.UpdateAnnotationQueueItemRequest;
 import io.quarkiverse.langfuse.api.paging.Page;
 import io.quarkiverse.langfuse.api.paging.PagedResult;
 import io.quarkiverse.langfuse.client.LangfuseNotFoundException;

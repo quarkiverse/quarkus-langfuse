@@ -5,14 +5,13 @@ import java.util.Collection;
 import java.util.Collections;
 import java.util.Objects;
 
-import com.langfuse.api.model.CreateChatPromptRequest;
-import com.langfuse.api.model.CreatePromptRequest;
-import com.langfuse.api.model.CreateTextPromptRequest;
-import com.langfuse.api.model.Prompt;
-import com.langfuse.api.model.PromptMeta;
-
 import io.quarkiverse.langfuse.api.deletion.DeletionOutcome;
 import io.quarkiverse.langfuse.api.deletion.DeletionResult;
+import io.quarkiverse.langfuse.api.model.CreateChatPromptRequest;
+import io.quarkiverse.langfuse.api.model.CreatePromptRequest;
+import io.quarkiverse.langfuse.api.model.CreateTextPromptRequest;
+import io.quarkiverse.langfuse.api.model.Prompt;
+import io.quarkiverse.langfuse.api.model.PromptMeta;
 import io.quarkiverse.langfuse.util.ValidationUtils;
 import io.smallrye.mutiny.Uni;
 

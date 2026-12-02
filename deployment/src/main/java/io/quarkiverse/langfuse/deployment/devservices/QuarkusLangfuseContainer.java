@@ -6,10 +6,9 @@ import java.util.function.Function;
 
 import org.jboss.logging.Logger;
 
-import com.langfuse.testcontainers.LangfuseContainer;
-
 import io.quarkiverse.langfuse.config.LangfuseConfig;
 import io.quarkiverse.langfuse.deployment.devservices.config.LangfuseDevServicesConfig;
+import io.quarkiverse.langfuse.testcontainers.LangfuseContainer;
 import io.quarkus.deployment.builditem.Startable;
 
 public class QuarkusLangfuseContainer extends LangfuseContainer implements Startable {

@@ -12,19 +12,19 @@ import jakarta.ws.rs.Produces;
 import jakarta.ws.rs.QueryParam;
 import jakarta.ws.rs.core.MediaType;
 
-import com.langfuse.api.model.CreateScoreConfigRequest;
-import com.langfuse.api.model.ScoreConfig;
-import com.langfuse.api.model.ScoreConfigs;
-import com.langfuse.api.model.UpdateScoreConfigRequest;
-import com.langfuse.api.scoreConfigs.ScoreConfigsApi.APIScoreConfigsCreateRequest;
-import com.langfuse.api.scoreConfigs.ScoreConfigsApi.APIScoreConfigsGetByIdRequest;
-import com.langfuse.api.scoreConfigs.ScoreConfigsApi.APIScoreConfigsGetRequest;
-import com.langfuse.api.scoreConfigs.ScoreConfigsApi.APIScoreConfigsUpdateRequest;
+import io.quarkiverse.langfuse.api.model.CreateScoreConfigRequest;
+import io.quarkiverse.langfuse.api.model.ScoreConfig;
+import io.quarkiverse.langfuse.api.model.ScoreConfigs;
+import io.quarkiverse.langfuse.api.model.UpdateScoreConfigRequest;
+import io.quarkiverse.langfuse.api.scoreConfigs.ScoreConfigsApi.APIScoreConfigsCreateRequest;
+import io.quarkiverse.langfuse.api.scoreConfigs.ScoreConfigsApi.APIScoreConfigsGetByIdRequest;
+import io.quarkiverse.langfuse.api.scoreConfigs.ScoreConfigsApi.APIScoreConfigsGetRequest;
+import io.quarkiverse.langfuse.api.scoreConfigs.ScoreConfigsApi.APIScoreConfigsUpdateRequest;
 
 /**
  * Langfuse ScoreConfigs Async API
  */
-public interface QuarkusScoreConfigsAsyncApi extends com.langfuse.api.scoreConfigs.async.ScoreConfigsApi {
+public interface QuarkusScoreConfigsAsyncApi extends io.quarkiverse.langfuse.api.scoreConfigs.async.ScoreConfigsApi {
 
     /**
      * Create a score configuration (config).

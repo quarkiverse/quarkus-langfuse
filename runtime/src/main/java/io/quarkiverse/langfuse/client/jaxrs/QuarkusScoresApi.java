@@ -13,14 +13,14 @@ import jakarta.ws.rs.Produces;
 import jakarta.ws.rs.QueryParam;
 import jakarta.ws.rs.core.MediaType;
 
-import com.langfuse.api.model.CreateScoreRequest;
-import com.langfuse.api.model.CreateScoresResponse;
-import com.langfuse.api.model.GetScoresV3Response;
+import io.quarkiverse.langfuse.api.model.CreateScoreRequest;
+import io.quarkiverse.langfuse.api.model.CreateScoresResponse;
+import io.quarkiverse.langfuse.api.model.GetScoresV3Response;
 
 /**
  * Langfuse Scores API
  */
-public interface QuarkusScoresApi extends com.langfuse.api.scores.ScoresApi {
+public interface QuarkusScoresApi extends io.quarkiverse.langfuse.api.scores.ScoresApi {
 
     /**
      * Create scores asynchronously from a list of scores.

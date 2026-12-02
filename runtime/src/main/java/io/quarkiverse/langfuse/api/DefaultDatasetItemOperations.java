@@ -3,15 +3,14 @@ package io.quarkiverse.langfuse.api;
 import java.util.Collection;
 import java.util.Optional;
 
-import com.langfuse.api.datasetItems.DatasetItemsApi;
-import com.langfuse.api.datasetItems.DatasetItemsApi.APIDatasetItemsCreateRequest;
-import com.langfuse.api.datasetItems.DatasetItemsApi.APIDatasetItemsDeleteRequest;
-import com.langfuse.api.datasetItems.DatasetItemsApi.APIDatasetItemsGetRequest;
-import com.langfuse.api.datasetItems.DatasetItemsApi.APIDatasetItemsListRequest;
-import com.langfuse.api.model.CreateDatasetItemRequest;
-import com.langfuse.api.model.DatasetItem;
-
+import io.quarkiverse.langfuse.api.datasetItems.DatasetItemsApi;
+import io.quarkiverse.langfuse.api.datasetItems.DatasetItemsApi.APIDatasetItemsCreateRequest;
+import io.quarkiverse.langfuse.api.datasetItems.DatasetItemsApi.APIDatasetItemsDeleteRequest;
+import io.quarkiverse.langfuse.api.datasetItems.DatasetItemsApi.APIDatasetItemsGetRequest;
+import io.quarkiverse.langfuse.api.datasetItems.DatasetItemsApi.APIDatasetItemsListRequest;
 import io.quarkiverse.langfuse.api.deletion.DeletionResult;
+import io.quarkiverse.langfuse.api.model.CreateDatasetItemRequest;
+import io.quarkiverse.langfuse.api.model.DatasetItem;
 import io.quarkiverse.langfuse.api.paging.Page;
 import io.quarkiverse.langfuse.api.paging.PagedResult;
 import io.quarkiverse.langfuse.client.LangfuseNotFoundException;

@@ -4,7 +4,7 @@ import static org.assertj.core.api.Assertions.assertThat;
 
 import org.junit.jupiter.api.Test;
 
-import com.langfuse.api.model.CommentObjectType;
+import io.quarkiverse.langfuse.api.model.CommentObjectType;
 
 class CommentFilterTests {
 

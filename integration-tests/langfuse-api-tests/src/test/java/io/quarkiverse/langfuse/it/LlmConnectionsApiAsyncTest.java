@@ -11,13 +11,12 @@ import org.junit.jupiter.api.Order;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.TestMethodOrder;
 
-import com.langfuse.api.LangfuseApi;
-import com.langfuse.api.llmConnections.LlmConnectionsApi.APILlmConnectionsDeleteRequest;
-import com.langfuse.api.llmConnections.LlmConnectionsApi.APILlmConnectionsListRequest;
-import com.langfuse.api.llmConnections.LlmConnectionsApi.APILlmConnectionsUpsertRequest;
-import com.langfuse.api.model.LlmAdapter;
-import com.langfuse.api.model.UpsertLlmConnectionRequest;
-
+import io.quarkiverse.langfuse.api.LangfuseApi;
+import io.quarkiverse.langfuse.api.llmConnections.LlmConnectionsApi.APILlmConnectionsDeleteRequest;
+import io.quarkiverse.langfuse.api.llmConnections.LlmConnectionsApi.APILlmConnectionsListRequest;
+import io.quarkiverse.langfuse.api.llmConnections.LlmConnectionsApi.APILlmConnectionsUpsertRequest;
+import io.quarkiverse.langfuse.api.model.LlmAdapter;
+import io.quarkiverse.langfuse.api.model.UpsertLlmConnectionRequest;
 import io.quarkus.test.junit.QuarkusTest;
 
 @TestMethodOrder(MethodOrderer.OrderAnnotation.class)

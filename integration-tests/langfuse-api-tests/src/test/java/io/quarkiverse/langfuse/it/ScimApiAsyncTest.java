@@ -13,13 +13,12 @@ import org.junit.jupiter.api.Order;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.TestMethodOrder;
 
-import com.langfuse.api.LangfuseApi;
-import com.langfuse.api.model.ScimCreateUserRequest;
-import com.langfuse.api.scim.ScimApi.APIScimCreateUserRequest;
-import com.langfuse.api.scim.ScimApi.APIScimDeleteUserRequest;
-import com.langfuse.api.scim.ScimApi.APIScimGetUserRequest;
-import com.langfuse.api.scim.ScimApi.APIScimListUsersRequest;
-
+import io.quarkiverse.langfuse.api.LangfuseApi;
+import io.quarkiverse.langfuse.api.model.ScimCreateUserRequest;
+import io.quarkiverse.langfuse.api.scim.ScimApi.APIScimCreateUserRequest;
+import io.quarkiverse.langfuse.api.scim.ScimApi.APIScimDeleteUserRequest;
+import io.quarkiverse.langfuse.api.scim.ScimApi.APIScimGetUserRequest;
+import io.quarkiverse.langfuse.api.scim.ScimApi.APIScimListUsersRequest;
 import io.quarkus.test.junit.QuarkusTest;
 
 @Disabled("Requires org-admin role")

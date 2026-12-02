@@ -5,12 +5,11 @@ import java.util.Collection;
 import java.util.Collections;
 import java.util.Optional;
 
-import com.langfuse.api.model.AnnotationQueueItem;
-import com.langfuse.api.model.CreateAnnotationQueueItemRequest;
-import com.langfuse.api.model.UpdateAnnotationQueueItemRequest;
-
 import io.quarkiverse.langfuse.api.deletion.DeletionOutcome;
 import io.quarkiverse.langfuse.api.deletion.DeletionResult;
+import io.quarkiverse.langfuse.api.model.AnnotationQueueItem;
+import io.quarkiverse.langfuse.api.model.CreateAnnotationQueueItemRequest;
+import io.quarkiverse.langfuse.api.model.UpdateAnnotationQueueItemRequest;
 import io.quarkiverse.langfuse.api.paging.Page;
 import io.quarkiverse.langfuse.api.paging.PageSelection;
 
@@ -46,7 +45,7 @@ public sealed interface AnnotationQueueItemOperations extends PagedOperations<An
      * @param itemId the queue item id to look for, must not be {@code null} or blank
      * @return the matching item, or empty if this queue has no item with that id
      * @throws IllegalArgumentException if {@code itemId} is {@code null} or blank
-     * @throws com.langfuse.api.LangfuseApiException if the request fails for any reason other than the
+     * @throws io.quarkiverse.langfuse.api.LangfuseApiException if the request fails for any reason other than the
      *         item not existing
      */
     Optional<AnnotationQueueItem> findById(String itemId);
@@ -73,7 +72,7 @@ public sealed interface AnnotationQueueItemOperations extends PagedOperations<An
      * @return the updated item
      * @throws IllegalArgumentException if {@code itemId} is {@code null} or blank, or if
      *         {@code request} is {@code null}
-     * @throws com.langfuse.api.LangfuseApiException if the request fails, including because this queue
+     * @throws io.quarkiverse.langfuse.api.LangfuseApiException if the request fails, including because this queue
      *         has no item with that id
      */
     AnnotationQueueItem update(String itemId, UpdateAnnotationQueueItemRequest request);

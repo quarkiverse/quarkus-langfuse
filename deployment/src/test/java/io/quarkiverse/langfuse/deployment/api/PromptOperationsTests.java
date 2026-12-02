@@ -15,15 +15,14 @@ import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.RegisterExtension;
 
-import com.langfuse.api.model.ChatMessage;
-import com.langfuse.api.model.ChatMessageWithPlaceholders;
-import com.langfuse.api.model.CreateTextPromptRequest;
-import com.langfuse.api.model.CreateTextPromptType;
-import com.langfuse.api.model.PlaceholderMessage;
-import com.langfuse.api.model.Prompt;
-import com.langfuse.api.model.PromptMeta;
-
 import io.quarkiverse.langfuse.api.LangfuseOperations;
+import io.quarkiverse.langfuse.api.model.ChatMessage;
+import io.quarkiverse.langfuse.api.model.ChatMessageWithPlaceholders;
+import io.quarkiverse.langfuse.api.model.CreateTextPromptRequest;
+import io.quarkiverse.langfuse.api.model.CreateTextPromptType;
+import io.quarkiverse.langfuse.api.model.PlaceholderMessage;
+import io.quarkiverse.langfuse.api.model.Prompt;
+import io.quarkiverse.langfuse.api.model.PromptMeta;
 import io.quarkiverse.langfuse.api.paging.Page;
 import io.quarkiverse.langfuse.api.paging.PageSelection;
 import io.quarkiverse.langfuse.api.paging.PagedResult;

@@ -16,9 +16,8 @@ import org.junit.jupiter.api.Test;
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.ValueSource;
 
-import com.langfuse.api.LangfuseApiException;
-import com.langfuse.api.LangfuseErrorBody;
-
+import io.quarkiverse.langfuse.api.LangfuseApiException;
+import io.quarkiverse.langfuse.api.LangfuseErrorBody;
 import io.quarkiverse.langfuse.client.LangfuseAuthenticationException;
 import io.quarkiverse.langfuse.client.LangfuseAuthorizationException;
 import io.quarkiverse.langfuse.client.LangfuseNotFoundException;

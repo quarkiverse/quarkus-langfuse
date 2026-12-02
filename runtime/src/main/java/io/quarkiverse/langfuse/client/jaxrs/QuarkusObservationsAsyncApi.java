@@ -10,14 +10,14 @@ import jakarta.ws.rs.Produces;
 import jakarta.ws.rs.QueryParam;
 import jakarta.ws.rs.core.MediaType;
 
-import com.langfuse.api.model.ObservationLevel;
-import com.langfuse.api.model.ObservationsV2Response;
-import com.langfuse.api.observations.ObservationsApi.APIObservationsGetManyRequest;
+import io.quarkiverse.langfuse.api.model.ObservationLevel;
+import io.quarkiverse.langfuse.api.model.ObservationsV2Response;
+import io.quarkiverse.langfuse.api.observations.ObservationsApi.APIObservationsGetManyRequest;
 
 /**
  * Langfuse Observations Async API
  */
-public interface QuarkusObservationsAsyncApi extends com.langfuse.api.observations.async.ObservationsApi {
+public interface QuarkusObservationsAsyncApi extends io.quarkiverse.langfuse.api.observations.async.ObservationsApi {
 
     /**
      * Get a list of observations with cursor-based pagination and flexible field selection.

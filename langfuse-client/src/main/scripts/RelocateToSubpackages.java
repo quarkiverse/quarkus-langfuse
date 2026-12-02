@@ -4,7 +4,7 @@
 // Relocates generated Java API files to match their declared package.
 //
 // The openapi-generator places all API files in a flat directory based on apiPackage,
-// but our custom templates declare tag-based sub-packages (e.g., com.langfuse.api.health).
+// but our custom templates declare tag-based sub-packages (e.g., io.quarkiverse.langfuse.api.health).
 // This script reads each file's package declaration and moves it to the correct directory.
 //
 // Usage: RelocateToSubpackages <dir1> [dir2] ... [-- <glob-pattern>]

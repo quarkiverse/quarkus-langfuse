@@ -14,14 +14,13 @@ import org.junit.jupiter.api.Order;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.TestMethodOrder;
 
-import com.langfuse.api.LangfuseApi;
-import com.langfuse.api.datasetItems.DatasetItemsApi.APIDatasetItemsCreateRequest;
-import com.langfuse.api.datasets.DatasetsApi.APIDatasetsCreateRequest;
-import com.langfuse.api.experiments.ExperimentsApi.APIExperimentsListItemsRequest;
-import com.langfuse.api.experiments.ExperimentsApi.APIExperimentsListRequest;
-import com.langfuse.api.model.CreateDatasetItemRequest;
-import com.langfuse.api.model.CreateDatasetRequest;
-
+import io.quarkiverse.langfuse.api.LangfuseApi;
+import io.quarkiverse.langfuse.api.datasetItems.DatasetItemsApi.APIDatasetItemsCreateRequest;
+import io.quarkiverse.langfuse.api.datasets.DatasetsApi.APIDatasetsCreateRequest;
+import io.quarkiverse.langfuse.api.experiments.ExperimentsApi.APIExperimentsListItemsRequest;
+import io.quarkiverse.langfuse.api.experiments.ExperimentsApi.APIExperimentsListRequest;
+import io.quarkiverse.langfuse.api.model.CreateDatasetItemRequest;
+import io.quarkiverse.langfuse.api.model.CreateDatasetRequest;
 import io.quarkus.test.junit.QuarkusTest;
 
 @TestMethodOrder(MethodOrderer.OrderAnnotation.class)

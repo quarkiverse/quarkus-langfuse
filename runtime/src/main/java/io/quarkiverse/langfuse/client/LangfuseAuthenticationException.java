@@ -1,7 +1,7 @@
 package io.quarkiverse.langfuse.client;
 
-import com.langfuse.api.LangfuseApiException;
-import com.langfuse.api.LangfuseErrorBody;
+import io.quarkiverse.langfuse.api.LangfuseApiException;
+import io.quarkiverse.langfuse.api.LangfuseErrorBody;
 
 /**
  * Thrown when Langfuse rejects the request credentials, corresponding to HTTP {@code 401}.

@@ -9,10 +9,9 @@ import jakarta.inject.Inject;
 
 import org.junit.jupiter.api.Test;
 
-import com.langfuse.api.LangfuseApi;
-import com.langfuse.api.evaluationRules.EvaluationRulesApi.APIEvaluationRulesGetRequest;
-import com.langfuse.api.evaluationRules.EvaluationRulesApi.APIEvaluationRulesListRequest;
-
+import io.quarkiverse.langfuse.api.LangfuseApi;
+import io.quarkiverse.langfuse.api.evaluationRules.EvaluationRulesApi.APIEvaluationRulesGetRequest;
+import io.quarkiverse.langfuse.api.evaluationRules.EvaluationRulesApi.APIEvaluationRulesListRequest;
 import io.quarkus.test.junit.QuarkusTest;
 
 /**

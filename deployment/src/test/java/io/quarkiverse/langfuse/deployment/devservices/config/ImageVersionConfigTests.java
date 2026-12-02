@@ -7,8 +7,7 @@ import java.util.Map;
 
 import org.junit.jupiter.api.Test;
 
-import com.langfuse.testcontainers.config.LangfuseConfig;
-
+import io.quarkiverse.langfuse.testcontainers.config.LangfuseConfig;
 import io.quarkus.runtime.configuration.DurationConverter;
 import io.smallrye.config.PropertiesConfigSource;
 import io.smallrye.config.SmallRyeConfigBuilder;

@@ -1,7 +1,6 @@
 package io.quarkiverse.langfuse.deployment.devservices.config;
 
-import com.langfuse.testcontainers.config.LangfuseContainerConfig;
-
+import io.quarkiverse.langfuse.testcontainers.config.LangfuseContainerConfig;
 import io.quarkus.runtime.annotations.ConfigGroup;
 import io.smallrye.config.WithDefault;
 
@@ -77,7 +76,7 @@ public interface LangfuseDevServicesConfig {
 
     /**
      * Converts this Quarkus configuration into a {@link LangfuseContainerConfig}
-     * for the upstream testcontainers library.
+     * for the Langfuse Dev Services container.
      *
      * @return a new {@link LangfuseContainerConfig} built from the current configuration
      */

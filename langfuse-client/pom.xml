@@ -92,7 +92,7 @@
 							<inputSpec>${project.basedir}/src/main/openapi/langfuse.yml</inputSpec>
 							<skipValidateSpec>true</skipValidateSpec>
 							<generatorName>java</generatorName>
-							<modelPackage>com.langfuse.api.model</modelPackage>
+							<modelPackage>io.quarkiverse.langfuse.api.model</modelPackage>
 							<templateResourcePath>${project.basedir}/src/main/templates</templateResourcePath>
 							<output>${project.build.directory}/generated-sources/openapi-models</output>
 							<cleanupOutput>true</cleanupOutput>
@@ -162,8 +162,8 @@
 								<useJspecify>true</useJspecify>
 								<useSingleRequestParameter>true</useSingleRequestParameter>
 							</configOptions>
-							<apiPackage>com.langfuse.api</apiPackage>
-							<modelPackage>com.langfuse.api.model</modelPackage>
+							<apiPackage>io.quarkiverse.langfuse.api</apiPackage>
+							<modelPackage>io.quarkiverse.langfuse.api.model</modelPackage>
 						</configuration>
 					</execution>
 					<execution>
@@ -197,8 +197,8 @@
 								<asyncNative>true</asyncNative>
 								<useSingleRequestParameter>true</useSingleRequestParameter>
 							</configOptions>
-							<apiPackage>com.langfuse.api</apiPackage>
-							<modelPackage>com.langfuse.api.model</modelPackage>
+							<apiPackage>io.quarkiverse.langfuse.api</apiPackage>
+							<modelPackage>io.quarkiverse.langfuse.api.model</modelPackage>
 						</configuration>
 					</execution>
 				</executions>

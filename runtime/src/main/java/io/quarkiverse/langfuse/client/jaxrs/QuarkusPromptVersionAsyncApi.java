@@ -9,14 +9,14 @@ import jakarta.ws.rs.PathParam;
 import jakarta.ws.rs.Produces;
 import jakarta.ws.rs.core.MediaType;
 
-import com.langfuse.api.model.Prompt;
-import com.langfuse.api.model.PromptVersionUpdateRequest;
-import com.langfuse.api.promptVersion.PromptVersionApi.APIPromptVersionUpdateRequest;
+import io.quarkiverse.langfuse.api.model.Prompt;
+import io.quarkiverse.langfuse.api.model.PromptVersionUpdateRequest;
+import io.quarkiverse.langfuse.api.promptVersion.PromptVersionApi.APIPromptVersionUpdateRequest;
 
 /**
  * Langfuse PromptVersion Async API
  */
-public interface QuarkusPromptVersionAsyncApi extends com.langfuse.api.promptVersion.async.PromptVersionApi {
+public interface QuarkusPromptVersionAsyncApi extends io.quarkiverse.langfuse.api.promptVersion.async.PromptVersionApi {
 
     /**
      * Update labels for a specific prompt version

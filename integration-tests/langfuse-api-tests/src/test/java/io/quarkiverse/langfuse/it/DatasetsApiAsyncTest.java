@@ -12,11 +12,10 @@ import org.junit.jupiter.api.Order;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.TestMethodOrder;
 
-import com.langfuse.api.LangfuseApi;
-import com.langfuse.api.datasets.DatasetsApi;
-import com.langfuse.api.model.CreateDatasetRequest;
-import com.langfuse.api.model.Dataset;
-
+import io.quarkiverse.langfuse.api.LangfuseApi;
+import io.quarkiverse.langfuse.api.datasets.DatasetsApi;
+import io.quarkiverse.langfuse.api.model.CreateDatasetRequest;
+import io.quarkiverse.langfuse.api.model.Dataset;
 import io.quarkus.test.junit.QuarkusTest;
 
 @TestMethodOrder(MethodOrderer.OrderAnnotation.class)

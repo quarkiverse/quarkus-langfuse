@@ -11,13 +11,12 @@ import org.junit.jupiter.api.Order;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.TestMethodOrder;
 
-import com.langfuse.api.LangfuseApi;
-import com.langfuse.api.model.CreateModelRequest;
-import com.langfuse.api.model.Model;
-import com.langfuse.api.model.ModelTokenizerId;
-import com.langfuse.api.model.ModelUsageUnit;
-import com.langfuse.api.models.ModelsApi;
-
+import io.quarkiverse.langfuse.api.LangfuseApi;
+import io.quarkiverse.langfuse.api.model.CreateModelRequest;
+import io.quarkiverse.langfuse.api.model.Model;
+import io.quarkiverse.langfuse.api.model.ModelTokenizerId;
+import io.quarkiverse.langfuse.api.model.ModelUsageUnit;
+import io.quarkiverse.langfuse.api.models.ModelsApi;
 import io.quarkus.test.junit.QuarkusTest;
 
 /**

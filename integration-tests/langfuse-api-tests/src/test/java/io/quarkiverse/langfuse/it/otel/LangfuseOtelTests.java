@@ -16,11 +16,10 @@ import jakarta.ws.rs.core.Response.Status;
 
 import org.junit.jupiter.api.Test;
 
-import com.langfuse.api.LangfuseApi;
-import com.langfuse.api.model.ObservationV2;
-import com.langfuse.api.model.ObservationsV2Response;
-import com.langfuse.api.observations.ObservationsApi.APIObservationsGetManyRequest;
-
+import io.quarkiverse.langfuse.api.LangfuseApi;
+import io.quarkiverse.langfuse.api.model.ObservationV2;
+import io.quarkiverse.langfuse.api.model.ObservationsV2Response;
+import io.quarkiverse.langfuse.api.observations.ObservationsApi.APIObservationsGetManyRequest;
 import io.quarkiverse.langfuse.rest.ChatResource;
 import io.quarkus.test.common.http.TestHTTPEndpoint;
 import io.quarkus.test.common.http.TestHTTPResource;

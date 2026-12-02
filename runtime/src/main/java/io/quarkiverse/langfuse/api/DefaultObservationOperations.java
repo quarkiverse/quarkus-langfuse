@@ -1,12 +1,11 @@
 package io.quarkiverse.langfuse.api;
 
-import com.langfuse.api.model.ObservationV2;
-import com.langfuse.api.model.ObservationsV2Meta;
-import com.langfuse.api.observations.ObservationsApi;
-import com.langfuse.api.observations.ObservationsApi.APIObservationsGetManyRequest;
-
 import io.quarkiverse.langfuse.api.cursor.Cursor;
 import io.quarkiverse.langfuse.api.cursor.CursorResult;
+import io.quarkiverse.langfuse.api.model.ObservationV2;
+import io.quarkiverse.langfuse.api.model.ObservationsV2Meta;
+import io.quarkiverse.langfuse.api.observations.ObservationsApi;
+import io.quarkiverse.langfuse.api.observations.ObservationsApi.APIObservationsGetManyRequest;
 import io.quarkiverse.langfuse.config.LangfuseConfig;
 import io.quarkiverse.langfuse.util.ValidationUtils;
 

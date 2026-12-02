@@ -5,13 +5,12 @@ import java.util.Optional;
 import java.util.Set;
 import java.util.stream.Collectors;
 
-import com.langfuse.api.experiments.ExperimentsApi;
-import com.langfuse.api.experiments.ExperimentsApi.APIExperimentsListRequest;
-import com.langfuse.api.model.Experiment;
-import com.langfuse.api.model.ExperimentsResponseMeta;
-
 import io.quarkiverse.langfuse.api.cursor.Cursor;
 import io.quarkiverse.langfuse.api.cursor.CursorResult;
+import io.quarkiverse.langfuse.api.experiments.ExperimentsApi;
+import io.quarkiverse.langfuse.api.experiments.ExperimentsApi.APIExperimentsListRequest;
+import io.quarkiverse.langfuse.api.model.Experiment;
+import io.quarkiverse.langfuse.api.model.ExperimentsResponseMeta;
 import io.quarkiverse.langfuse.config.LangfuseConfig;
 import io.quarkiverse.langfuse.util.ValidationUtils;
 

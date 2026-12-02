@@ -4,12 +4,11 @@ import java.util.Arrays;
 import java.util.Collection;
 import java.util.Collections;
 
-import com.langfuse.api.model.CreateScoreRequest;
-import com.langfuse.api.model.CreateScoresResponse;
-import com.langfuse.api.model.ScoreV3;
-
 import io.quarkiverse.langfuse.api.deletion.DeletionOutcome;
 import io.quarkiverse.langfuse.api.deletion.DeletionResult;
+import io.quarkiverse.langfuse.api.model.CreateScoreRequest;
+import io.quarkiverse.langfuse.api.model.CreateScoresResponse;
+import io.quarkiverse.langfuse.api.model.ScoreV3;
 import io.smallrye.mutiny.Uni;
 
 /**

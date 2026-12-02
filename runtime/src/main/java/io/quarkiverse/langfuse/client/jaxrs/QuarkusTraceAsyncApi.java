@@ -9,15 +9,15 @@ import jakarta.ws.rs.PathParam;
 import jakarta.ws.rs.Produces;
 import jakarta.ws.rs.core.MediaType;
 
-import com.langfuse.api.model.DeleteTraceResponse;
-import com.langfuse.api.model.TraceDeleteMultipleRequest;
-import com.langfuse.api.trace.TraceApi.APITraceDeleteMultipleRequest;
-import com.langfuse.api.trace.TraceApi.APITraceDeleteRequest;
+import io.quarkiverse.langfuse.api.model.DeleteTraceResponse;
+import io.quarkiverse.langfuse.api.model.TraceDeleteMultipleRequest;
+import io.quarkiverse.langfuse.api.trace.TraceApi.APITraceDeleteMultipleRequest;
+import io.quarkiverse.langfuse.api.trace.TraceApi.APITraceDeleteRequest;
 
 /**
  * Langfuse Trace Async API
  */
-public interface QuarkusTraceAsyncApi extends com.langfuse.api.trace.async.TraceApi {
+public interface QuarkusTraceAsyncApi extends io.quarkiverse.langfuse.api.trace.async.TraceApi {
 
     /**
      * Delete a specific trace

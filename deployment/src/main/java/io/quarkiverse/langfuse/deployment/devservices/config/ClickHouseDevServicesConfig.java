@@ -2,8 +2,7 @@ package io.quarkiverse.langfuse.deployment.devservices.config;
 
 import java.util.Map;
 
-import com.langfuse.testcontainers.config.ClickHouseConfig;
-
+import io.quarkiverse.langfuse.testcontainers.config.ClickHouseConfig;
 import io.quarkus.runtime.annotations.ConfigGroup;
 import io.smallrye.config.WithDefault;
 

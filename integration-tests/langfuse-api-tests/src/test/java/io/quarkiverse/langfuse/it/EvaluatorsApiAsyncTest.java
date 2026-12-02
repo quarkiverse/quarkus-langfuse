@@ -9,13 +9,12 @@ import jakarta.inject.Inject;
 
 import org.junit.jupiter.api.Test;
 
-import com.langfuse.api.LangfuseApi;
-import com.langfuse.api.evaluators.EvaluatorsApi.APIEvaluatorsCreateRequest;
-import com.langfuse.api.evaluators.EvaluatorsApi.APIEvaluatorsListRequest;
-import com.langfuse.api.model.CodeEvaluatorSourceCodeLanguage;
-import com.langfuse.api.model.CreateCodeEvaluatorRequest1;
-import com.langfuse.api.model.CreateEvaluatorRequest;
-
+import io.quarkiverse.langfuse.api.LangfuseApi;
+import io.quarkiverse.langfuse.api.evaluators.EvaluatorsApi.APIEvaluatorsCreateRequest;
+import io.quarkiverse.langfuse.api.evaluators.EvaluatorsApi.APIEvaluatorsListRequest;
+import io.quarkiverse.langfuse.api.model.CodeEvaluatorSourceCodeLanguage;
+import io.quarkiverse.langfuse.api.model.CreateCodeEvaluatorRequest1;
+import io.quarkiverse.langfuse.api.model.CreateEvaluatorRequest;
 import io.quarkus.test.junit.QuarkusTest;
 
 /**
