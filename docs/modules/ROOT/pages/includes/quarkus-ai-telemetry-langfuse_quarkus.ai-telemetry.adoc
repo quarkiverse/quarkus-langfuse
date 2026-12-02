@@ -1,0 +1,1500 @@
+[.configuration-legend]
+icon:lock[title=Fixed at build time] Configuration property fixed at build time - All other configuration properties are overridable at runtime
+[.configuration-reference.searchable, cols="80,.^10,.^10"]
+|===
+
+h|[.header-title]##Configuration property##
+h|Type
+h|Default
+
+a|icon:lock[title=Fixed at build time] [[quarkus-ai-telemetry-langfuse_quarkus-ai-telemetry-langfuse-devservices-enabled]] [.property-path]##link:#quarkus-ai-telemetry-langfuse_quarkus-ai-telemetry-langfuse-devservices-enabled[`+++quarkus.ai-telemetry.langfuse.devservices.enabled+++`]##
+ifdef::add-copy-button-to-config-props[]
+config_property_copy_button:+++quarkus.ai-telemetry.langfuse.devservices.enabled+++[]
+endif::add-copy-button-to-config-props[]
+
+
+[.description]
+--
+If DevServices has been explicitly enabled or disabled. DevServices are generally enabled by default, unless there is an existing configuration present.
+
+When DevServices is enabled, Quarkus will attempt to automatically configure and start a Langfuse server when running in Dev or Test mode.
+
+
+ifdef::add-copy-button-to-env-var[]
+Environment variable: env_var_with_copy_button:+++QUARKUS_AI_TELEMETRY_LANGFUSE_DEVSERVICES_ENABLED+++[]
+endif::add-copy-button-to-env-var[]
+ifndef::add-copy-button-to-env-var[]
+Environment variable: `+++QUARKUS_AI_TELEMETRY_LANGFUSE_DEVSERVICES_ENABLED+++`
+endif::add-copy-button-to-env-var[]
+--
+|boolean
+|`+++true+++`
+
+a|icon:lock[title=Fixed at build time] [[quarkus-ai-telemetry-langfuse_quarkus-ai-telemetry-langfuse-devservices-shared]] [.property-path]##link:#quarkus-ai-telemetry-langfuse_quarkus-ai-telemetry-langfuse-devservices-shared[`+++quarkus.ai-telemetry.langfuse.devservices.shared+++`]##
+ifdef::add-copy-button-to-config-props[]
+config_property_copy_button:+++quarkus.ai-telemetry.langfuse.devservices.shared+++[]
+endif::add-copy-button-to-config-props[]
+
+
+[.description]
+--
+Indicates if the Langfuse server managed by Quarkus Dev Services is shared. When shared, Quarkus looks for running containers using label-based service discovery. If a matching container is found, it is used, and so a second one is not started. Otherwise, Dev Services for Langfuse starts a new container.
+
+The discovery uses the `quarkus-dev-service-langfuse` label. The value is configured using the `service-name` property.
+
+Container sharing is only used in dev mode.
+
+
+ifdef::add-copy-button-to-env-var[]
+Environment variable: env_var_with_copy_button:+++QUARKUS_AI_TELEMETRY_LANGFUSE_DEVSERVICES_SHARED+++[]
+endif::add-copy-button-to-env-var[]
+ifndef::add-copy-button-to-env-var[]
+Environment variable: `+++QUARKUS_AI_TELEMETRY_LANGFUSE_DEVSERVICES_SHARED+++`
+endif::add-copy-button-to-env-var[]
+--
+|boolean
+|`+++true+++`
+
+a|icon:lock[title=Fixed at build time] [[quarkus-ai-telemetry-langfuse_quarkus-ai-telemetry-langfuse-devservices-service-name]] [.property-path]##link:#quarkus-ai-telemetry-langfuse_quarkus-ai-telemetry-langfuse-devservices-service-name[`+++quarkus.ai-telemetry.langfuse.devservices.service-name+++`]##
+ifdef::add-copy-button-to-config-props[]
+config_property_copy_button:+++quarkus.ai-telemetry.langfuse.devservices.service-name+++[]
+endif::add-copy-button-to-config-props[]
+
+
+[.description]
+--
+The value of the `quarkus-dev-service-langfuse` label attached to the started container. This property is used when `shared` is set to `true`. In this case, before starting a container, Dev Services for Langfuse looks for a container with the `quarkus-dev-service-langfuse` label set to the configured value. If found, it will use this container instead of starting a new one. Otherwise, it starts a new container with the `quarkus-dev-service-langfuse` label set to the specified value.
+
+This property is used when you need multiple shared Langfuse servers.
+
+
+ifdef::add-copy-button-to-env-var[]
+Environment variable: env_var_with_copy_button:+++QUARKUS_AI_TELEMETRY_LANGFUSE_DEVSERVICES_SERVICE_NAME+++[]
+endif::add-copy-button-to-env-var[]
+ifndef::add-copy-button-to-env-var[]
+Environment variable: `+++QUARKUS_AI_TELEMETRY_LANGFUSE_DEVSERVICES_SERVICE_NAME+++`
+endif::add-copy-button-to-env-var[]
+--
+|string
+|`+++langfuse+++`
+
+a|icon:lock[title=Fixed at build time] [[quarkus-ai-telemetry-langfuse_quarkus-ai-telemetry-langfuse-devservices-langfuse-image-version]] [.property-path]##link:#quarkus-ai-telemetry-langfuse_quarkus-ai-telemetry-langfuse-devservices-langfuse-image-version[`+++quarkus.ai-telemetry.langfuse.devservices.langfuse.image-version+++`]##
+ifdef::add-copy-button-to-config-props[]
+config_property_copy_button:+++quarkus.ai-telemetry.langfuse.devservices.langfuse.image-version+++[]
+endif::add-copy-button-to-config-props[]
+
+
+[.description]
+--
+The Langfuse release to run, shared by the Langfuse web server and the Langfuse worker.
+
+Both containers must run the same release, so this is the only property needed to move them. It is used by the default value of `image-name` here and of `quarkus.ai-telemetry.langfuse.devservices.worker.image-name`. Setting either `image-name` explicitly takes precedence over this property for that container.
+
+The default is the release whose OpenAPI specification the client was generated from.
+
+
+ifdef::add-copy-button-to-env-var[]
+Environment variable: env_var_with_copy_button:+++QUARKUS_AI_TELEMETRY_LANGFUSE_DEVSERVICES_LANGFUSE_IMAGE_VERSION+++[]
+endif::add-copy-button-to-env-var[]
+ifndef::add-copy-button-to-env-var[]
+Environment variable: `+++QUARKUS_AI_TELEMETRY_LANGFUSE_DEVSERVICES_LANGFUSE_IMAGE_VERSION+++`
+endif::add-copy-button-to-env-var[]
+--
+|string
+|`+++4.90.0+++`
+
+a|icon:lock[title=Fixed at build time] [[quarkus-ai-telemetry-langfuse_quarkus-ai-telemetry-langfuse-devservices-langfuse-image-name]] [.property-path]##link:#quarkus-ai-telemetry-langfuse_quarkus-ai-telemetry-langfuse-devservices-langfuse-image-name[`+++quarkus.ai-telemetry.langfuse.devservices.langfuse.image-name+++`]##
+ifdef::add-copy-button-to-config-props[]
+config_property_copy_button:+++quarkus.ai-telemetry.langfuse.devservices.langfuse.image-name+++[]
+endif::add-copy-button-to-config-props[]
+
+
+[.description]
+--
+The container image name to use for the Langfuse web server.
+
+Defaults to the official image at the release set by `image-version`.
+
+
+ifdef::add-copy-button-to-env-var[]
+Environment variable: env_var_with_copy_button:+++QUARKUS_AI_TELEMETRY_LANGFUSE_DEVSERVICES_LANGFUSE_IMAGE_NAME+++[]
+endif::add-copy-button-to-env-var[]
+ifndef::add-copy-button-to-env-var[]
+Environment variable: `+++QUARKUS_AI_TELEMETRY_LANGFUSE_DEVSERVICES_LANGFUSE_IMAGE_NAME+++`
+endif::add-copy-button-to-env-var[]
+--
+|string
+|`+++docker.io/langfuse/langfuse:${quarkus.ai-telemetry.langfuse.devservices.langfuse.image-version}+++`
+
+a|icon:lock[title=Fixed at build time] [[quarkus-ai-telemetry-langfuse_quarkus-ai-telemetry-langfuse-devservices-langfuse-port]] [.property-path]##link:#quarkus-ai-telemetry-langfuse_quarkus-ai-telemetry-langfuse-devservices-langfuse-port[`+++quarkus.ai-telemetry.langfuse.devservices.langfuse.port+++`]##
+ifdef::add-copy-button-to-config-props[]
+config_property_copy_button:+++quarkus.ai-telemetry.langfuse.devservices.langfuse.port+++[]
+endif::add-copy-button-to-config-props[]
+
+
+[.description]
+--
+The port the Langfuse web server listens on inside the container.
+
+
+ifdef::add-copy-button-to-env-var[]
+Environment variable: env_var_with_copy_button:+++QUARKUS_AI_TELEMETRY_LANGFUSE_DEVSERVICES_LANGFUSE_PORT+++[]
+endif::add-copy-button-to-env-var[]
+ifndef::add-copy-button-to-env-var[]
+Environment variable: `+++QUARKUS_AI_TELEMETRY_LANGFUSE_DEVSERVICES_LANGFUSE_PORT+++`
+endif::add-copy-button-to-env-var[]
+--
+|int
+|`+++3000+++`
+
+a|icon:lock[title=Fixed at build time] [[quarkus-ai-telemetry-langfuse_quarkus-ai-telemetry-langfuse-devservices-langfuse-public-key]] [.property-path]##link:#quarkus-ai-telemetry-langfuse_quarkus-ai-telemetry-langfuse-devservices-langfuse-public-key[`+++quarkus.ai-telemetry.langfuse.devservices.langfuse.public-key+++`]##
+ifdef::add-copy-button-to-config-props[]
+config_property_copy_button:+++quarkus.ai-telemetry.langfuse.devservices.langfuse.public-key+++[]
+endif::add-copy-button-to-config-props[]
+
+
+[.description]
+--
+The publicKey used for authentication with the Langfuse API.
+
+This maps to the Langfuse project public key used to initialize the dev instance.
+
+
+ifdef::add-copy-button-to-env-var[]
+Environment variable: env_var_with_copy_button:+++QUARKUS_AI_TELEMETRY_LANGFUSE_DEVSERVICES_LANGFUSE_PUBLIC_KEY+++[]
+endif::add-copy-button-to-env-var[]
+ifndef::add-copy-button-to-env-var[]
+Environment variable: `+++QUARKUS_AI_TELEMETRY_LANGFUSE_DEVSERVICES_LANGFUSE_PUBLIC_KEY+++`
+endif::add-copy-button-to-env-var[]
+--
+|string
+|`+++quarkus+++`
+
+a|icon:lock[title=Fixed at build time] [[quarkus-ai-telemetry-langfuse_quarkus-ai-telemetry-langfuse-devservices-langfuse-secret-key]] [.property-path]##link:#quarkus-ai-telemetry-langfuse_quarkus-ai-telemetry-langfuse-devservices-langfuse-secret-key[`+++quarkus.ai-telemetry.langfuse.devservices.langfuse.secret-key+++`]##
+ifdef::add-copy-button-to-config-props[]
+config_property_copy_button:+++quarkus.ai-telemetry.langfuse.devservices.langfuse.secret-key+++[]
+endif::add-copy-button-to-config-props[]
+
+
+[.description]
+--
+The secretKey used for authentication with the Langfuse API.
+
+This maps to the Langfuse project secret key used to initialize the dev instance.
+
+
+ifdef::add-copy-button-to-env-var[]
+Environment variable: env_var_with_copy_button:+++QUARKUS_AI_TELEMETRY_LANGFUSE_DEVSERVICES_LANGFUSE_SECRET_KEY+++[]
+endif::add-copy-button-to-env-var[]
+ifndef::add-copy-button-to-env-var[]
+Environment variable: `+++QUARKUS_AI_TELEMETRY_LANGFUSE_DEVSERVICES_LANGFUSE_SECRET_KEY+++`
+endif::add-copy-button-to-env-var[]
+--
+|string
+|`+++quarkuslangfuse+++`
+
+a|icon:lock[title=Fixed at build time] [[quarkus-ai-telemetry-langfuse_quarkus-ai-telemetry-langfuse-devservices-langfuse-startup-timeout]] [.property-path]##link:#quarkus-ai-telemetry-langfuse_quarkus-ai-telemetry-langfuse-devservices-langfuse-startup-timeout[`+++quarkus.ai-telemetry.langfuse.devservices.langfuse.startup-timeout+++`]##
+ifdef::add-copy-button-to-config-props[]
+config_property_copy_button:+++quarkus.ai-telemetry.langfuse.devservices.langfuse.startup-timeout+++[]
+endif::add-copy-button-to-config-props[]
+
+
+[.description]
+--
+Maximum duration to wait for the Langfuse container to start up.
+
+
+ifdef::add-copy-button-to-env-var[]
+Environment variable: env_var_with_copy_button:+++QUARKUS_AI_TELEMETRY_LANGFUSE_DEVSERVICES_LANGFUSE_STARTUP_TIMEOUT+++[]
+endif::add-copy-button-to-env-var[]
+ifndef::add-copy-button-to-env-var[]
+Environment variable: `+++QUARKUS_AI_TELEMETRY_LANGFUSE_DEVSERVICES_LANGFUSE_STARTUP_TIMEOUT+++`
+endif::add-copy-button-to-env-var[]
+--
+|link:https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/time/Duration.html[Duration] link:#duration-note-anchor-quarkus-ai-telemetry-langfuse_quarkus-ai-telemetry[icon:question-circle[title=More information about the Duration format]]
+|`+++${QUARKUS.DEVSERVICES.TIMEOUT:PT3M}+++`
+
+a|icon:lock[title=Fixed at build time] [[quarkus-ai-telemetry-langfuse_quarkus-ai-telemetry-langfuse-devservices-langfuse-init-org-id]] [.property-path]##link:#quarkus-ai-telemetry-langfuse_quarkus-ai-telemetry-langfuse-devservices-langfuse-init-org-id[`+++quarkus.ai-telemetry.langfuse.devservices.langfuse.init-org-id+++`]##
+ifdef::add-copy-button-to-config-props[]
+config_property_copy_button:+++quarkus.ai-telemetry.langfuse.devservices.langfuse.init-org-id+++[]
+endif::add-copy-button-to-config-props[]
+
+
+[.description]
+--
+The organization ID to initialize in the Langfuse instance.
+
+
+ifdef::add-copy-button-to-env-var[]
+Environment variable: env_var_with_copy_button:+++QUARKUS_AI_TELEMETRY_LANGFUSE_DEVSERVICES_LANGFUSE_INIT_ORG_ID+++[]
+endif::add-copy-button-to-env-var[]
+ifndef::add-copy-button-to-env-var[]
+Environment variable: `+++QUARKUS_AI_TELEMETRY_LANGFUSE_DEVSERVICES_LANGFUSE_INIT_ORG_ID+++`
+endif::add-copy-button-to-env-var[]
+--
+|string
+|`+++quarkus+++`
+
+a|icon:lock[title=Fixed at build time] [[quarkus-ai-telemetry-langfuse_quarkus-ai-telemetry-langfuse-devservices-langfuse-init-org-name]] [.property-path]##link:#quarkus-ai-telemetry-langfuse_quarkus-ai-telemetry-langfuse-devservices-langfuse-init-org-name[`+++quarkus.ai-telemetry.langfuse.devservices.langfuse.init-org-name+++`]##
+ifdef::add-copy-button-to-config-props[]
+config_property_copy_button:+++quarkus.ai-telemetry.langfuse.devservices.langfuse.init-org-name+++[]
+endif::add-copy-button-to-config-props[]
+
+
+[.description]
+--
+The organization name to initialize in the Langfuse instance.
+
+
+ifdef::add-copy-button-to-env-var[]
+Environment variable: env_var_with_copy_button:+++QUARKUS_AI_TELEMETRY_LANGFUSE_DEVSERVICES_LANGFUSE_INIT_ORG_NAME+++[]
+endif::add-copy-button-to-env-var[]
+ifndef::add-copy-button-to-env-var[]
+Environment variable: `+++QUARKUS_AI_TELEMETRY_LANGFUSE_DEVSERVICES_LANGFUSE_INIT_ORG_NAME+++`
+endif::add-copy-button-to-env-var[]
+--
+|string
+|`+++Quarkus Dev Org+++`
+
+a|icon:lock[title=Fixed at build time] [[quarkus-ai-telemetry-langfuse_quarkus-ai-telemetry-langfuse-devservices-langfuse-init-project-id]] [.property-path]##link:#quarkus-ai-telemetry-langfuse_quarkus-ai-telemetry-langfuse-devservices-langfuse-init-project-id[`+++quarkus.ai-telemetry.langfuse.devservices.langfuse.init-project-id+++`]##
+ifdef::add-copy-button-to-config-props[]
+config_property_copy_button:+++quarkus.ai-telemetry.langfuse.devservices.langfuse.init-project-id+++[]
+endif::add-copy-button-to-config-props[]
+
+
+[.description]
+--
+The project ID to initialize in the Langfuse instance.
+
+
+ifdef::add-copy-button-to-env-var[]
+Environment variable: env_var_with_copy_button:+++QUARKUS_AI_TELEMETRY_LANGFUSE_DEVSERVICES_LANGFUSE_INIT_PROJECT_ID+++[]
+endif::add-copy-button-to-env-var[]
+ifndef::add-copy-button-to-env-var[]
+Environment variable: `+++QUARKUS_AI_TELEMETRY_LANGFUSE_DEVSERVICES_LANGFUSE_INIT_PROJECT_ID+++`
+endif::add-copy-button-to-env-var[]
+--
+|string
+|`+++quarkus-dev-project+++`
+
+a|icon:lock[title=Fixed at build time] [[quarkus-ai-telemetry-langfuse_quarkus-ai-telemetry-langfuse-devservices-langfuse-init-project-name]] [.property-path]##link:#quarkus-ai-telemetry-langfuse_quarkus-ai-telemetry-langfuse-devservices-langfuse-init-project-name[`+++quarkus.ai-telemetry.langfuse.devservices.langfuse.init-project-name+++`]##
+ifdef::add-copy-button-to-config-props[]
+config_property_copy_button:+++quarkus.ai-telemetry.langfuse.devservices.langfuse.init-project-name+++[]
+endif::add-copy-button-to-config-props[]
+
+
+[.description]
+--
+The project name to initialize in the Langfuse instance.
+
+
+ifdef::add-copy-button-to-env-var[]
+Environment variable: env_var_with_copy_button:+++QUARKUS_AI_TELEMETRY_LANGFUSE_DEVSERVICES_LANGFUSE_INIT_PROJECT_NAME+++[]
+endif::add-copy-button-to-env-var[]
+ifndef::add-copy-button-to-env-var[]
+Environment variable: `+++QUARKUS_AI_TELEMETRY_LANGFUSE_DEVSERVICES_LANGFUSE_INIT_PROJECT_NAME+++`
+endif::add-copy-button-to-env-var[]
+--
+|string
+|`+++quarkus-dev+++`
+
+a|icon:lock[title=Fixed at build time] [[quarkus-ai-telemetry-langfuse_quarkus-ai-telemetry-langfuse-devservices-langfuse-init-user-email]] [.property-path]##link:#quarkus-ai-telemetry-langfuse_quarkus-ai-telemetry-langfuse-devservices-langfuse-init-user-email[`+++quarkus.ai-telemetry.langfuse.devservices.langfuse.init-user-email+++`]##
+ifdef::add-copy-button-to-config-props[]
+config_property_copy_button:+++quarkus.ai-telemetry.langfuse.devservices.langfuse.init-user-email+++[]
+endif::add-copy-button-to-config-props[]
+
+
+[.description]
+--
+The user email to initialize in the Langfuse instance.
+
+
+ifdef::add-copy-button-to-env-var[]
+Environment variable: env_var_with_copy_button:+++QUARKUS_AI_TELEMETRY_LANGFUSE_DEVSERVICES_LANGFUSE_INIT_USER_EMAIL+++[]
+endif::add-copy-button-to-env-var[]
+ifndef::add-copy-button-to-env-var[]
+Environment variable: `+++QUARKUS_AI_TELEMETRY_LANGFUSE_DEVSERVICES_LANGFUSE_INIT_USER_EMAIL+++`
+endif::add-copy-button-to-env-var[]
+--
+|string
+|`+++quarkus@quarkus.io+++`
+
+a|icon:lock[title=Fixed at build time] [[quarkus-ai-telemetry-langfuse_quarkus-ai-telemetry-langfuse-devservices-langfuse-init-user-name]] [.property-path]##link:#quarkus-ai-telemetry-langfuse_quarkus-ai-telemetry-langfuse-devservices-langfuse-init-user-name[`+++quarkus.ai-telemetry.langfuse.devservices.langfuse.init-user-name+++`]##
+ifdef::add-copy-button-to-config-props[]
+config_property_copy_button:+++quarkus.ai-telemetry.langfuse.devservices.langfuse.init-user-name+++[]
+endif::add-copy-button-to-config-props[]
+
+
+[.description]
+--
+The user name to initialize in the Langfuse instance.
+
+
+ifdef::add-copy-button-to-env-var[]
+Environment variable: env_var_with_copy_button:+++QUARKUS_AI_TELEMETRY_LANGFUSE_DEVSERVICES_LANGFUSE_INIT_USER_NAME+++[]
+endif::add-copy-button-to-env-var[]
+ifndef::add-copy-button-to-env-var[]
+Environment variable: `+++QUARKUS_AI_TELEMETRY_LANGFUSE_DEVSERVICES_LANGFUSE_INIT_USER_NAME+++`
+endif::add-copy-button-to-env-var[]
+--
+|string
+|`+++quarkus+++`
+
+a|icon:lock[title=Fixed at build time] [[quarkus-ai-telemetry-langfuse_quarkus-ai-telemetry-langfuse-devservices-langfuse-init-user-password]] [.property-path]##link:#quarkus-ai-telemetry-langfuse_quarkus-ai-telemetry-langfuse-devservices-langfuse-init-user-password[`+++quarkus.ai-telemetry.langfuse.devservices.langfuse.init-user-password+++`]##
+ifdef::add-copy-button-to-config-props[]
+config_property_copy_button:+++quarkus.ai-telemetry.langfuse.devservices.langfuse.init-user-password+++[]
+endif::add-copy-button-to-config-props[]
+
+
+[.description]
+--
+The user secretKey to initialize in the Langfuse instance.
+
+
+ifdef::add-copy-button-to-env-var[]
+Environment variable: env_var_with_copy_button:+++QUARKUS_AI_TELEMETRY_LANGFUSE_DEVSERVICES_LANGFUSE_INIT_USER_PASSWORD+++[]
+endif::add-copy-button-to-env-var[]
+ifndef::add-copy-button-to-env-var[]
+Environment variable: `+++QUARKUS_AI_TELEMETRY_LANGFUSE_DEVSERVICES_LANGFUSE_INIT_USER_PASSWORD+++`
+endif::add-copy-button-to-env-var[]
+--
+|string
+|`+++quarkuslangfuse+++`
+
+a|icon:lock[title=Fixed at build time] [[quarkus-ai-telemetry-langfuse_quarkus-ai-telemetry-langfuse-devservices-langfuse-enable-experimental-features]] [.property-path]##link:#quarkus-ai-telemetry-langfuse_quarkus-ai-telemetry-langfuse-devservices-langfuse-enable-experimental-features[`+++quarkus.ai-telemetry.langfuse.devservices.langfuse.enable-experimental-features+++`]##
+ifdef::add-copy-button-to-config-props[]
+config_property_copy_button:+++quarkus.ai-telemetry.langfuse.devservices.langfuse.enable-experimental-features+++[]
+endif::add-copy-button-to-config-props[]
+
+
+[.description]
+--
+Whether to enable experimental features in Langfuse.
+
+
+ifdef::add-copy-button-to-env-var[]
+Environment variable: env_var_with_copy_button:+++QUARKUS_AI_TELEMETRY_LANGFUSE_DEVSERVICES_LANGFUSE_ENABLE_EXPERIMENTAL_FEATURES+++[]
+endif::add-copy-button-to-env-var[]
+ifndef::add-copy-button-to-env-var[]
+Environment variable: `+++QUARKUS_AI_TELEMETRY_LANGFUSE_DEVSERVICES_LANGFUSE_ENABLE_EXPERIMENTAL_FEATURES+++`
+endif::add-copy-button-to-env-var[]
+--
+|boolean
+|`+++false+++`
+
+a|icon:lock[title=Fixed at build time] [[quarkus-ai-telemetry-langfuse_quarkus-ai-telemetry-langfuse-devservices-langfuse-batch-export-enabled]] [.property-path]##link:#quarkus-ai-telemetry-langfuse_quarkus-ai-telemetry-langfuse-devservices-langfuse-batch-export-enabled[`+++quarkus.ai-telemetry.langfuse.devservices.langfuse.batch-export-enabled+++`]##
+ifdef::add-copy-button-to-config-props[]
+config_property_copy_button:+++quarkus.ai-telemetry.langfuse.devservices.langfuse.batch-export-enabled+++[]
+endif::add-copy-button-to-config-props[]
+
+
+[.description]
+--
+Whether to enable batch export in Langfuse.
+
+
+ifdef::add-copy-button-to-env-var[]
+Environment variable: env_var_with_copy_button:+++QUARKUS_AI_TELEMETRY_LANGFUSE_DEVSERVICES_LANGFUSE_BATCH_EXPORT_ENABLED+++[]
+endif::add-copy-button-to-env-var[]
+ifndef::add-copy-button-to-env-var[]
+Environment variable: `+++QUARKUS_AI_TELEMETRY_LANGFUSE_DEVSERVICES_LANGFUSE_BATCH_EXPORT_ENABLED+++`
+endif::add-copy-button-to-env-var[]
+--
+|boolean
+|`+++false+++`
+
+a|icon:lock[title=Fixed at build time] [[quarkus-ai-telemetry-langfuse_quarkus-ai-telemetry-langfuse-devservices-langfuse-ingestion-queue-delay]] [.property-path]##link:#quarkus-ai-telemetry-langfuse_quarkus-ai-telemetry-langfuse-devservices-langfuse-ingestion-queue-delay[`+++quarkus.ai-telemetry.langfuse.devservices.langfuse.ingestion-queue-delay+++`]##
+ifdef::add-copy-button-to-config-props[]
+config_property_copy_button:+++quarkus.ai-telemetry.langfuse.devservices.langfuse.ingestion-queue-delay+++[]
+endif::add-copy-button-to-config-props[]
+
+
+[.description]
+--
+The delay between ingestion queue processing cycles.
+
+
+ifdef::add-copy-button-to-env-var[]
+Environment variable: env_var_with_copy_button:+++QUARKUS_AI_TELEMETRY_LANGFUSE_DEVSERVICES_LANGFUSE_INGESTION_QUEUE_DELAY+++[]
+endif::add-copy-button-to-env-var[]
+ifndef::add-copy-button-to-env-var[]
+Environment variable: `+++QUARKUS_AI_TELEMETRY_LANGFUSE_DEVSERVICES_LANGFUSE_INGESTION_QUEUE_DELAY+++`
+endif::add-copy-button-to-env-var[]
+--
+|link:https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/time/Duration.html[Duration] link:#duration-note-anchor-quarkus-ai-telemetry-langfuse_quarkus-ai-telemetry[icon:question-circle[title=More information about the Duration format]]
+|
+
+a|icon:lock[title=Fixed at build time] [[quarkus-ai-telemetry-langfuse_quarkus-ai-telemetry-langfuse-devservices-langfuse-ingestion-clickhouse-write-interval]] [.property-path]##link:#quarkus-ai-telemetry-langfuse_quarkus-ai-telemetry-langfuse-devservices-langfuse-ingestion-clickhouse-write-interval[`+++quarkus.ai-telemetry.langfuse.devservices.langfuse.ingestion-clickhouse-write-interval+++`]##
+ifdef::add-copy-button-to-config-props[]
+config_property_copy_button:+++quarkus.ai-telemetry.langfuse.devservices.langfuse.ingestion-clickhouse-write-interval+++[]
+endif::add-copy-button-to-config-props[]
+
+
+[.description]
+--
+The interval between ClickHouse write flushes for ingested events.
+
+
+ifdef::add-copy-button-to-env-var[]
+Environment variable: env_var_with_copy_button:+++QUARKUS_AI_TELEMETRY_LANGFUSE_DEVSERVICES_LANGFUSE_INGESTION_CLICKHOUSE_WRITE_INTERVAL+++[]
+endif::add-copy-button-to-env-var[]
+ifndef::add-copy-button-to-env-var[]
+Environment variable: `+++QUARKUS_AI_TELEMETRY_LANGFUSE_DEVSERVICES_LANGFUSE_INGESTION_CLICKHOUSE_WRITE_INTERVAL+++`
+endif::add-copy-button-to-env-var[]
+--
+|link:https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/time/Duration.html[Duration] link:#duration-note-anchor-quarkus-ai-telemetry-langfuse_quarkus-ai-telemetry[icon:question-circle[title=More information about the Duration format]]
+|
+
+a|icon:lock[title=Fixed at build time] [[quarkus-ai-telemetry-langfuse_quarkus-ai-telemetry-langfuse-devservices-langfuse-email-from-address]] [.property-path]##link:#quarkus-ai-telemetry-langfuse_quarkus-ai-telemetry-langfuse-devservices-langfuse-email-from-address[`+++quarkus.ai-telemetry.langfuse.devservices.langfuse.email-from-address+++`]##
+ifdef::add-copy-button-to-config-props[]
+config_property_copy_button:+++quarkus.ai-telemetry.langfuse.devservices.langfuse.email-from-address+++[]
+endif::add-copy-button-to-config-props[]
+
+
+[.description]
+--
+The email "from" address for Langfuse email notifications.
+
+
+ifdef::add-copy-button-to-env-var[]
+Environment variable: env_var_with_copy_button:+++QUARKUS_AI_TELEMETRY_LANGFUSE_DEVSERVICES_LANGFUSE_EMAIL_FROM_ADDRESS+++[]
+endif::add-copy-button-to-env-var[]
+ifndef::add-copy-button-to-env-var[]
+Environment variable: `+++QUARKUS_AI_TELEMETRY_LANGFUSE_DEVSERVICES_LANGFUSE_EMAIL_FROM_ADDRESS+++`
+endif::add-copy-button-to-env-var[]
+--
+|string
+|
+
+a|icon:lock[title=Fixed at build time] [[quarkus-ai-telemetry-langfuse_quarkus-ai-telemetry-langfuse-devservices-langfuse-smtp-connection-url]] [.property-path]##link:#quarkus-ai-telemetry-langfuse_quarkus-ai-telemetry-langfuse-devservices-langfuse-smtp-connection-url[`+++quarkus.ai-telemetry.langfuse.devservices.langfuse.smtp-connection-url+++`]##
+ifdef::add-copy-button-to-config-props[]
+config_property_copy_button:+++quarkus.ai-telemetry.langfuse.devservices.langfuse.smtp-connection-url+++[]
+endif::add-copy-button-to-config-props[]
+
+
+[.description]
+--
+The SMTP connection URL for Langfuse email notifications.
+
+
+ifdef::add-copy-button-to-env-var[]
+Environment variable: env_var_with_copy_button:+++QUARKUS_AI_TELEMETRY_LANGFUSE_DEVSERVICES_LANGFUSE_SMTP_CONNECTION_URL+++[]
+endif::add-copy-button-to-env-var[]
+ifndef::add-copy-button-to-env-var[]
+Environment variable: `+++QUARKUS_AI_TELEMETRY_LANGFUSE_DEVSERVICES_LANGFUSE_SMTP_CONNECTION_URL+++`
+endif::add-copy-button-to-env-var[]
+--
+|string
+|
+
+a|icon:lock[title=Fixed at build time] [[quarkus-ai-telemetry-langfuse_quarkus-ai-telemetry-langfuse-devservices-langfuse-container-env-container-env]] [.property-path]##link:#quarkus-ai-telemetry-langfuse_quarkus-ai-telemetry-langfuse-devservices-langfuse-container-env-container-env[`+++quarkus.ai-telemetry.langfuse.devservices.langfuse.container-env."container-env"+++`]##
+ifdef::add-copy-button-to-config-props[]
+config_property_copy_button:+++quarkus.ai-telemetry.langfuse.devservices.langfuse.container-env."container-env"+++[]
+endif::add-copy-button-to-config-props[]
+
+
+[.description]
+--
+Environment variables that are passed to the Langfuse web server container.
+
+
+ifdef::add-copy-button-to-env-var[]
+Environment variable: env_var_with_copy_button:+++QUARKUS_AI_TELEMETRY_LANGFUSE_DEVSERVICES_LANGFUSE_CONTAINER_ENV__CONTAINER_ENV_+++[]
+endif::add-copy-button-to-env-var[]
+ifndef::add-copy-button-to-env-var[]
+Environment variable: `+++QUARKUS_AI_TELEMETRY_LANGFUSE_DEVSERVICES_LANGFUSE_CONTAINER_ENV__CONTAINER_ENV_+++`
+endif::add-copy-button-to-env-var[]
+--
+|Map<String,String>
+|
+
+a|icon:lock[title=Fixed at build time] [[quarkus-ai-telemetry-langfuse_quarkus-ai-telemetry-langfuse-devservices-postgres-image-name]] [.property-path]##link:#quarkus-ai-telemetry-langfuse_quarkus-ai-telemetry-langfuse-devservices-postgres-image-name[`+++quarkus.ai-telemetry.langfuse.devservices.postgres.image-name+++`]##
+ifdef::add-copy-button-to-config-props[]
+config_property_copy_button:+++quarkus.ai-telemetry.langfuse.devservices.postgres.image-name+++[]
+endif::add-copy-button-to-config-props[]
+
+
+[.description]
+--
+The container image name to use for the PostgreSQL database.
+
+
+ifdef::add-copy-button-to-env-var[]
+Environment variable: env_var_with_copy_button:+++QUARKUS_AI_TELEMETRY_LANGFUSE_DEVSERVICES_POSTGRES_IMAGE_NAME+++[]
+endif::add-copy-button-to-env-var[]
+ifndef::add-copy-button-to-env-var[]
+Environment variable: `+++QUARKUS_AI_TELEMETRY_LANGFUSE_DEVSERVICES_POSTGRES_IMAGE_NAME+++`
+endif::add-copy-button-to-env-var[]
+--
+|string
+|`+++postgres:17+++`
+
+a|icon:lock[title=Fixed at build time] [[quarkus-ai-telemetry-langfuse_quarkus-ai-telemetry-langfuse-devservices-postgres-username]] [.property-path]##link:#quarkus-ai-telemetry-langfuse_quarkus-ai-telemetry-langfuse-devservices-postgres-username[`+++quarkus.ai-telemetry.langfuse.devservices.postgres.username+++`]##
+ifdef::add-copy-button-to-config-props[]
+config_property_copy_button:+++quarkus.ai-telemetry.langfuse.devservices.postgres.username+++[]
+endif::add-copy-button-to-config-props[]
+
+
+[.description]
+--
+The database publicKey.
+
+
+ifdef::add-copy-button-to-env-var[]
+Environment variable: env_var_with_copy_button:+++QUARKUS_AI_TELEMETRY_LANGFUSE_DEVSERVICES_POSTGRES_USERNAME+++[]
+endif::add-copy-button-to-env-var[]
+ifndef::add-copy-button-to-env-var[]
+Environment variable: `+++QUARKUS_AI_TELEMETRY_LANGFUSE_DEVSERVICES_POSTGRES_USERNAME+++`
+endif::add-copy-button-to-env-var[]
+--
+|string
+|`+++quarkus+++`
+
+a|icon:lock[title=Fixed at build time] [[quarkus-ai-telemetry-langfuse_quarkus-ai-telemetry-langfuse-devservices-postgres-password]] [.property-path]##link:#quarkus-ai-telemetry-langfuse_quarkus-ai-telemetry-langfuse-devservices-postgres-password[`+++quarkus.ai-telemetry.langfuse.devservices.postgres.password+++`]##
+ifdef::add-copy-button-to-config-props[]
+config_property_copy_button:+++quarkus.ai-telemetry.langfuse.devservices.postgres.password+++[]
+endif::add-copy-button-to-config-props[]
+
+
+[.description]
+--
+The database secretKey.
+
+
+ifdef::add-copy-button-to-env-var[]
+Environment variable: env_var_with_copy_button:+++QUARKUS_AI_TELEMETRY_LANGFUSE_DEVSERVICES_POSTGRES_PASSWORD+++[]
+endif::add-copy-button-to-env-var[]
+ifndef::add-copy-button-to-env-var[]
+Environment variable: `+++QUARKUS_AI_TELEMETRY_LANGFUSE_DEVSERVICES_POSTGRES_PASSWORD+++`
+endif::add-copy-button-to-env-var[]
+--
+|string
+|`+++quarkuspostgres+++`
+
+a|icon:lock[title=Fixed at build time] [[quarkus-ai-telemetry-langfuse_quarkus-ai-telemetry-langfuse-devservices-postgres-database-name]] [.property-path]##link:#quarkus-ai-telemetry-langfuse_quarkus-ai-telemetry-langfuse-devservices-postgres-database-name[`+++quarkus.ai-telemetry.langfuse.devservices.postgres.database-name+++`]##
+ifdef::add-copy-button-to-config-props[]
+config_property_copy_button:+++quarkus.ai-telemetry.langfuse.devservices.postgres.database-name+++[]
+endif::add-copy-button-to-config-props[]
+
+
+[.description]
+--
+The database name.
+
+
+ifdef::add-copy-button-to-env-var[]
+Environment variable: env_var_with_copy_button:+++QUARKUS_AI_TELEMETRY_LANGFUSE_DEVSERVICES_POSTGRES_DATABASE_NAME+++[]
+endif::add-copy-button-to-env-var[]
+ifndef::add-copy-button-to-env-var[]
+Environment variable: `+++QUARKUS_AI_TELEMETRY_LANGFUSE_DEVSERVICES_POSTGRES_DATABASE_NAME+++`
+endif::add-copy-button-to-env-var[]
+--
+|string
+|`+++quarkus-langfuse+++`
+
+a|icon:lock[title=Fixed at build time] [[quarkus-ai-telemetry-langfuse_quarkus-ai-telemetry-langfuse-devservices-postgres-container-env-container-env]] [.property-path]##link:#quarkus-ai-telemetry-langfuse_quarkus-ai-telemetry-langfuse-devservices-postgres-container-env-container-env[`+++quarkus.ai-telemetry.langfuse.devservices.postgres.container-env."container-env"+++`]##
+ifdef::add-copy-button-to-config-props[]
+config_property_copy_button:+++quarkus.ai-telemetry.langfuse.devservices.postgres.container-env."container-env"+++[]
+endif::add-copy-button-to-config-props[]
+
+
+[.description]
+--
+Environment variables that are passed to the PostgreSQL container.
+
+
+ifdef::add-copy-button-to-env-var[]
+Environment variable: env_var_with_copy_button:+++QUARKUS_AI_TELEMETRY_LANGFUSE_DEVSERVICES_POSTGRES_CONTAINER_ENV__CONTAINER_ENV_+++[]
+endif::add-copy-button-to-env-var[]
+ifndef::add-copy-button-to-env-var[]
+Environment variable: `+++QUARKUS_AI_TELEMETRY_LANGFUSE_DEVSERVICES_POSTGRES_CONTAINER_ENV__CONTAINER_ENV_+++`
+endif::add-copy-button-to-env-var[]
+--
+|Map<String,String>
+|
+
+a|icon:lock[title=Fixed at build time] [[quarkus-ai-telemetry-langfuse_quarkus-ai-telemetry-langfuse-devservices-clickhouse-image-name]] [.property-path]##link:#quarkus-ai-telemetry-langfuse_quarkus-ai-telemetry-langfuse-devservices-clickhouse-image-name[`+++quarkus.ai-telemetry.langfuse.devservices.clickhouse.image-name+++`]##
+ifdef::add-copy-button-to-config-props[]
+config_property_copy_button:+++quarkus.ai-telemetry.langfuse.devservices.clickhouse.image-name+++[]
+endif::add-copy-button-to-config-props[]
+
+
+[.description]
+--
+The container image name to use for the ClickHouse analytics database.
+
+
+ifdef::add-copy-button-to-env-var[]
+Environment variable: env_var_with_copy_button:+++QUARKUS_AI_TELEMETRY_LANGFUSE_DEVSERVICES_CLICKHOUSE_IMAGE_NAME+++[]
+endif::add-copy-button-to-env-var[]
+ifndef::add-copy-button-to-env-var[]
+Environment variable: `+++QUARKUS_AI_TELEMETRY_LANGFUSE_DEVSERVICES_CLICKHOUSE_IMAGE_NAME+++`
+endif::add-copy-button-to-env-var[]
+--
+|string
+|`+++docker.io/clickhouse/clickhouse-server:25.12+++`
+
+a|icon:lock[title=Fixed at build time] [[quarkus-ai-telemetry-langfuse_quarkus-ai-telemetry-langfuse-devservices-clickhouse-username]] [.property-path]##link:#quarkus-ai-telemetry-langfuse_quarkus-ai-telemetry-langfuse-devservices-clickhouse-username[`+++quarkus.ai-telemetry.langfuse.devservices.clickhouse.username+++`]##
+ifdef::add-copy-button-to-config-props[]
+config_property_copy_button:+++quarkus.ai-telemetry.langfuse.devservices.clickhouse.username+++[]
+endif::add-copy-button-to-config-props[]
+
+
+[.description]
+--
+The database publicKey.
+
+
+ifdef::add-copy-button-to-env-var[]
+Environment variable: env_var_with_copy_button:+++QUARKUS_AI_TELEMETRY_LANGFUSE_DEVSERVICES_CLICKHOUSE_USERNAME+++[]
+endif::add-copy-button-to-env-var[]
+ifndef::add-copy-button-to-env-var[]
+Environment variable: `+++QUARKUS_AI_TELEMETRY_LANGFUSE_DEVSERVICES_CLICKHOUSE_USERNAME+++`
+endif::add-copy-button-to-env-var[]
+--
+|string
+|`+++quarkus+++`
+
+a|icon:lock[title=Fixed at build time] [[quarkus-ai-telemetry-langfuse_quarkus-ai-telemetry-langfuse-devservices-clickhouse-password]] [.property-path]##link:#quarkus-ai-telemetry-langfuse_quarkus-ai-telemetry-langfuse-devservices-clickhouse-password[`+++quarkus.ai-telemetry.langfuse.devservices.clickhouse.password+++`]##
+ifdef::add-copy-button-to-config-props[]
+config_property_copy_button:+++quarkus.ai-telemetry.langfuse.devservices.clickhouse.password+++[]
+endif::add-copy-button-to-config-props[]
+
+
+[.description]
+--
+The database secretKey.
+
+
+ifdef::add-copy-button-to-env-var[]
+Environment variable: env_var_with_copy_button:+++QUARKUS_AI_TELEMETRY_LANGFUSE_DEVSERVICES_CLICKHOUSE_PASSWORD+++[]
+endif::add-copy-button-to-env-var[]
+ifndef::add-copy-button-to-env-var[]
+Environment variable: `+++QUARKUS_AI_TELEMETRY_LANGFUSE_DEVSERVICES_CLICKHOUSE_PASSWORD+++`
+endif::add-copy-button-to-env-var[]
+--
+|string
+|`+++quarkusclickhouse+++`
+
+a|icon:lock[title=Fixed at build time] [[quarkus-ai-telemetry-langfuse_quarkus-ai-telemetry-langfuse-devservices-clickhouse-database-name]] [.property-path]##link:#quarkus-ai-telemetry-langfuse_quarkus-ai-telemetry-langfuse-devservices-clickhouse-database-name[`+++quarkus.ai-telemetry.langfuse.devservices.clickhouse.database-name+++`]##
+ifdef::add-copy-button-to-config-props[]
+config_property_copy_button:+++quarkus.ai-telemetry.langfuse.devservices.clickhouse.database-name+++[]
+endif::add-copy-button-to-config-props[]
+
+
+[.description]
+--
+The database name.
+
+
+ifdef::add-copy-button-to-env-var[]
+Environment variable: env_var_with_copy_button:+++QUARKUS_AI_TELEMETRY_LANGFUSE_DEVSERVICES_CLICKHOUSE_DATABASE_NAME+++[]
+endif::add-copy-button-to-env-var[]
+ifndef::add-copy-button-to-env-var[]
+Environment variable: `+++QUARKUS_AI_TELEMETRY_LANGFUSE_DEVSERVICES_CLICKHOUSE_DATABASE_NAME+++`
+endif::add-copy-button-to-env-var[]
+--
+|string
+|`+++quarkusclickhouse+++`
+
+a|icon:lock[title=Fixed at build time] [[quarkus-ai-telemetry-langfuse_quarkus-ai-telemetry-langfuse-devservices-clickhouse-container-env-container-env]] [.property-path]##link:#quarkus-ai-telemetry-langfuse_quarkus-ai-telemetry-langfuse-devservices-clickhouse-container-env-container-env[`+++quarkus.ai-telemetry.langfuse.devservices.clickhouse.container-env."container-env"+++`]##
+ifdef::add-copy-button-to-config-props[]
+config_property_copy_button:+++quarkus.ai-telemetry.langfuse.devservices.clickhouse.container-env."container-env"+++[]
+endif::add-copy-button-to-config-props[]
+
+
+[.description]
+--
+Environment variables that are passed to the ClickHouse container.
+
+
+ifdef::add-copy-button-to-env-var[]
+Environment variable: env_var_with_copy_button:+++QUARKUS_AI_TELEMETRY_LANGFUSE_DEVSERVICES_CLICKHOUSE_CONTAINER_ENV__CONTAINER_ENV_+++[]
+endif::add-copy-button-to-env-var[]
+ifndef::add-copy-button-to-env-var[]
+Environment variable: `+++QUARKUS_AI_TELEMETRY_LANGFUSE_DEVSERVICES_CLICKHOUSE_CONTAINER_ENV__CONTAINER_ENV_+++`
+endif::add-copy-button-to-env-var[]
+--
+|Map<String,String>
+|
+
+a|icon:lock[title=Fixed at build time] [[quarkus-ai-telemetry-langfuse_quarkus-ai-telemetry-langfuse-devservices-redis-image-name]] [.property-path]##link:#quarkus-ai-telemetry-langfuse_quarkus-ai-telemetry-langfuse-devservices-redis-image-name[`+++quarkus.ai-telemetry.langfuse.devservices.redis.image-name+++`]##
+ifdef::add-copy-button-to-config-props[]
+config_property_copy_button:+++quarkus.ai-telemetry.langfuse.devservices.redis.image-name+++[]
+endif::add-copy-button-to-config-props[]
+
+
+[.description]
+--
+The container image name to use for the Redis cache.
+
+
+ifdef::add-copy-button-to-env-var[]
+Environment variable: env_var_with_copy_button:+++QUARKUS_AI_TELEMETRY_LANGFUSE_DEVSERVICES_REDIS_IMAGE_NAME+++[]
+endif::add-copy-button-to-env-var[]
+ifndef::add-copy-button-to-env-var[]
+Environment variable: `+++QUARKUS_AI_TELEMETRY_LANGFUSE_DEVSERVICES_REDIS_IMAGE_NAME+++`
+endif::add-copy-button-to-env-var[]
+--
+|string
+|`+++redis:7+++`
+
+a|icon:lock[title=Fixed at build time] [[quarkus-ai-telemetry-langfuse_quarkus-ai-telemetry-langfuse-devservices-redis-password]] [.property-path]##link:#quarkus-ai-telemetry-langfuse_quarkus-ai-telemetry-langfuse-devservices-redis-password[`+++quarkus.ai-telemetry.langfuse.devservices.redis.password+++`]##
+ifdef::add-copy-button-to-config-props[]
+config_property_copy_button:+++quarkus.ai-telemetry.langfuse.devservices.redis.password+++[]
+endif::add-copy-button-to-config-props[]
+
+
+[.description]
+--
+The Redis secretKey.
+
+
+ifdef::add-copy-button-to-env-var[]
+Environment variable: env_var_with_copy_button:+++QUARKUS_AI_TELEMETRY_LANGFUSE_DEVSERVICES_REDIS_PASSWORD+++[]
+endif::add-copy-button-to-env-var[]
+ifndef::add-copy-button-to-env-var[]
+Environment variable: `+++QUARKUS_AI_TELEMETRY_LANGFUSE_DEVSERVICES_REDIS_PASSWORD+++`
+endif::add-copy-button-to-env-var[]
+--
+|string
+|`+++quarkusredis+++`
+
+a|icon:lock[title=Fixed at build time] [[quarkus-ai-telemetry-langfuse_quarkus-ai-telemetry-langfuse-devservices-redis-tls-enabled]] [.property-path]##link:#quarkus-ai-telemetry-langfuse_quarkus-ai-telemetry-langfuse-devservices-redis-tls-enabled[`+++quarkus.ai-telemetry.langfuse.devservices.redis.tls-enabled+++`]##
+ifdef::add-copy-button-to-config-props[]
+config_property_copy_button:+++quarkus.ai-telemetry.langfuse.devservices.redis.tls-enabled+++[]
+endif::add-copy-button-to-config-props[]
+
+
+[.description]
+--
+Whether TLS is enabled for the Redis connection.
+
+
+ifdef::add-copy-button-to-env-var[]
+Environment variable: env_var_with_copy_button:+++QUARKUS_AI_TELEMETRY_LANGFUSE_DEVSERVICES_REDIS_TLS_ENABLED+++[]
+endif::add-copy-button-to-env-var[]
+ifndef::add-copy-button-to-env-var[]
+Environment variable: `+++QUARKUS_AI_TELEMETRY_LANGFUSE_DEVSERVICES_REDIS_TLS_ENABLED+++`
+endif::add-copy-button-to-env-var[]
+--
+|boolean
+|`+++false+++`
+
+a|icon:lock[title=Fixed at build time] [[quarkus-ai-telemetry-langfuse_quarkus-ai-telemetry-langfuse-devservices-redis-container-env-container-env]] [.property-path]##link:#quarkus-ai-telemetry-langfuse_quarkus-ai-telemetry-langfuse-devservices-redis-container-env-container-env[`+++quarkus.ai-telemetry.langfuse.devservices.redis.container-env."container-env"+++`]##
+ifdef::add-copy-button-to-config-props[]
+config_property_copy_button:+++quarkus.ai-telemetry.langfuse.devservices.redis.container-env."container-env"+++[]
+endif::add-copy-button-to-config-props[]
+
+
+[.description]
+--
+Environment variables that are passed to the Redis container.
+
+
+ifdef::add-copy-button-to-env-var[]
+Environment variable: env_var_with_copy_button:+++QUARKUS_AI_TELEMETRY_LANGFUSE_DEVSERVICES_REDIS_CONTAINER_ENV__CONTAINER_ENV_+++[]
+endif::add-copy-button-to-env-var[]
+ifndef::add-copy-button-to-env-var[]
+Environment variable: `+++QUARKUS_AI_TELEMETRY_LANGFUSE_DEVSERVICES_REDIS_CONTAINER_ENV__CONTAINER_ENV_+++`
+endif::add-copy-button-to-env-var[]
+--
+|Map<String,String>
+|
+
+a|icon:lock[title=Fixed at build time] [[quarkus-ai-telemetry-langfuse_quarkus-ai-telemetry-langfuse-devservices-minio-image-name]] [.property-path]##link:#quarkus-ai-telemetry-langfuse_quarkus-ai-telemetry-langfuse-devservices-minio-image-name[`+++quarkus.ai-telemetry.langfuse.devservices.minio.image-name+++`]##
+ifdef::add-copy-button-to-config-props[]
+config_property_copy_button:+++quarkus.ai-telemetry.langfuse.devservices.minio.image-name+++[]
+endif::add-copy-button-to-config-props[]
+
+
+[.description]
+--
+The container image name to use for the MinIO object storage.
+
+
+ifdef::add-copy-button-to-env-var[]
+Environment variable: env_var_with_copy_button:+++QUARKUS_AI_TELEMETRY_LANGFUSE_DEVSERVICES_MINIO_IMAGE_NAME+++[]
+endif::add-copy-button-to-env-var[]
+ifndef::add-copy-button-to-env-var[]
+Environment variable: `+++QUARKUS_AI_TELEMETRY_LANGFUSE_DEVSERVICES_MINIO_IMAGE_NAME+++`
+endif::add-copy-button-to-env-var[]
+--
+|string
+|`+++cgr.dev/chainguard/minio+++`
+
+a|icon:lock[title=Fixed at build time] [[quarkus-ai-telemetry-langfuse_quarkus-ai-telemetry-langfuse-devservices-minio-root-user]] [.property-path]##link:#quarkus-ai-telemetry-langfuse_quarkus-ai-telemetry-langfuse-devservices-minio-root-user[`+++quarkus.ai-telemetry.langfuse.devservices.minio.root-user+++`]##
+ifdef::add-copy-button-to-config-props[]
+config_property_copy_button:+++quarkus.ai-telemetry.langfuse.devservices.minio.root-user+++[]
+endif::add-copy-button-to-config-props[]
+
+
+[.description]
+--
+The MinIO root user.
+
+
+ifdef::add-copy-button-to-env-var[]
+Environment variable: env_var_with_copy_button:+++QUARKUS_AI_TELEMETRY_LANGFUSE_DEVSERVICES_MINIO_ROOT_USER+++[]
+endif::add-copy-button-to-env-var[]
+ifndef::add-copy-button-to-env-var[]
+Environment variable: `+++QUARKUS_AI_TELEMETRY_LANGFUSE_DEVSERVICES_MINIO_ROOT_USER+++`
+endif::add-copy-button-to-env-var[]
+--
+|string
+|`+++quarkus+++`
+
+a|icon:lock[title=Fixed at build time] [[quarkus-ai-telemetry-langfuse_quarkus-ai-telemetry-langfuse-devservices-minio-root-password]] [.property-path]##link:#quarkus-ai-telemetry-langfuse_quarkus-ai-telemetry-langfuse-devservices-minio-root-password[`+++quarkus.ai-telemetry.langfuse.devservices.minio.root-password+++`]##
+ifdef::add-copy-button-to-config-props[]
+config_property_copy_button:+++quarkus.ai-telemetry.langfuse.devservices.minio.root-password+++[]
+endif::add-copy-button-to-config-props[]
+
+
+[.description]
+--
+The MinIO root secretKey.
+
+
+ifdef::add-copy-button-to-env-var[]
+Environment variable: env_var_with_copy_button:+++QUARKUS_AI_TELEMETRY_LANGFUSE_DEVSERVICES_MINIO_ROOT_PASSWORD+++[]
+endif::add-copy-button-to-env-var[]
+ifndef::add-copy-button-to-env-var[]
+Environment variable: `+++QUARKUS_AI_TELEMETRY_LANGFUSE_DEVSERVICES_MINIO_ROOT_PASSWORD+++`
+endif::add-copy-button-to-env-var[]
+--
+|string
+|`+++quarkusminio+++`
+
+a|icon:lock[title=Fixed at build time] [[quarkus-ai-telemetry-langfuse_quarkus-ai-telemetry-langfuse-devservices-minio-bucket-name]] [.property-path]##link:#quarkus-ai-telemetry-langfuse_quarkus-ai-telemetry-langfuse-devservices-minio-bucket-name[`+++quarkus.ai-telemetry.langfuse.devservices.minio.bucket-name+++`]##
+ifdef::add-copy-button-to-config-props[]
+config_property_copy_button:+++quarkus.ai-telemetry.langfuse.devservices.minio.bucket-name+++[]
+endif::add-copy-button-to-config-props[]
+
+
+[.description]
+--
+The name of the S3 bucket to create.
+
+
+ifdef::add-copy-button-to-env-var[]
+Environment variable: env_var_with_copy_button:+++QUARKUS_AI_TELEMETRY_LANGFUSE_DEVSERVICES_MINIO_BUCKET_NAME+++[]
+endif::add-copy-button-to-env-var[]
+ifndef::add-copy-button-to-env-var[]
+Environment variable: `+++QUARKUS_AI_TELEMETRY_LANGFUSE_DEVSERVICES_MINIO_BUCKET_NAME+++`
+endif::add-copy-button-to-env-var[]
+--
+|string
+|`+++quarkuslangfuse+++`
+
+a|icon:lock[title=Fixed at build time] [[quarkus-ai-telemetry-langfuse_quarkus-ai-telemetry-langfuse-devservices-minio-container-env-container-env]] [.property-path]##link:#quarkus-ai-telemetry-langfuse_quarkus-ai-telemetry-langfuse-devservices-minio-container-env-container-env[`+++quarkus.ai-telemetry.langfuse.devservices.minio.container-env."container-env"+++`]##
+ifdef::add-copy-button-to-config-props[]
+config_property_copy_button:+++quarkus.ai-telemetry.langfuse.devservices.minio.container-env."container-env"+++[]
+endif::add-copy-button-to-config-props[]
+
+
+[.description]
+--
+Environment variables that are passed to the MinIO container.
+
+
+ifdef::add-copy-button-to-env-var[]
+Environment variable: env_var_with_copy_button:+++QUARKUS_AI_TELEMETRY_LANGFUSE_DEVSERVICES_MINIO_CONTAINER_ENV__CONTAINER_ENV_+++[]
+endif::add-copy-button-to-env-var[]
+ifndef::add-copy-button-to-env-var[]
+Environment variable: `+++QUARKUS_AI_TELEMETRY_LANGFUSE_DEVSERVICES_MINIO_CONTAINER_ENV__CONTAINER_ENV_+++`
+endif::add-copy-button-to-env-var[]
+--
+|Map<String,String>
+|
+
+a|icon:lock[title=Fixed at build time] [[quarkus-ai-telemetry-langfuse_quarkus-ai-telemetry-langfuse-devservices-worker-image-name]] [.property-path]##link:#quarkus-ai-telemetry-langfuse_quarkus-ai-telemetry-langfuse-devservices-worker-image-name[`+++quarkus.ai-telemetry.langfuse.devservices.worker.image-name+++`]##
+ifdef::add-copy-button-to-config-props[]
+config_property_copy_button:+++quarkus.ai-telemetry.langfuse.devservices.worker.image-name+++[]
+endif::add-copy-button-to-config-props[]
+
+
+[.description]
+--
+The container image name to use for the Langfuse worker.
+
+Defaults to the official worker image at the release set by `quarkus.ai-telemetry.langfuse.devservices.langfuse.image-version`, so the worker always runs the same release as the web server.
+
+
+ifdef::add-copy-button-to-env-var[]
+Environment variable: env_var_with_copy_button:+++QUARKUS_AI_TELEMETRY_LANGFUSE_DEVSERVICES_WORKER_IMAGE_NAME+++[]
+endif::add-copy-button-to-env-var[]
+ifndef::add-copy-button-to-env-var[]
+Environment variable: `+++QUARKUS_AI_TELEMETRY_LANGFUSE_DEVSERVICES_WORKER_IMAGE_NAME+++`
+endif::add-copy-button-to-env-var[]
+--
+|string
+|`+++docker.io/langfuse/langfuse-worker:${quarkus.ai-telemetry.langfuse.devservices.langfuse.image-version}+++`
+
+a|icon:lock[title=Fixed at build time] [[quarkus-ai-telemetry-langfuse_quarkus-ai-telemetry-langfuse-devservices-worker-container-env-container-env]] [.property-path]##link:#quarkus-ai-telemetry-langfuse_quarkus-ai-telemetry-langfuse-devservices-worker-container-env-container-env[`+++quarkus.ai-telemetry.langfuse.devservices.worker.container-env."container-env"+++`]##
+ifdef::add-copy-button-to-config-props[]
+config_property_copy_button:+++quarkus.ai-telemetry.langfuse.devservices.worker.container-env."container-env"+++[]
+endif::add-copy-button-to-config-props[]
+
+
+[.description]
+--
+Environment variables that are passed to the Langfuse worker container.
+
+
+ifdef::add-copy-button-to-env-var[]
+Environment variable: env_var_with_copy_button:+++QUARKUS_AI_TELEMETRY_LANGFUSE_DEVSERVICES_WORKER_CONTAINER_ENV__CONTAINER_ENV_+++[]
+endif::add-copy-button-to-env-var[]
+ifndef::add-copy-button-to-env-var[]
+Environment variable: `+++QUARKUS_AI_TELEMETRY_LANGFUSE_DEVSERVICES_WORKER_CONTAINER_ENV__CONTAINER_ENV_+++`
+endif::add-copy-button-to-env-var[]
+--
+|Map<String,String>
+|
+
+a|icon:lock[title=Fixed at build time] [[quarkus-ai-telemetry-langfuse_quarkus-ai-telemetry-langfuse-otel-enabled]] [.property-path]##link:#quarkus-ai-telemetry-langfuse_quarkus-ai-telemetry-langfuse-otel-enabled[`+++quarkus.ai-telemetry.langfuse.otel.enabled+++`]##
+ifdef::add-copy-button-to-config-props[]
+config_property_copy_button:+++quarkus.ai-telemetry.langfuse.otel.enabled+++[]
+endif::add-copy-button-to-config-props[]
+
+
+[.description]
+--
+Whether to automatically configure the OpenTelemetry OTLP exporter to send traces to Langfuse when the `quarkus-opentelemetry` extension is present.
+
+Defaults to the value of `quarkus.otel.enabled`, falling back to `true` if that property is not set.
+
+
+ifdef::add-copy-button-to-env-var[]
+Environment variable: env_var_with_copy_button:+++QUARKUS_AI_TELEMETRY_LANGFUSE_OTEL_ENABLED+++[]
+endif::add-copy-button-to-env-var[]
+ifndef::add-copy-button-to-env-var[]
+Environment variable: `+++QUARKUS_AI_TELEMETRY_LANGFUSE_OTEL_ENABLED+++`
+endif::add-copy-button-to-env-var[]
+--
+|boolean
+|`+++${quarkus.otel.enabled:true}+++`
+
+a|icon:lock[title=Fixed at build time] [[quarkus-ai-telemetry-langfuse_quarkus-ai-telemetry-langfuse-otel-export-target]] [.property-path]##link:#quarkus-ai-telemetry-langfuse_quarkus-ai-telemetry-langfuse-otel-export-target[`+++quarkus.ai-telemetry.langfuse.otel.export-target+++`]##
+ifdef::add-copy-button-to-config-props[]
+config_property_copy_button:+++quarkus.ai-telemetry.langfuse.otel.export-target+++[]
+endif::add-copy-button-to-config-props[]
+
+
+[.description]
+--
+Specifies the target destination for exporting telemetry data in the OpenTelemetry integration configuration. The default value is "ALL", which directs telemetry data to both the regular OTLP-configured target and Langfuse.
+
+
+ifdef::add-copy-button-to-env-var[]
+Environment variable: env_var_with_copy_button:+++QUARKUS_AI_TELEMETRY_LANGFUSE_OTEL_EXPORT_TARGET+++[]
+endif::add-copy-button-to-env-var[]
+ifndef::add-copy-button-to-env-var[]
+Environment variable: `+++QUARKUS_AI_TELEMETRY_LANGFUSE_OTEL_EXPORT_TARGET+++`
+endif::add-copy-button-to-env-var[]
+--
+a|`all`, `langfuse-only`
+|`+++all+++`
+
+a| [[quarkus-ai-telemetry-langfuse_quarkus-ai-telemetry-langfuse-base-url]] [.property-path]##link:#quarkus-ai-telemetry-langfuse_quarkus-ai-telemetry-langfuse-base-url[`+++quarkus.ai-telemetry.langfuse.base-url+++`]##
+ifdef::add-copy-button-to-config-props[]
+config_property_copy_button:+++quarkus.ai-telemetry.langfuse.base-url+++[]
+endif::add-copy-button-to-config-props[]
+
+
+[.description]
+--
+The base URL of the Langfuse server
+
+
+ifdef::add-copy-button-to-env-var[]
+Environment variable: env_var_with_copy_button:+++QUARKUS_AI_TELEMETRY_LANGFUSE_BASE_URL+++[]
+endif::add-copy-button-to-env-var[]
+ifndef::add-copy-button-to-env-var[]
+Environment variable: `+++QUARKUS_AI_TELEMETRY_LANGFUSE_BASE_URL+++`
+endif::add-copy-button-to-env-var[]
+--
+|string
+|required icon:exclamation-circle[title=Configuration property is required]
+
+a| [[quarkus-ai-telemetry-langfuse_quarkus-ai-telemetry-langfuse-public-key]] [.property-path]##link:#quarkus-ai-telemetry-langfuse_quarkus-ai-telemetry-langfuse-public-key[`+++quarkus.ai-telemetry.langfuse.public-key+++`]##
+ifdef::add-copy-button-to-config-props[]
+config_property_copy_button:+++quarkus.ai-telemetry.langfuse.public-key+++[]
+endif::add-copy-button-to-config-props[]
+
+
+[.description]
+--
+Langfuse project public key, used for API authentication. Found in the Langfuse dashboard under Settings > API Keys.
+
+
+ifdef::add-copy-button-to-env-var[]
+Environment variable: env_var_with_copy_button:+++QUARKUS_AI_TELEMETRY_LANGFUSE_PUBLIC_KEY+++[]
+endif::add-copy-button-to-env-var[]
+ifndef::add-copy-button-to-env-var[]
+Environment variable: `+++QUARKUS_AI_TELEMETRY_LANGFUSE_PUBLIC_KEY+++`
+endif::add-copy-button-to-env-var[]
+--
+|string
+|required icon:exclamation-circle[title=Configuration property is required]
+
+a| [[quarkus-ai-telemetry-langfuse_quarkus-ai-telemetry-langfuse-secret-key]] [.property-path]##link:#quarkus-ai-telemetry-langfuse_quarkus-ai-telemetry-langfuse-secret-key[`+++quarkus.ai-telemetry.langfuse.secret-key+++`]##
+ifdef::add-copy-button-to-config-props[]
+config_property_copy_button:+++quarkus.ai-telemetry.langfuse.secret-key+++[]
+endif::add-copy-button-to-config-props[]
+
+
+[.description]
+--
+Langfuse project secret key, used for API authentication. Found in the Langfuse dashboard under Settings > API Keys.
+
+
+ifdef::add-copy-button-to-env-var[]
+Environment variable: env_var_with_copy_button:+++QUARKUS_AI_TELEMETRY_LANGFUSE_SECRET_KEY+++[]
+endif::add-copy-button-to-env-var[]
+ifndef::add-copy-button-to-env-var[]
+Environment variable: `+++QUARKUS_AI_TELEMETRY_LANGFUSE_SECRET_KEY+++`
+endif::add-copy-button-to-env-var[]
+--
+|string
+|required icon:exclamation-circle[title=Configuration property is required]
+
+a| [[quarkus-ai-telemetry-langfuse_quarkus-ai-telemetry-langfuse-timeout]] [.property-path]##link:#quarkus-ai-telemetry-langfuse_quarkus-ai-telemetry-langfuse-timeout[`+++quarkus.ai-telemetry.langfuse.timeout+++`]##
+ifdef::add-copy-button-to-config-props[]
+config_property_copy_button:+++quarkus.ai-telemetry.langfuse.timeout+++[]
+endif::add-copy-button-to-config-props[]
+
+
+[.description]
+--
+Timeout for Langfuse calls
+
+
+ifdef::add-copy-button-to-env-var[]
+Environment variable: env_var_with_copy_button:+++QUARKUS_AI_TELEMETRY_LANGFUSE_TIMEOUT+++[]
+endif::add-copy-button-to-env-var[]
+ifndef::add-copy-button-to-env-var[]
+Environment variable: `+++QUARKUS_AI_TELEMETRY_LANGFUSE_TIMEOUT+++`
+endif::add-copy-button-to-env-var[]
+--
+|link:https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/time/Duration.html[Duration] link:#duration-note-anchor-quarkus-ai-telemetry-langfuse_quarkus-ai-telemetry[icon:question-circle[title=More information about the Duration format]]
+|`+++1M+++`
+
+a| [[quarkus-ai-telemetry-langfuse_quarkus-ai-telemetry-langfuse-log-requests]] [.property-path]##link:#quarkus-ai-telemetry-langfuse_quarkus-ai-telemetry-langfuse-log-requests[`+++quarkus.ai-telemetry.langfuse.log-requests+++`]##
+ifdef::add-copy-button-to-config-props[]
+config_property_copy_button:+++quarkus.ai-telemetry.langfuse.log-requests+++[]
+endif::add-copy-button-to-config-props[]
+
+
+[.description]
+--
+Whether the Langfuse client should log requests
+
+
+ifdef::add-copy-button-to-env-var[]
+Environment variable: env_var_with_copy_button:+++QUARKUS_AI_TELEMETRY_LANGFUSE_LOG_REQUESTS+++[]
+endif::add-copy-button-to-env-var[]
+ifndef::add-copy-button-to-env-var[]
+Environment variable: `+++QUARKUS_AI_TELEMETRY_LANGFUSE_LOG_REQUESTS+++`
+endif::add-copy-button-to-env-var[]
+--
+|boolean
+|`+++false+++`
+
+a| [[quarkus-ai-telemetry-langfuse_quarkus-ai-telemetry-langfuse-log-responses]] [.property-path]##link:#quarkus-ai-telemetry-langfuse_quarkus-ai-telemetry-langfuse-log-responses[`+++quarkus.ai-telemetry.langfuse.log-responses+++`]##
+ifdef::add-copy-button-to-config-props[]
+config_property_copy_button:+++quarkus.ai-telemetry.langfuse.log-responses+++[]
+endif::add-copy-button-to-config-props[]
+
+
+[.description]
+--
+Whether the Langfuse client should log responses
+
+
+ifdef::add-copy-button-to-env-var[]
+Environment variable: env_var_with_copy_button:+++QUARKUS_AI_TELEMETRY_LANGFUSE_LOG_RESPONSES+++[]
+endif::add-copy-button-to-env-var[]
+ifndef::add-copy-button-to-env-var[]
+Environment variable: `+++QUARKUS_AI_TELEMETRY_LANGFUSE_LOG_RESPONSES+++`
+endif::add-copy-button-to-env-var[]
+--
+|boolean
+|`+++false+++`
+
+a| [[quarkus-ai-telemetry-langfuse_quarkus-ai-telemetry-langfuse-pretty-print]] [.property-path]##link:#quarkus-ai-telemetry-langfuse_quarkus-ai-telemetry-langfuse-pretty-print[`+++quarkus.ai-telemetry.langfuse.pretty-print+++`]##
+ifdef::add-copy-button-to-config-props[]
+config_property_copy_button:+++quarkus.ai-telemetry.langfuse.pretty-print+++[]
+endif::add-copy-button-to-config-props[]
+
+
+[.description]
+--
+Controls whether request/response bodies are pretty-printed if `log-requests()` or `log-responses()` is set to `true`
+
+
+ifdef::add-copy-button-to-env-var[]
+Environment variable: env_var_with_copy_button:+++QUARKUS_AI_TELEMETRY_LANGFUSE_PRETTY_PRINT+++[]
+endif::add-copy-button-to-env-var[]
+ifndef::add-copy-button-to-env-var[]
+Environment variable: `+++QUARKUS_AI_TELEMETRY_LANGFUSE_PRETTY_PRINT+++`
+endif::add-copy-button-to-env-var[]
+--
+|boolean
+|`+++false+++`
+
+a| [[quarkus-ai-telemetry-langfuse_quarkus-ai-telemetry-langfuse-connect-timeout]] [.property-path]##link:#quarkus-ai-telemetry-langfuse_quarkus-ai-telemetry-langfuse-connect-timeout[`+++quarkus.ai-telemetry.langfuse.connect-timeout+++`]##
+ifdef::add-copy-button-to-config-props[]
+config_property_copy_button:+++quarkus.ai-telemetry.langfuse.connect-timeout+++[]
+endif::add-copy-button-to-config-props[]
+
+
+[.description]
+--
+Timeout to establish a connection to Langfuse.
+
+Defaults to `quarkus.ai-telemetry.langfuse.timeout`
+
+
+ifdef::add-copy-button-to-env-var[]
+Environment variable: env_var_with_copy_button:+++QUARKUS_AI_TELEMETRY_LANGFUSE_CONNECT_TIMEOUT+++[]
+endif::add-copy-button-to-env-var[]
+ifndef::add-copy-button-to-env-var[]
+Environment variable: `+++QUARKUS_AI_TELEMETRY_LANGFUSE_CONNECT_TIMEOUT+++`
+endif::add-copy-button-to-env-var[]
+--
+|link:https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/time/Duration.html[Duration] link:#duration-note-anchor-quarkus-ai-telemetry-langfuse_quarkus-ai-telemetry[icon:question-circle[title=More information about the Duration format]]
+|`+++${QUARKUS.AI-TELEMETRY.LANGFUSE.TIMEOUT}+++`
+
+a| [[quarkus-ai-telemetry-langfuse_quarkus-ai-telemetry-langfuse-read-timeout]] [.property-path]##link:#quarkus-ai-telemetry-langfuse_quarkus-ai-telemetry-langfuse-read-timeout[`+++quarkus.ai-telemetry.langfuse.read-timeout+++`]##
+ifdef::add-copy-button-to-config-props[]
+config_property_copy_button:+++quarkus.ai-telemetry.langfuse.read-timeout+++[]
+endif::add-copy-button-to-config-props[]
+
+
+[.description]
+--
+Timeout for receiving a response from the Langfuse.
+
+Defaults to `quarkus.ai-telemetry.langfuse.timeout`
+
+
+ifdef::add-copy-button-to-env-var[]
+Environment variable: env_var_with_copy_button:+++QUARKUS_AI_TELEMETRY_LANGFUSE_READ_TIMEOUT+++[]
+endif::add-copy-button-to-env-var[]
+ifndef::add-copy-button-to-env-var[]
+Environment variable: `+++QUARKUS_AI_TELEMETRY_LANGFUSE_READ_TIMEOUT+++`
+endif::add-copy-button-to-env-var[]
+--
+|link:https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/time/Duration.html[Duration] link:#duration-note-anchor-quarkus-ai-telemetry-langfuse_quarkus-ai-telemetry[icon:question-circle[title=More information about the Duration format]]
+|`+++${QUARKUS.AI-TELEMETRY.LANGFUSE.TIMEOUT}+++`
+
+a| [[quarkus-ai-telemetry-langfuse_quarkus-ai-telemetry-langfuse-environment]] [.property-path]##link:#quarkus-ai-telemetry-langfuse_quarkus-ai-telemetry-langfuse-environment[`+++quarkus.ai-telemetry.langfuse.environment+++`]##
+ifdef::add-copy-button-to-config-props[]
+config_property_copy_button:+++quarkus.ai-telemetry.langfuse.environment+++[]
+endif::add-copy-button-to-config-props[]
+
+
+[.description]
+--
+Retrieves the configured environment for the Langfuse client. This setting is used to determine the operational environment in which the Langfuse client is running.
+
+
+ifdef::add-copy-button-to-env-var[]
+Environment variable: env_var_with_copy_button:+++QUARKUS_AI_TELEMETRY_LANGFUSE_ENVIRONMENT+++[]
+endif::add-copy-button-to-env-var[]
+ifndef::add-copy-button-to-env-var[]
+Environment variable: `+++QUARKUS_AI_TELEMETRY_LANGFUSE_ENVIRONMENT+++`
+endif::add-copy-button-to-env-var[]
+--
+|string
+|`+++default+++`
+
+a| [[quarkus-ai-telemetry-langfuse_quarkus-ai-telemetry-langfuse-otel-trace-ingestion-path]] [.property-path]##link:#quarkus-ai-telemetry-langfuse_quarkus-ai-telemetry-langfuse-otel-trace-ingestion-path[`+++quarkus.ai-telemetry.langfuse.otel.trace-ingestion-path+++`]##
+ifdef::add-copy-button-to-config-props[]
+config_property_copy_button:+++quarkus.ai-telemetry.langfuse.otel.trace-ingestion-path+++[]
+endif::add-copy-button-to-config-props[]
+
+
+[.description]
+--
+The path used for ingesting traces in the OpenTelemetry integration for Langfuse, relative to the base URL.
+
+
+ifdef::add-copy-button-to-env-var[]
+Environment variable: env_var_with_copy_button:+++QUARKUS_AI_TELEMETRY_LANGFUSE_OTEL_TRACE_INGESTION_PATH+++[]
+endif::add-copy-button-to-env-var[]
+ifndef::add-copy-button-to-env-var[]
+Environment variable: `+++QUARKUS_AI_TELEMETRY_LANGFUSE_OTEL_TRACE_INGESTION_PATH+++`
+endif::add-copy-button-to-env-var[]
+--
+|string
+|`+++api/public/otel/v1/traces+++`
+
+a| [[quarkus-ai-telemetry-langfuse_quarkus-ai-telemetry-langfuse-otel-trace-ingestion-url]] [.property-path]##link:#quarkus-ai-telemetry-langfuse_quarkus-ai-telemetry-langfuse-otel-trace-ingestion-url[`+++quarkus.ai-telemetry.langfuse.otel.trace-ingestion-url+++`]##
+ifdef::add-copy-button-to-config-props[]
+config_property_copy_button:+++quarkus.ai-telemetry.langfuse.otel.trace-ingestion-url+++[]
+endif::add-copy-button-to-config-props[]
+
+
+[.description]
+--
+The full URL used for ingesting traces in the OpenTelemetry integration for Langfuse. The URL points to the endpoint where trace data is exported.
+
+
+ifdef::add-copy-button-to-env-var[]
+Environment variable: env_var_with_copy_button:+++QUARKUS_AI_TELEMETRY_LANGFUSE_OTEL_TRACE_INGESTION_URL+++[]
+endif::add-copy-button-to-env-var[]
+ifndef::add-copy-button-to-env-var[]
+Environment variable: `+++QUARKUS_AI_TELEMETRY_LANGFUSE_OTEL_TRACE_INGESTION_URL+++`
+endif::add-copy-button-to-env-var[]
+--
+|string
+|`+++${quarkus.ai-telemetry.langfuse.base-url}/${quarkus.ai-telemetry.langfuse.otel.trace-ingestion-path}+++`
+
+a| [[quarkus-ai-telemetry-langfuse_quarkus-ai-telemetry-langfuse-otel-span-filter]] [.property-path]##link:#quarkus-ai-telemetry-langfuse_quarkus-ai-telemetry-langfuse-otel-span-filter[`+++quarkus.ai-telemetry.langfuse.otel.span-filter+++`]##
+ifdef::add-copy-button-to-config-props[]
+config_property_copy_button:+++quarkus.ai-telemetry.langfuse.otel.span-filter+++[]
+endif::add-copy-button-to-config-props[]
+
+
+[.description]
+--
+Retrieves the configured span filter type used for OpenTelemetry integration within Langfuse. The span filter determines which spans are included based on their context or relevance to specific operations, such as AI-related activities.
+
+
+ifdef::add-copy-button-to-env-var[]
+Environment variable: env_var_with_copy_button:+++QUARKUS_AI_TELEMETRY_LANGFUSE_OTEL_SPAN_FILTER+++[]
+endif::add-copy-button-to-env-var[]
+ifndef::add-copy-button-to-env-var[]
+Environment variable: `+++QUARKUS_AI_TELEMETRY_LANGFUSE_OTEL_SPAN_FILTER+++`
+endif::add-copy-button-to-env-var[]
+--
+a|`all`, `ai-only`
+|`+++ai-only+++`
+
+a| [[quarkus-ai-telemetry-langfuse_quarkus-ai-telemetry-langfuse-otel-tls-configuration-name]] [.property-path]##link:#quarkus-ai-telemetry-langfuse_quarkus-ai-telemetry-langfuse-otel-tls-configuration-name[`+++quarkus.ai-telemetry.langfuse.otel.tls-configuration-name+++`]##
+ifdef::add-copy-button-to-config-props[]
+config_property_copy_button:+++quarkus.ai-telemetry.langfuse.otel.tls-configuration-name+++[]
+endif::add-copy-button-to-config-props[]
+
+
+[.description]
+--
+The name of the TLS configuration from the Quarkus TLS registry (`quarkus.tls.<name>.++*++`) used by the dedicated Langfuse OpenTelemetry exporter when `quarkus.ai-telemetry.langfuse.otel.export-target=ALL` and the Langfuse base URL uses `https`.
+
+Defaults to the TLS configuration name of the Quarkus OpenTelemetry traces exporter (`quarkus.otel.exporter.otlp.traces.tls-configuration-name`). If neither is set, the default TLS configuration is used. For an `https` base URL, startup fails if the named configuration does not exist. For an `http` base URL this setting is ignored and no TLS configuration is looked up.
+
+This setting is ignored when `quarkus.ai-telemetry.langfuse.otel.export-target=LANGFUSE_ONLY`. In that mode the standard Quarkus OpenTelemetry exporter, and therefore its `quarkus.otel.exporter.otlp.++*++` TLS settings, is used.
+
+
+ifdef::add-copy-button-to-env-var[]
+Environment variable: env_var_with_copy_button:+++QUARKUS_AI_TELEMETRY_LANGFUSE_OTEL_TLS_CONFIGURATION_NAME+++[]
+endif::add-copy-button-to-env-var[]
+ifndef::add-copy-button-to-env-var[]
+Environment variable: `+++QUARKUS_AI_TELEMETRY_LANGFUSE_OTEL_TLS_CONFIGURATION_NAME+++`
+endif::add-copy-button-to-env-var[]
+--
+|string
+|`+++${quarkus.otel.exporter.otlp.traces.tls-configuration-name:}+++`
+
+a| [[quarkus-ai-telemetry-langfuse_quarkus-ai-telemetry-langfuse-otel-proxy-options-enabled]] [.property-path]##link:#quarkus-ai-telemetry-langfuse_quarkus-ai-telemetry-langfuse-otel-proxy-options-enabled[`+++quarkus.ai-telemetry.langfuse.otel.proxy-options.enabled+++`]##
+ifdef::add-copy-button-to-config-props[]
+config_property_copy_button:+++quarkus.ai-telemetry.langfuse.otel.proxy-options.enabled+++[]
+endif::add-copy-button-to-config-props[]
+
+
+[.description]
+--
+Whether the dedicated Langfuse OpenTelemetry exporter connects through a proxy.
+
+If enabled and `quarkus.ai-telemetry.langfuse.otel.proxy-options.host` is not set, the proxy is read from the JDK system properties `https.proxyHost`, `https.proxyPort`, `https.proxyUser` and `https.proxyPassword`, or from their `http.++*++` counterparts for an `http` Langfuse URL. If those are not set either, no proxy is used.
+
+
+ifdef::add-copy-button-to-env-var[]
+Environment variable: env_var_with_copy_button:+++QUARKUS_AI_TELEMETRY_LANGFUSE_OTEL_PROXY_OPTIONS_ENABLED+++[]
+endif::add-copy-button-to-env-var[]
+ifndef::add-copy-button-to-env-var[]
+Environment variable: `+++QUARKUS_AI_TELEMETRY_LANGFUSE_OTEL_PROXY_OPTIONS_ENABLED+++`
+endif::add-copy-button-to-env-var[]
+--
+|boolean
+|`+++false+++`
+
+a| [[quarkus-ai-telemetry-langfuse_quarkus-ai-telemetry-langfuse-otel-proxy-options-host]] [.property-path]##link:#quarkus-ai-telemetry-langfuse_quarkus-ai-telemetry-langfuse-otel-proxy-options-host[`+++quarkus.ai-telemetry.langfuse.otel.proxy-options.host+++`]##
+ifdef::add-copy-button-to-config-props[]
+config_property_copy_button:+++quarkus.ai-telemetry.langfuse.otel.proxy-options.host+++[]
+endif::add-copy-button-to-config-props[]
+
+
+[.description]
+--
+The proxy host.
+
+
+ifdef::add-copy-button-to-env-var[]
+Environment variable: env_var_with_copy_button:+++QUARKUS_AI_TELEMETRY_LANGFUSE_OTEL_PROXY_OPTIONS_HOST+++[]
+endif::add-copy-button-to-env-var[]
+ifndef::add-copy-button-to-env-var[]
+Environment variable: `+++QUARKUS_AI_TELEMETRY_LANGFUSE_OTEL_PROXY_OPTIONS_HOST+++`
+endif::add-copy-button-to-env-var[]
+--
+|string
+|
+
+a| [[quarkus-ai-telemetry-langfuse_quarkus-ai-telemetry-langfuse-otel-proxy-options-port]] [.property-path]##link:#quarkus-ai-telemetry-langfuse_quarkus-ai-telemetry-langfuse-otel-proxy-options-port[`+++quarkus.ai-telemetry.langfuse.otel.proxy-options.port+++`]##
+ifdef::add-copy-button-to-config-props[]
+config_property_copy_button:+++quarkus.ai-telemetry.langfuse.otel.proxy-options.port+++[]
+endif::add-copy-button-to-config-props[]
+
+
+[.description]
+--
+The proxy port. If not set, the Vert.x default proxy port (`3128`) is used.
+
+
+ifdef::add-copy-button-to-env-var[]
+Environment variable: env_var_with_copy_button:+++QUARKUS_AI_TELEMETRY_LANGFUSE_OTEL_PROXY_OPTIONS_PORT+++[]
+endif::add-copy-button-to-env-var[]
+ifndef::add-copy-button-to-env-var[]
+Environment variable: `+++QUARKUS_AI_TELEMETRY_LANGFUSE_OTEL_PROXY_OPTIONS_PORT+++`
+endif::add-copy-button-to-env-var[]
+--
+|int
+|
+
+a| [[quarkus-ai-telemetry-langfuse_quarkus-ai-telemetry-langfuse-otel-proxy-options-username]] [.property-path]##link:#quarkus-ai-telemetry-langfuse_quarkus-ai-telemetry-langfuse-otel-proxy-options-username[`+++quarkus.ai-telemetry.langfuse.otel.proxy-options.username+++`]##
+ifdef::add-copy-button-to-config-props[]
+config_property_copy_button:+++quarkus.ai-telemetry.langfuse.otel.proxy-options.username+++[]
+endif::add-copy-button-to-config-props[]
+
+
+[.description]
+--
+The proxy username.
+
+
+ifdef::add-copy-button-to-env-var[]
+Environment variable: env_var_with_copy_button:+++QUARKUS_AI_TELEMETRY_LANGFUSE_OTEL_PROXY_OPTIONS_USERNAME+++[]
+endif::add-copy-button-to-env-var[]
+ifndef::add-copy-button-to-env-var[]
+Environment variable: `+++QUARKUS_AI_TELEMETRY_LANGFUSE_OTEL_PROXY_OPTIONS_USERNAME+++`
+endif::add-copy-button-to-env-var[]
+--
+|string
+|
+
+a| [[quarkus-ai-telemetry-langfuse_quarkus-ai-telemetry-langfuse-otel-proxy-options-password]] [.property-path]##link:#quarkus-ai-telemetry-langfuse_quarkus-ai-telemetry-langfuse-otel-proxy-options-password[`+++quarkus.ai-telemetry.langfuse.otel.proxy-options.password+++`]##
+ifdef::add-copy-button-to-config-props[]
+config_property_copy_button:+++quarkus.ai-telemetry.langfuse.otel.proxy-options.password+++[]
+endif::add-copy-button-to-config-props[]
+
+
+[.description]
+--
+The proxy password.
+
+
+ifdef::add-copy-button-to-env-var[]
+Environment variable: env_var_with_copy_button:+++QUARKUS_AI_TELEMETRY_LANGFUSE_OTEL_PROXY_OPTIONS_PASSWORD+++[]
+endif::add-copy-button-to-env-var[]
+ifndef::add-copy-button-to-env-var[]
+Environment variable: `+++QUARKUS_AI_TELEMETRY_LANGFUSE_OTEL_PROXY_OPTIONS_PASSWORD+++`
+endif::add-copy-button-to-env-var[]
+--
+|string
+|
+
+a| [[quarkus-ai-telemetry-langfuse_quarkus-ai-telemetry-langfuse-api-default-page-size]] [.property-path]##link:#quarkus-ai-telemetry-langfuse_quarkus-ai-telemetry-langfuse-api-default-page-size[`+++quarkus.ai-telemetry.langfuse.api.default-page-size+++`]##
+ifdef::add-copy-button-to-config-props[]
+config_property_copy_button:+++quarkus.ai-telemetry.langfuse.api.default-page-size+++[]
+endif::add-copy-button-to-config-props[]
+
+
+[.description]
+--
+Default number of items requested per page when traversing a page-addressed collection, such as models, datasets, LLM connections or score configs.
+
+Langfuse caps this per endpoint (most allow at most `100`); a value above an endpoint's cap is rejected by the server rather than by this extension.
+
+
+ifdef::add-copy-button-to-env-var[]
+Environment variable: env_var_with_copy_button:+++QUARKUS_AI_TELEMETRY_LANGFUSE_API_DEFAULT_PAGE_SIZE+++[]
+endif::add-copy-button-to-env-var[]
+ifndef::add-copy-button-to-env-var[]
+Environment variable: `+++QUARKUS_AI_TELEMETRY_LANGFUSE_API_DEFAULT_PAGE_SIZE+++`
+endif::add-copy-button-to-env-var[]
+--
+|int
+|`+++50+++`
+
+a| [[quarkus-ai-telemetry-langfuse_quarkus-ai-telemetry-langfuse-api-default-batch-size]] [.property-path]##link:#quarkus-ai-telemetry-langfuse_quarkus-ai-telemetry-langfuse-api-default-batch-size[`+++quarkus.ai-telemetry.langfuse.api.default-batch-size+++`]##
+ifdef::add-copy-button-to-config-props[]
+config_property_copy_button:+++quarkus.ai-telemetry.langfuse.api.default-batch-size+++[]
+endif::add-copy-button-to-config-props[]
+
+
+[.description]
+--
+Default number of items requested per batch when traversing a cursor-addressed collection, such as evaluation rules.
+
+Langfuse caps this per endpoint (most allow at most `100`); a value above an endpoint's cap is rejected by the server rather than by this extension.
+
+
+ifdef::add-copy-button-to-env-var[]
+Environment variable: env_var_with_copy_button:+++QUARKUS_AI_TELEMETRY_LANGFUSE_API_DEFAULT_BATCH_SIZE+++[]
+endif::add-copy-button-to-env-var[]
+ifndef::add-copy-button-to-env-var[]
+Environment variable: `+++QUARKUS_AI_TELEMETRY_LANGFUSE_API_DEFAULT_BATCH_SIZE+++`
+endif::add-copy-button-to-env-var[]
+--
+|int
+|`+++50+++`
+
+a| [[quarkus-ai-telemetry-langfuse_quarkus-ai-telemetry-langfuse-api-delete-concurrency]] [.property-path]##link:#quarkus-ai-telemetry-langfuse_quarkus-ai-telemetry-langfuse-api-delete-concurrency[`+++quarkus.ai-telemetry.langfuse.api.delete-concurrency+++`]##
+ifdef::add-copy-button-to-config-props[]
+config_property_copy_button:+++quarkus.ai-telemetry.langfuse.api.delete-concurrency+++[]
+endif::add-copy-button-to-config-props[]
+
+
+[.description]
+--
+Maximum number of deletes a single batch delete operation runs at once.
+
+Langfuse has no bulk delete endpoint, so `deleteById`, `deleteByName` and `deleteByProvider` delete one resource per request. This caps how many of those requests are in flight for one call; it is neither a thread pool size nor a limit on how many identifiers may be passed. Langfuse rate-limits, and an unbounded fan-out simply manufactures the `429` responses that the returned result would then report as failures.
+
+A value of `1` runs the deletes strictly one at a time on the calling thread, with no fan-out at all, which is useful for deterministic debugging or a rate-limit-sensitive instance. Values below `1` are clamped to `1` rather than rejected.
+
+This setting changes only timing and the order requests interleave. The outcome reported for every identifier is identical at any value, and validation, deduplication and the deleted/not-found/failed contract are unaffected by it.
+
+
+ifdef::add-copy-button-to-env-var[]
+Environment variable: env_var_with_copy_button:+++QUARKUS_AI_TELEMETRY_LANGFUSE_API_DELETE_CONCURRENCY+++[]
+endif::add-copy-button-to-env-var[]
+ifndef::add-copy-button-to-env-var[]
+Environment variable: `+++QUARKUS_AI_TELEMETRY_LANGFUSE_API_DELETE_CONCURRENCY+++`
+endif::add-copy-button-to-env-var[]
+--
+|int
+|`+++4+++`
+
+|===
+
+ifndef::no-duration-note[]
+[NOTE]
+[id=duration-note-anchor-quarkus-ai-telemetry-langfuse_quarkus-ai-telemetry]
+.About the Duration format
+====
+To write duration values, use the standard `java.time.Duration` format.
+See the link:https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/time/Duration.html#parse(java.lang.CharSequence)[Duration#parse() Java API documentation] for more information.
+
+You can also use a simplified format, starting with a number:
+
+* If the value is only a number, it represents time in seconds.
+* If the value is a number followed by `ms`, it represents time in milliseconds.
+
+In other cases, the simplified format is translated to the `java.time.Duration` format for parsing:
+
+* If the value is a number followed by `h`, `m`, or `s`, it is prefixed with `PT`.
+* If the value is a number followed by `d`, it is prefixed with `P`.
+====
+endif::no-duration-note[]
