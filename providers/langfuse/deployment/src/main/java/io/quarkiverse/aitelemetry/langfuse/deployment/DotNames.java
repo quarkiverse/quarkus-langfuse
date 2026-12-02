@@ -13,7 +13,7 @@ public final class DotNames {
     public static final DotName LANGFUSE_API = DotName.createSimple(LangfuseApi.class);
     public static final DotName LANGFUSE_CONFIG = DotName.createSimple(LangfuseConfig.class);
     public static final DotName LANGFUSE_SPAN_PROCESSOR = DotName
-            .createSimple("io.quarkiverse.aitelemetry.langfuse.runtime.otel.LangfuseSpanProcessor");
+            .createSimple("io.quarkiverse.aitelemetry.langfuse.otel.LangfuseSpanProcessor");
     public static final DotName SPAN_PROCESSOR = DotName.createSimple("io.opentelemetry.sdk.trace.SpanProcessor");
     public static final DotName OTEL_RUNTIME_CONFIG = DotName
             .createSimple("io.quarkus.opentelemetry.runtime.config.runtime.OTelRuntimeConfig");

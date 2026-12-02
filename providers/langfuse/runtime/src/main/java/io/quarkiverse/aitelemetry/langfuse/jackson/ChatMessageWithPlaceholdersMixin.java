@@ -1,4 +1,4 @@
-package io.quarkiverse.aitelemetry.langfuse.runtime.jackson;
+package io.quarkiverse.aitelemetry.langfuse.jackson;
 
 import io.quarkiverse.aitelemetry.langfuse.api.model.ChatMessage;
 import io.quarkiverse.aitelemetry.langfuse.api.model.ChatMessageWithPlaceholders;

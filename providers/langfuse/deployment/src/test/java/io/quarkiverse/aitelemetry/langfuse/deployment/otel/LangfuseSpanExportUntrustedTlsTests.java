@@ -18,7 +18,7 @@ import org.junit.jupiter.api.extension.RegisterExtension;
 import io.opentelemetry.api.trace.Tracer;
 import io.opentelemetry.semconv.incubating.GenAiIncubatingAttributes;
 import io.quarkiverse.aitelemetry.langfuse.config.LangfuseConfig;
-import io.quarkiverse.aitelemetry.langfuse.runtime.otel.LangfuseSpanProcessor;
+import io.quarkiverse.aitelemetry.langfuse.otel.LangfuseSpanProcessor;
 import io.quarkus.test.QuarkusExtensionTest;
 
 /**
@@ -26,7 +26,7 @@ import io.quarkus.test.QuarkusExtensionTest;
  * must fail and exactly one warning naming the target URL and carrying the cause must be logged.
  */
 class LangfuseSpanExportUntrustedTlsTests {
-    private static final String FAILURE_LOGGER = "io.quarkiverse.aitelemetry.langfuse.runtime.otel.FailureLoggingSpanExporter";
+    private static final String FAILURE_LOGGER = "io.quarkiverse.aitelemetry.langfuse.otel.FailureLoggingSpanExporter";
     private static final HttpsLangfuseServer LANGFUSE = new HttpsLangfuseServer();
 
     @RegisterExtension

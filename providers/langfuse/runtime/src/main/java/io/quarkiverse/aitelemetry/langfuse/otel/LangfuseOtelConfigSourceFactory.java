@@ -1,4 +1,4 @@
-package io.quarkiverse.aitelemetry.langfuse.runtime.otel;
+package io.quarkiverse.aitelemetry.langfuse.otel;
 
 import java.nio.charset.StandardCharsets;
 import java.util.Base64;

@@ -1,4 +1,4 @@
-package io.quarkiverse.aitelemetry.langfuse.runtime.otel;
+package io.quarkiverse.aitelemetry.langfuse.otel;
 
 import io.quarkus.runtime.configuration.ConfigBuilder;
 import io.smallrye.config.SmallRyeConfigBuilder;

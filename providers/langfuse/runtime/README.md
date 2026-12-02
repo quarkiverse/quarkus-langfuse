@@ -13,7 +13,7 @@ Quarkus splits an extension into a runtime module (code that runs in the applica
 - Configuration in `io.quarkiverse.aitelemetry.langfuse.config` (prefix `quarkus.ai-telemetry.langfuse`)
 - CDI bean creators in `io.quarkiverse.aitelemetry.langfuse.runtime` for `LangfuseApi` and the Quarkus Langfuse clients, and the Quarkus HTTP client in `io.quarkiverse.aitelemetry.langfuse.client`
 - The higher-level `LangfuseOperations` / `AsyncLangfuseOperations` API in `io.quarkiverse.aitelemetry.langfuse.api`
-- OpenTelemetry span export in `io.quarkiverse.aitelemetry.langfuse.runtime.otel`, LangChain4j support in `...runtime.langchain4j` and the Jackson mixin in `...runtime.jackson`
+- OpenTelemetry span export in `io.quarkiverse.aitelemetry.langfuse.otel`, LangChain4j support in `...langfuse.langchain4j` and the Jackson mixin in `...langfuse.jackson`
 - `META-INF/quarkus-extension.yaml`, the extension descriptor, whose `guide` points at the [Langfuse documentation](../../../docs/modules/ROOT/pages/langfuse/index.adoc)
 
 The compiled classes of the [client](../client/README.md) module are unpacked into this module's JAR during `prepare-package`.

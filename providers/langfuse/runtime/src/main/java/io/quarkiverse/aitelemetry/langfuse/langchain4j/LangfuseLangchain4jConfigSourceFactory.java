@@ -1,4 +1,4 @@
-package io.quarkiverse.aitelemetry.langfuse.runtime.langchain4j;
+package io.quarkiverse.aitelemetry.langfuse.langchain4j;
 
 import java.util.List;
 import java.util.Map;

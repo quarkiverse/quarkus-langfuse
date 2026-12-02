@@ -1,4 +1,4 @@
-package io.quarkiverse.aitelemetry.langfuse.runtime.otel;
+package io.quarkiverse.aitelemetry.langfuse.otel;
 
 import java.util.ArrayList;
 import java.util.List;
