@@ -50,6 +50,6 @@
   "skipCi": false,
   "repoType": "github",
   "repoHost": "https://github.com",
-  "projectName": "quarkus-langfuse",
+  "projectName": "quarkus-ai-telemetry",
   "projectOwner": "quarkiverse"
 }
