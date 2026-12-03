@@ -73,3 +73,4 @@ release.properties
 
 # jbang cache created while generating the docs
 docs/.jbang/
+/.quarkus/cli/plugins/quarkus-cli-catalog.json
