@@ -5,7 +5,8 @@ displayName: Migrate quarkus.langfuse.* config keys, value references and log ca
 description: >-
   Renames quarkus.langfuse.* to quarkus.ai-telemetry.langfuse.* in application*.properties, application*.yml,
   application*.yaml (profile files and %profile keys included) and META-INF/microprofile-config.properties, rewrites
-  ${quarkus.langfuse.*} references in values, and moves quoted quarkus.log.category keys in .properties files to the
+  ${quarkus.langfuse.*} references in values, renames flat quarkus.langfuse.* keys in src/main/kubernetes manifests
+  (ConfigMap data), and moves quoted quarkus.log.category keys in .properties files to the
   renamed packages. YAML files are reformatted and comments under the moved section are lost, so review the diff.
 tags:
   - quarkus
@@ -31,6 +32,16 @@ recipeList:
       regex: true
       caseSensitive: true
       filePattern: "**/application*.properties;**/application*.yml;**/application*.yaml;**/META-INF/microprofile-config.properties"
+  # ConfigMap data in src/main/kubernetes (Quarkus generates its manifests from that folder) holds the keys as flat,
+  # dotted YAML keys, which the env-var step below doesn't see. Only a key at the start of a line (optionally quoted)
+  # is renamed, so hostnames, URLs and values that merely contain the text stay as they are. The lookbehind is
+  # bounded because Java rejects an unbounded one; 40 columns is far deeper than any manifest nests a data key.
+  - org.openrewrite.text.FindAndReplace:
+      find: (?m)(?<=^[ \t]{0,40}[\"']?)quarkus\.langfuse\.
+      replace: quarkus.ai-telemetry.langfuse.
+      regex: true
+      caseSensitive: true
+      filePattern: "**/src/main/kubernetes/*.yml;**/src/main/kubernetes/*.yaml"
   # ChangePackage rewrites quoted log categories in YAML but not in .properties. Ordered like the package steps:
   # the specific runtime.* packages and com.langfuse.* first, the bare io.quarkiverse.langfuse last.
   - org.openrewrite.text.FindAndReplace:

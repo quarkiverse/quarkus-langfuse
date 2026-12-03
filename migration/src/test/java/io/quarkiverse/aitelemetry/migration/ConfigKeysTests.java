@@ -200,6 +200,47 @@ class ConfigKeysTests implements RewriteTest {
                         spec -> spec.path("src/main/resources/application.yaml")));
     }
 
+    @Test
+    void kubernetesConfigMapKeys() {
+        rewriteRun(
+                yaml("""
+                        apiVersion: v1
+                        kind: ConfigMap
+                        metadata:
+                          name: app-config
+                        data:
+                          quarkus.langfuse.base-url: http://langfuse-web:3000
+                          "quarkus.langfuse.public-key": pk
+                          'quarkus.langfuse.secret-key': sk
+                          quarkus.http.port: "8080"
+                          other: https://quarkus.langfuse.example.com/quarkus.langfuse.x
+                        """,
+                        """
+                                apiVersion: v1
+                                kind: ConfigMap
+                                metadata:
+                                  name: app-config
+                                data:
+                                  quarkus.ai-telemetry.langfuse.base-url: http://langfuse-web:3000
+                                  "quarkus.ai-telemetry.langfuse.public-key": pk
+                                  'quarkus.ai-telemetry.langfuse.secret-key': sk
+                                  quarkus.http.port: "8080"
+                                  other: https://quarkus.langfuse.example.com/quarkus.langfuse.x
+                                """.stripIndent(),
+                        spec -> spec.path("src/main/kubernetes/dependencies.yml")),
+                yaml("data:\n  quarkus.langfuse.base-url: x\n",
+                        "data:\n  quarkus.ai-telemetry.langfuse.base-url: x\n",
+                        spec -> spec.path("app/src/main/kubernetes/openshift.yaml")));
+    }
+
+    @Test
+    void kubernetesKeysOutsideTheFolderStayUntouched() {
+        // Manifests elsewhere (k8s/, helm/, CI) are manual steps, as for the env vars
+        rewriteRun(
+                yaml("data:\n  quarkus.langfuse.base-url: x\n", spec -> spec.path("k8s/configmap.yaml")),
+                yaml("data:\n  quarkus.langfuse.base-url: x\n", spec -> spec.path(".github/workflows/ci.yml")));
+    }
+
     private String assertMigrated(String actual) {
         assertThat(actual)
                 .contains("ai-telemetry")
