@@ -18,7 +18,7 @@ class RecipeScaffoldTests {
     void projectVersionIsFilledInIntoTheRecipeYaml() {
         // Surefire passes the real project version, so this also fails if resource filtering stops working
         assertThat(activateEntryPoint().getDescription())
-                .contains(System.getProperty("project.version"))
+                .contains(System.getProperty("migration.project.version"))
                 .doesNotContain("@project.version@");
     }
 

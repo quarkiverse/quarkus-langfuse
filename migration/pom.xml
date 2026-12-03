@@ -151,7 +151,11 @@
 				<artifactId>maven-surefire-plugin</artifactId>
 				<configuration>
 					<systemPropertyVariables>
-						<project.version>${project.version}</project.version>
+						<!--
+							Not named project.version: OpenRewrite's POM resolver falls back to system properties, so ${project.version}
+							in third-party BOMs (Quarkus, Vert.x) would resolve to our version and fail to download.
+						-->
+						<migration.project.version>${project.version}</migration.project.version>
 					</systemPropertyVariables>
 				</configuration>
 			</plugin>

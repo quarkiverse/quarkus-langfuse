@@ -12,7 +12,7 @@ It is not a Quarkus extension, and it is not part of the BOM.
 
 ## Status
 
-Scaffold only. The module builds, filters the project version into the recipe YAML and registers the entry-point recipe, but the recipe list is still empty. The migration steps are added one at a time.
+In progress. The entry-point recipe `MigrateFromQuarkusLangfuse` is registered but its recipe list is still empty. The migration steps are added one at a time; so far `MigrateMavenDependencies` (Maven coordinates and the BOM import) exists, and the entry point composes it in a later step.
 
 ## Versioning
 
