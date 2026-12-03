@@ -66,7 +66,7 @@ Import the `quarkus-ai-telemetry-bom` to manage the versions of every provider a
 
 Provider-specific installation, configuration and usage are described in each provider's documentation, for example xref:langfuse/index.adoc#_installation[Langfuse].
 
-NOTE: Releases up to 0.10.0 were published as `io.quarkiverse.langfuse:quarkus-langfuse`. See xref:langfuse/compatibility.adoc#_artifact_and_configuration_migration[the Langfuse migration notes] when upgrading.
+NOTE: Releases up to 0.10.0 were published as `io.quarkiverse.langfuse:quarkus-langfuse`. See xref:langfuse/migrating-from-quarkus-langfuse.adoc[Migrating from quarkus-langfuse] when upgrading. An OpenRewrite recipe automates it.
 
 == Contributing a Provider
 

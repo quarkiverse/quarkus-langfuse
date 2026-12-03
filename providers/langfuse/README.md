@@ -45,19 +45,9 @@ The **0.10.0 and later** releases of the extension require **Java 21 or later**,
 
 The Langfuse v4 OpenAPI spec uses the `const` keyword (an OpenAPI 3.1 feature) while declaring version 3.0.1. The `openapi-generator-maven-plugin` cannot validate the spec with this incompatibility, so `skipValidateSpec` is set to `true` in the `quarkus-ai-telemetry-langfuse-client` module's POM (`providers/langfuse/client/pom.xml`). This does not affect code generation -- only the upfront validation check is bypassed. This is tracked upstream as [openapi-generator#10445](https://github.com/OpenAPITools/openapi-generator/issues/10445).
 
-### Artifact and configuration migration
+### Migrating from `quarkus-langfuse`
 
-Releases up to 0.10.0 were published as `io.quarkiverse.langfuse:quarkus-langfuse`. The extension is now published as `io.quarkiverse.aitelemetry:quarkus-ai-telemetry-langfuse`, so update the dependency coordinates when upgrading.
-
-The configuration prefix moved from `quarkus.langfuse.*` to `quarkus.ai-telemetry.langfuse.*` (environment variables from `QUARKUS_LANGFUSE_*` to `QUARKUS_AI_TELEMETRY_LANGFUSE_*`). Rename every Langfuse property when upgrading.
-
-### Java package migration
-
-The Java packages moved to `io.quarkiverse.aitelemetry.langfuse`. When upgrading from 0.10.0 or earlier, replace these import prefixes:
-
-- `com.langfuse.api` → `io.quarkiverse.aitelemetry.langfuse.api`
-- `com.langfuse.testcontainers` → `io.quarkiverse.aitelemetry.langfuse.testcontainers`
-- `io.quarkiverse.langfuse` → `io.quarkiverse.aitelemetry.langfuse`
+Releases up to 0.10.0 were published as `io.quarkiverse.langfuse:quarkus-langfuse`, with the `quarkus.langfuse.*` configuration prefix and the `com.langfuse.*` and `io.quarkiverse.langfuse` Java packages. The `quarkus-ai-telemetry-migration` OpenRewrite recipe migrates dependencies, configuration, environment variables in repository files and Java and Kotlin sources in one run. See [Migrating from quarkus-langfuse](https://docs.quarkiverse.io/quarkus-ai-telemetry/dev/langfuse/migrating-from-quarkus-langfuse.html) for the commands, the limits and the steps to follow by hand.
 
 The extension capability is now `io.quarkiverse.aitelemetry.langfuse`. The extension still provides the old `io.quarkiverse.langfuse` capability for compatibility, but it is deprecated and will be removed in a future release.
 

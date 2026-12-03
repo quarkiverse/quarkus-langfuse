@@ -44,7 +44,7 @@ Import the `quarkus-ai-telemetry-bom` to manage the versions of every provider a
 
 ## Migrating from `quarkus-langfuse`
 
-The project was renamed from `quarkus-langfuse`. Releases up to 0.10.0 were published under the old coordinates, configuration prefix and Java packages. See the [Langfuse migration notes](providers/langfuse/README.md#artifact-and-configuration-migration).
+The project was renamed from `quarkus-langfuse`. Releases up to 0.10.0 were published under the old coordinates, configuration prefix and Java packages. An [OpenRewrite recipe](migration/README.md) migrates a project in one run; see [Migrating from quarkus-langfuse](https://docs.quarkiverse.io/quarkus-ai-telemetry/dev/langfuse/migrating-from-quarkus-langfuse.html) for the commands, the limits and the manual steps.
 
 ## Documentation
 
