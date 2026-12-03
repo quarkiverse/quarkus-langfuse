@@ -23,6 +23,7 @@ quarkus-ai-telemetry-parent/
 ├── bom                              # quarkus-ai-telemetry-bom (parentless; manages the runtime and deployment artifacts)
 ├── providers/                       # quarkus-ai-telemetry-providers-parent
 │   └── <provider>/                  # quarkus-ai-telemetry-<provider>-parent (today: langfuse)
+├── migration                        # quarkus-ai-telemetry-migration (OpenRewrite recipe for users of quarkus-langfuse)
 ├── integration-tests/               # quarkus-ai-telemetry-integration-tests
 │   └── providers/                   # quarkus-ai-telemetry-integration-tests-providers
 │       └── <provider>/              # quarkus-ai-telemetry-integration-tests-<provider> (shared IT config)

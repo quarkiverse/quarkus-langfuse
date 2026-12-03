@@ -1,0 +1,58 @@
+---
+type: specs.openrewrite.org/v1beta/recipe
+name: io.quarkiverse.aitelemetry.migration.AddGradleBom
+displayName: Add the Quarkus AI Telemetry BOM to Gradle builds that use quarkus-langfuse
+description: >-
+  Adds quarkus-ai-telemetry-bom @project.version@ as a platform, only to build files that declare quarkus-langfuse.
+  The precondition matches the OLD coordinates, so this recipe must run before the dependencies are renamed.
+tags:
+  - quarkus
+  - langfuse
+  - gradle
+preconditions:
+  - org.openrewrite.gradle.search.FindDependency:
+      groupId: io.quarkiverse.langfuse
+      artifactId: quarkus-langfuse*
+recipeList:
+  - org.openrewrite.gradle.AddPlatformDependency:
+      groupId: io.quarkiverse.aitelemetry
+      artifactId: quarkus-ai-telemetry-bom
+      version: "@project.version@"
+---
+type: specs.openrewrite.org/v1beta/recipe
+name: io.quarkiverse.aitelemetry.migration.MigrateGradleDependencies
+displayName: Migrate Gradle dependencies from quarkus-langfuse
+description: >-
+  Renames the quarkus-langfuse dependencies to quarkus-ai-telemetry-langfuse, adds quarkus-ai-telemetry-bom
+  @project.version@ as a platform so the dependencies need no version, removes the old versions and the variables
+  and gradle.properties entries only they used, and migrates version catalogs in place. The project is clean after a
+  single run.
+tags:
+  - quarkus
+  - langfuse
+  - gradle
+recipeList:
+  # The BOM gate and the version removal match the OLD coordinates, so both run before the rename
+  - io.quarkiverse.aitelemetry.migration.AddGradleBom
+  - io.quarkiverse.aitelemetry.migration.RemoveGradleDependencyVersions:
+      groupId: io.quarkiverse.langfuse
+      artifactIdPattern: quarkus-langfuse*
+  - io.quarkiverse.aitelemetry.migration.MigrateVersionCatalog:
+      oldGroupId: io.quarkiverse.langfuse
+      oldArtifactIdPrefix: quarkus-langfuse
+      newGroupId: io.quarkiverse.aitelemetry
+      newArtifactIdPrefix: quarkus-ai-telemetry-langfuse
+      newVersion: "@project.version@"
+  # newVersion only applies to declarations that still carry a version (outside a top-level dependencies block)
+  - org.openrewrite.gradle.ChangeDependency:
+      oldGroupId: io.quarkiverse.langfuse
+      oldArtifactId: quarkus-langfuse
+      newGroupId: io.quarkiverse.aitelemetry
+      newArtifactId: quarkus-ai-telemetry-langfuse
+      newVersion: "@project.version@"
+  - org.openrewrite.gradle.ChangeDependency:
+      oldGroupId: io.quarkiverse.langfuse
+      oldArtifactId: quarkus-langfuse-deployment
+      newGroupId: io.quarkiverse.aitelemetry
+      newArtifactId: quarkus-ai-telemetry-langfuse-deployment
+      newVersion: "@project.version@"

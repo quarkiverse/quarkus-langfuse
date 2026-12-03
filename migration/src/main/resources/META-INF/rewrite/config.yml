@@ -1,0 +1,89 @@
+---
+type: specs.openrewrite.org/v1beta/recipe
+name: io.quarkiverse.aitelemetry.migration.MigrateConfigKeys
+displayName: Migrate quarkus.langfuse.* config keys, value references and log categories
+description: >-
+  Renames quarkus.langfuse.* to quarkus.ai-telemetry.langfuse.* in application*.properties, application*.yml,
+  application*.yaml (profile files and %profile keys included) and META-INF/microprofile-config.properties, rewrites
+  ${quarkus.langfuse.*} references in values, renames flat quarkus.langfuse.* keys in src/main/kubernetes manifests
+  (ConfigMap data), and moves quoted quarkus.log.category keys in .properties files to the
+  renamed packages. YAML files are reformatted and comments under the moved section are lost, so review the diff.
+tags:
+  - quarkus
+  - langfuse
+  - configuration
+recipeList:
+  # The defaults miss profile files such as application-dev.yaml, so the patterns are spelled out
+  - org.openrewrite.quarkus.ChangeQuarkusPropertyKey:
+      oldPropertyKey: quarkus\.langfuse\.(.*)
+      newPropertyKey: quarkus.ai-telemetry.langfuse.$1
+      changeAllProfiles: true
+      pathExpressions:
+        - "**/application*.properties"
+        - "**/application*.yml"
+        - "**/application*.yaml"
+        - "**/META-INF/microprofile-config.properties"
+  # Every FindAndReplace below turns the file into plain text, so it must run after ChangeQuarkusPropertyKey.
+  # Regex with a lookbehind: the plain-text form corrupts a "$" in the replacement (openrewrite/rewrite#10290, fixed
+  # upstream in #10291 but not in the releases on Maven Central), and this form needs none.
+  - org.openrewrite.text.FindAndReplace:
+      find: (?<=\$\{)quarkus\.langfuse\.
+      replace: quarkus.ai-telemetry.langfuse.
+      regex: true
+      caseSensitive: true
+      filePattern: "**/application*.properties;**/application*.yml;**/application*.yaml;**/META-INF/microprofile-config.properties"
+  # ConfigMap data in src/main/kubernetes (Quarkus generates its manifests from that folder) holds the keys as flat,
+  # dotted YAML keys, which the env-var step below doesn't see. Only a key at the start of a line (optionally quoted)
+  # is renamed, so hostnames, URLs and values that merely contain the text stay as they are. The lookbehind is
+  # bounded because Java rejects an unbounded one; 40 columns is far deeper than any manifest nests a data key.
+  - org.openrewrite.text.FindAndReplace:
+      find: (?m)(?<=^[ \t]{0,40}[\"']?)quarkus\.langfuse\.
+      replace: quarkus.ai-telemetry.langfuse.
+      regex: true
+      caseSensitive: true
+      filePattern: "**/src/main/kubernetes/*.yml;**/src/main/kubernetes/*.yaml"
+  # ChangePackage rewrites quoted log categories in YAML but not in .properties. Ordered like the package steps:
+  # the specific runtime.* packages and com.langfuse.* first, the bare io.quarkiverse.langfuse last.
+  - org.openrewrite.text.FindAndReplace:
+      find: (?<=quarkus\.log\.category\.")com\.langfuse\.api(?=[."])
+      replace: io.quarkiverse.aitelemetry.langfuse.api
+      regex: true
+      caseSensitive: true
+      filePattern: "**/application*.properties;**/META-INF/microprofile-config.properties"
+  - org.openrewrite.text.FindAndReplace:
+      find: (?<=quarkus\.log\.category\.")com\.langfuse\.testcontainers(?=[."])
+      replace: io.quarkiverse.aitelemetry.langfuse.testcontainers
+      regex: true
+      caseSensitive: true
+      filePattern: "**/application*.properties;**/META-INF/microprofile-config.properties"
+  - org.openrewrite.text.FindAndReplace:
+      find: (?<=quarkus\.log\.category\.")io\.quarkiverse\.langfuse\.runtime\.(otel|jackson|langchain4j)(?=[."])
+      replace: io.quarkiverse.aitelemetry.langfuse.$1
+      regex: true
+      caseSensitive: true
+      filePattern: "**/application*.properties;**/META-INF/microprofile-config.properties"
+  - org.openrewrite.text.FindAndReplace:
+      find: (?<=quarkus\.log\.category\.")io\.quarkiverse\.langfuse(?=[."])
+      replace: io.quarkiverse.aitelemetry.langfuse
+      regex: true
+      caseSensitive: true
+      filePattern: "**/application*.properties;**/META-INF/microprofile-config.properties"
+---
+type: specs.openrewrite.org/v1beta/recipe
+name: io.quarkiverse.aitelemetry.migration.MigrateEnvVars
+displayName: Migrate QUARKUS_LANGFUSE_* environment variables in repository files
+description: >-
+  Renames QUARKUS_LANGFUSE_ to QUARKUS_AI_TELEMETRY_LANGFUSE_ in .env files, Docker Compose files,
+  src/main/kubernetes and src/main/docker. CI workflows, manifests in other folders, a root Dockerfile and docs are
+  not touched, and variables set outside the repository cannot be reached.
+tags:
+  - quarkus
+  - langfuse
+  - configuration
+recipeList:
+  # .yml and .yaml are spelled out; the patterns are deliberately not wider (CI files are risky to edit)
+  - org.openrewrite.text.FindAndReplace:
+      find: QUARKUS_LANGFUSE_
+      replace: QUARKUS_AI_TELEMETRY_LANGFUSE_
+      caseSensitive: true
+      filePattern: "**/.env;**/*.env;**/docker-compose*.yml;**/docker-compose*.yaml;**/compose*.yml;**/compose*.yaml;**/src/main/kubernetes/*.yml;**/src/main/kubernetes/*.yaml;**/src/main/docker/*"

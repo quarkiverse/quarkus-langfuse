@@ -16,6 +16,8 @@
 	<modules>
 		<module>bom</module>
 		<module>providers</module>
+		<!-- After bom and providers: the recipe tests resolve both at the project version from the local repository -->
+		<module>migration</module>
 		<module>integration-tests</module>
 	</modules>
 

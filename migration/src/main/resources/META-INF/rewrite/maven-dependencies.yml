@@ -1,0 +1,52 @@
+---
+type: specs.openrewrite.org/v1beta/recipe
+name: io.quarkiverse.aitelemetry.migration.MigrateMavenDependencies
+displayName: Migrate Maven dependencies from quarkus-langfuse
+description: >-
+  Renames the quarkus-langfuse dependencies to quarkus-ai-telemetry-langfuse, imports quarkus-ai-telemetry-bom
+  @project.version@ into the root POM so the dependencies need no version, and removes the old versions and the
+  version properties only they used. The project is clean after a single run.
+tags:
+  - quarkus
+  - langfuse
+  - maven
+recipeList:
+  # Gated on the OLD coordinates: the scan runs before any edit in the cycle, and the plugin runs only one cycle.
+  - org.openrewrite.maven.AddManagedDependency:
+      groupId: io.quarkiverse.aitelemetry
+      artifactId: quarkus-ai-telemetry-bom
+      version: "@project.version@"
+      type: pom
+      scope: import
+      onlyIfUsing: io.quarkiverse.langfuse:quarkus-langfuse*
+      addToRootPom: true
+  # AddManagedDependency inserts in sorted order; Maven lets the first import win, so go after the Quarkus BOM
+  - io.quarkiverse.aitelemetry.migration.MoveBomImportLast:
+      groupId: io.quarkiverse.aitelemetry
+      artifactId: quarkus-ai-telemetry-bom
+  # The old versions are dropped before the rename, because the old coordinates only exist before it
+  - org.openrewrite.maven.RemoveManagedDependency:
+      groupId: io.quarkiverse.langfuse
+      artifactId: quarkus-langfuse
+  - org.openrewrite.maven.RemoveManagedDependency:
+      groupId: io.quarkiverse.langfuse
+      artifactId: quarkus-langfuse-deployment
+  - org.openrewrite.xml.RemoveXmlTag:
+      xPath: "//dependencies/dependency[groupId='io.quarkiverse.langfuse'][artifactId='quarkus-langfuse']/version"
+      fileMatcher: "**/pom.xml"
+  - org.openrewrite.xml.RemoveXmlTag:
+      xPath: "//dependencies/dependency[groupId='io.quarkiverse.langfuse'][artifactId='quarkus-langfuse-deployment']/version"
+      fileMatcher: "**/pom.xml"
+  - org.openrewrite.maven.ChangeDependencyGroupIdAndArtifactId:
+      oldGroupId: io.quarkiverse.langfuse
+      oldArtifactId: quarkus-langfuse
+      newGroupId: io.quarkiverse.aitelemetry
+      newArtifactId: quarkus-ai-telemetry-langfuse
+  - org.openrewrite.maven.ChangeDependencyGroupIdAndArtifactId:
+      oldGroupId: io.quarkiverse.langfuse
+      oldArtifactId: quarkus-langfuse-deployment
+      newGroupId: io.quarkiverse.aitelemetry
+      newArtifactId: quarkus-ai-telemetry-langfuse-deployment
+  - io.quarkiverse.aitelemetry.migration.RemoveDependencyVersionProperties:
+      groupId: io.quarkiverse.langfuse
+      artifactIdPattern: quarkus-langfuse*

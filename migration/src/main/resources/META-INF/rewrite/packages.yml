@@ -1,0 +1,72 @@
+---
+type: specs.openrewrite.org/v1beta/recipe
+name: io.quarkiverse.aitelemetry.migration.MigratePackages
+displayName: Migrate quarkus-langfuse Java and Kotlin packages
+description: >-
+  Moves com.langfuse.api, com.langfuse.testcontainers and io.quarkiverse.langfuse (including its runtime.otel,
+  runtime.jackson and runtime.langchain4j subpackages) to io.quarkiverse.aitelemetry.langfuse in imports, wildcard and
+  static imports, fully qualified names and Javadoc, and rewrites the same package names in quoted text and comments of
+  Java and Kotlin sources. A string that holds only "io.quarkiverse.langfuse" is treated as the package, although it may
+  have been the old groupId.
+tags:
+  - quarkus
+  - langfuse
+  - java
+recipeList:
+  # The order matters: the specific packages go first and the bare io.quarkiverse.langfuse last. With the catch-all first,
+  # runtime.otel would become io.quarkiverse.aitelemetry.langfuse.runtime.otel, which doesn't exist. com.langfuse.* goes
+  # straight to its final package so nothing passes through io.quarkiverse.langfuse.api twice.
+  # recursive defaults to false, which would leave every subpackage behind, so it is set on every step.
+  - org.openrewrite.java.ChangePackage:
+      oldPackageName: com.langfuse.api
+      newPackageName: io.quarkiverse.aitelemetry.langfuse.api
+      recursive: true
+  - org.openrewrite.java.ChangePackage:
+      oldPackageName: com.langfuse.testcontainers
+      newPackageName: io.quarkiverse.aitelemetry.langfuse.testcontainers
+      recursive: true
+  - org.openrewrite.java.ChangePackage:
+      oldPackageName: io.quarkiverse.langfuse.runtime.otel
+      newPackageName: io.quarkiverse.aitelemetry.langfuse.otel
+      recursive: true
+  - org.openrewrite.java.ChangePackage:
+      oldPackageName: io.quarkiverse.langfuse.runtime.jackson
+      newPackageName: io.quarkiverse.aitelemetry.langfuse.jackson
+      recursive: true
+  - org.openrewrite.java.ChangePackage:
+      oldPackageName: io.quarkiverse.langfuse.runtime.langchain4j
+      newPackageName: io.quarkiverse.aitelemetry.langfuse.langchain4j
+      recursive: true
+  - org.openrewrite.java.ChangePackage:
+      oldPackageName: io.quarkiverse.langfuse
+      newPackageName: io.quarkiverse.aitelemetry.langfuse
+      recursive: true
+  # ChangePackage leaves quoted text alone (Class.forName("..."), comments). Every FindAndReplace below turns the file
+  # into plain text, so it must run after ChangePackage. ChangePackageInStringLiteral is not used: it also rewrites
+  # look-alikes such as the quoted Maven coordinates "io.quarkiverse.langfuse:quarkus-langfuse:..." (openrewrite/rewrite#10292).
+  # The lookbehind and lookahead keep the match to a whole package name: not preceded by a word character, dot, $ or -,
+  # and followed by a subpackage, or by anything but a word character, dot, colon or -.
+  - org.openrewrite.text.FindAndReplace:
+      find: '(?<![\w.$-])com\.langfuse\.api(?=\.[A-Za-z_$]|[^\w.:-]|$)'
+      replace: io.quarkiverse.aitelemetry.langfuse.api
+      regex: true
+      caseSensitive: true
+      filePattern: "**/*.java;**/*.kt"
+  - org.openrewrite.text.FindAndReplace:
+      find: '(?<![\w.$-])com\.langfuse\.testcontainers(?=\.[A-Za-z_$]|[^\w.:-]|$)'
+      replace: io.quarkiverse.aitelemetry.langfuse.testcontainers
+      regex: true
+      caseSensitive: true
+      filePattern: "**/*.java;**/*.kt"
+  - org.openrewrite.text.FindAndReplace:
+      find: '(?<![\w.$-])io\.quarkiverse\.langfuse\.runtime\.(otel|jackson|langchain4j)(?=\.[A-Za-z_$]|[^\w.:-]|$)'
+      replace: io.quarkiverse.aitelemetry.langfuse.$1
+      regex: true
+      caseSensitive: true
+      filePattern: "**/*.java;**/*.kt"
+  - org.openrewrite.text.FindAndReplace:
+      find: '(?<![\w.$-])io\.quarkiverse\.langfuse(?=\.[A-Za-z_$]|[^\w.:-]|$)'
+      replace: io.quarkiverse.aitelemetry.langfuse
+      regex: true
+      caseSensitive: true
+      filePattern: "**/*.java;**/*.kt"

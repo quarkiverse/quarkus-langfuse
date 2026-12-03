@@ -1,0 +1,27 @@
+---
+type: specs.openrewrite.org/v1beta/recipe
+name: io.quarkiverse.aitelemetry.migration.MigrateConfigKeyLiterals
+displayName: Migrate quarkus.langfuse config keys in Java and Kotlin string literals
+description: >-
+  Renames quarkus.langfuse to quarkus.ai-telemetry.langfuse where it starts a quoted string or follows a "{", for example
+  @ConfigProperty(name = "quarkus.langfuse.base-url"), @ConfigMapping(prefix = "quarkus.langfuse"), QuarkusTestProfile
+  override maps and "${quarkus.langfuse.base-url}" references, in Java and Kotlin sources. It misses keys built by joining
+  strings, keys in the middle of longer text, keys inside Java text blocks and QUARKUS_LANGFUSE_* names.
+tags:
+  - quarkus
+  - langfuse
+  - java
+recipeList:
+  # No stock recipe does a regex inside string literals (ReplaceStringLiteralValue only matches whole literals, so it needs
+  # one entry per key, and it rewrites a Kotlin raw string as a plain one), so this is a bounded text replacement.
+  # The lookbehind accepts only an opening quote or a "{" (as in "${...}"), and the lookahead only a "." or the closing
+  # quote, so my.quarkus.langfuse.x, quarkus.langfuse-other and quarkus.langfuseX stay as they are. The new prefix
+  # quarkus.ai-telemetry.langfuse doesn't match, so the step is idempotent.
+  # FindAndReplace turns the file into plain text, so this must run after MigratePackages (ChangePackage would skip it
+  # afterwards) and it is the last Java step.
+  - org.openrewrite.text.FindAndReplace:
+      find: '(?<=["{])quarkus\.langfuse(?=[."])'
+      replace: quarkus.ai-telemetry.langfuse
+      regex: true
+      caseSensitive: true
+      filePattern: "**/*.java;**/*.kt"

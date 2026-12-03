@@ -8,6 +8,7 @@
 *** xref:langfuse/opentelemetry.adoc[OpenTelemetry Integration]
 *** xref:langfuse/development.adoc[Dev Services, Dev UI and Debugging]
 *** xref:langfuse/compatibility.adoc[Compatibility]
+*** xref:langfuse/migrating-from-quarkus-langfuse.adoc[Migrating from quarkus-langfuse]
 *** xref:langfuse/all-config.adoc[Configuration Reference]
 * xref:adding-a-provider.adoc[Adding a Provider]
 * xref:all-config.adoc[All Configuration Options]

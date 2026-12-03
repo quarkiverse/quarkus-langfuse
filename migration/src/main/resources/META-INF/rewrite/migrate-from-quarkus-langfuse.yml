@@ -1,0 +1,20 @@
+---
+type: specs.openrewrite.org/v1beta/recipe
+name: io.quarkiverse.aitelemetry.migration.MigrateFromQuarkusLangfuse
+displayName: Migrate from quarkus-langfuse to Quarkus AI Telemetry
+description: >-
+  Migrates a project from io.quarkiverse.langfuse:quarkus-langfuse (0.10.0 and earlier) to
+  io.quarkiverse.aitelemetry:quarkus-ai-telemetry-langfuse @project.version@.
+tags:
+  - quarkus
+  - langfuse
+recipeList:
+  - io.quarkiverse.aitelemetry.migration.MigrateMavenDependencies
+  - io.quarkiverse.aitelemetry.migration.MigrateGradleDependencies
+  - io.quarkiverse.aitelemetry.migration.MigrateConfigKeys
+  - io.quarkiverse.aitelemetry.migration.MigrateEnvVars
+  - io.quarkiverse.aitelemetry.migration.MigratePackages
+  # Kept last: it is a text replacement that turns Java and Kotlin files into plain text, so the type-aware ChangePackage
+  # steps in MigratePackages would skip them if it ran first. (The bounded text steps in MigratePackages would still catch
+  # the package names, so the result is the same today; the order keeps the type-aware steps working on real Java.)
+  - io.quarkiverse.aitelemetry.migration.MigrateConfigKeyLiterals
