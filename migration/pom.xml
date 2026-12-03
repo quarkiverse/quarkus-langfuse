@@ -18,6 +18,14 @@
 			never published there. It is the same set quarkusio/quarkus-updates uses.
 		-->
 		<rewrite-recipe-bom.version>3.37.0</rewrite-recipe-bom.version>
+		<!--
+			`quarkus update` runs OpenRewrite in the user's JVM, which may be JDK 17 (a Quarkus 3 project migrating from 0.9.x). Class files
+			newer than that fail with UnsupportedClassVersionError and the update still reports BUILD SUCCESS. The other recipe
+			dependencies of quarkus-update-recipes are Java 17 bytecode too. ClassFileVersionTests guards this.
+		-->
+		<maven.compiler.release>17</maven.compiler.release>
+		<!-- rewrite-java-21 (the test parser) needs a Java 21 test classpath, and the tests use no Java 21 only API of ours, so compile them as the root does -->
+		<maven.compiler.testRelease>21</maven.compiler.testRelease>
 		<!-- Only used by the Gradle tests; only published on repo.gradle.org -->
 		<kotlin.version>2.3.20</kotlin.version>
 		<gradle-tooling-api.version>8.14.3</gradle-tooling-api.version>

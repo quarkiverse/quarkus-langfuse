@@ -153,14 +153,15 @@ public class RemoveGradleDependencyVersions extends ScanningRecipe<RemoveGradleD
 
     private static boolean isDeclarationName(Cursor cursor, J.Identifier identifier) {
         var parent = cursor.getParentTreeCursor().getValue();
-        return switch (parent) {
-            case J.VariableDeclarations.NamedVariable variable -> variable.getName() == identifier;
-            case J.Assignment assignment -> assignment.getVariable() == identifier;
-            case J.FieldAccess fieldAccess -> (fieldAccess.getName() == identifier)
-                    && (cursor.getParentTreeCursor().getParentTreeCursor().getValue() instanceof J.Assignment assignment)
-                    && (assignment.getVariable() == fieldAccess);
-            default -> false;
-        };
+        if (parent instanceof J.VariableDeclarations.NamedVariable variable) {
+            return variable.getName() == identifier;
+        }
+        if (parent instanceof J.Assignment assignment) {
+            return assignment.getVariable() == identifier;
+        }
+        return (parent instanceof J.FieldAccess fieldAccess) && (fieldAccess.getName() == identifier)
+                && (cursor.getParentTreeCursor().getParentTreeCursor().getValue() instanceof J.Assignment assignment)
+                && (assignment.getVariable() == fieldAccess);
     }
 
     private final class ReferenceScanner extends JavaIsoVisitor<ExecutionContext> {
@@ -225,11 +226,10 @@ public class RemoveGradleDependencyVersions extends ScanningRecipe<RemoveGradleD
         public J.Assignment visitAssignment(J.Assignment assignment, ExecutionContext ctx) {
             var isStatement = (getCursor().getParentTreeCursor().getValue() instanceof J.Block)
                     || (getCursor().getParentTreeCursor().getValue() instanceof JavaSourceFile);
-            var name = switch (assignment.getVariable()) {
-                case J.Identifier identifier -> Optional.of(identifier.getSimpleName());
-                case J.FieldAccess fieldAccess -> Optional.of(fieldAccess.getSimpleName());
-                default -> Optional.<String> empty();
-            };
+            var variable = assignment.getVariable();
+            var name = (variable instanceof J.Identifier identifier) ? Optional.of(identifier.getSimpleName())
+                    : (variable instanceof J.FieldAccess fieldAccess) ? Optional.of(fieldAccess.getSimpleName())
+                            : Optional.<String> empty();
             var isRemovable = isStatement && name.filter(references::isOnlyUsedByMatchingVersions).isPresent();
             return isRemovable ? null : super.visitAssignment(assignment, ctx);
         }
@@ -290,21 +290,22 @@ public class RemoveGradleDependencyVersions extends ScanningRecipe<RemoveGradleD
     }
 
     private static Optional<Expression> interpolatedCoordinates(Expression argument) {
-        return switch (argument) {
-            case G.GString gString when (gString.getStrings().size() == 2)
-                    && (gString.getStrings().get(1) instanceof G.GString.Value) ->
-                coordinatesPrefix(gString.getStrings().get(0))
-                        .map(value -> stringLiteral(gString.getPrefix(), gString.getMarkers(), value, gString.getDelimiter()));
-            case K.StringTemplate template when (template.getStrings().size() == 2)
-                    && (template.getStrings().get(1) instanceof K.StringTemplate.Expression) ->
-                coordinatesPrefix(template.getStrings().get(0)).map(
-                        value -> stringLiteral(template.getPrefix(), template.getMarkers(), value, template.getDelimiter()));
-            case J.Binary binary when (binary.getOperator() == J.Binary.Type.Addition)
-                    && (binary.getLeft() instanceof J.Literal left) ->
-                coordinatesPrefix(left).map(value -> stringLiteral(binary.getPrefix(), binary.getMarkers(), value,
-                        left.getValueSource().substring(0, 1)));
-            default -> Optional.empty();
-        };
+        if ((argument instanceof G.GString gString) && (gString.getStrings().size() == 2)
+                && (gString.getStrings().get(1) instanceof G.GString.Value)) {
+            return coordinatesPrefix(gString.getStrings().get(0))
+                    .map(value -> stringLiteral(gString.getPrefix(), gString.getMarkers(), value, gString.getDelimiter()));
+        }
+        if ((argument instanceof K.StringTemplate template) && (template.getStrings().size() == 2)
+                && (template.getStrings().get(1) instanceof K.StringTemplate.Expression)) {
+            return coordinatesPrefix(template.getStrings().get(0)).map(
+                    value -> stringLiteral(template.getPrefix(), template.getMarkers(), value, template.getDelimiter()));
+        }
+        if ((argument instanceof J.Binary binary) && (binary.getOperator() == J.Binary.Type.Addition)
+                && (binary.getLeft() instanceof J.Literal left)) {
+            return coordinatesPrefix(left).map(value -> stringLiteral(binary.getPrefix(), binary.getMarkers(), value,
+                    left.getValueSource().substring(0, 1)));
+        }
+        return Optional.empty();
     }
 
     // "group:artifact:" followed by the version
