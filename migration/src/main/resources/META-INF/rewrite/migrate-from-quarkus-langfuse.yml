@@ -1,0 +1,11 @@
+---
+type: specs.openrewrite.org/v1beta/recipe
+name: io.quarkiverse.aitelemetry.migration.MigrateFromQuarkusLangfuse
+displayName: Migrate from quarkus-langfuse to Quarkus AI Telemetry
+description: >-
+  Migrates a project from io.quarkiverse.langfuse:quarkus-langfuse (0.10.0 and earlier) to
+  io.quarkiverse.aitelemetry:quarkus-ai-telemetry-langfuse @project.version@.
+tags:
+  - quarkus
+  - langfuse
+recipeList: []
