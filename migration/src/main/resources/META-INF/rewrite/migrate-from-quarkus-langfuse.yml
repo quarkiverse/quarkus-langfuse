@@ -14,6 +14,7 @@ recipeList:
   - io.quarkiverse.aitelemetry.migration.MigrateConfigKeys
   - io.quarkiverse.aitelemetry.migration.MigrateEnvVars
   - io.quarkiverse.aitelemetry.migration.MigratePackages
-  # Must stay last: it is a text replacement that turns Java and Kotlin files into plain text, so ChangePackage in
-  # MigratePackages would skip them if it ran afterwards.
+  # Kept last: it is a text replacement that turns Java and Kotlin files into plain text, so the type-aware ChangePackage
+  # steps in MigratePackages would skip them if it ran first. (The bounded text steps in MigratePackages would still catch
+  # the package names, so the result is the same today; the order keeps the type-aware steps working on real Java.)
   - io.quarkiverse.aitelemetry.migration.MigrateConfigKeyLiterals
