@@ -22,6 +22,19 @@ class RecipeScaffoldTests {
                 .doesNotContain("@project.version@");
     }
 
+    @Test
+    void entryPointComposesAllStepsWithTheLiteralStepLast() {
+        assertThat(activateEntryPoint().getRecipeList())
+                .extracting(Recipe::getName)
+                .containsExactly(
+                        "io.quarkiverse.aitelemetry.migration.MigrateMavenDependencies",
+                        "io.quarkiverse.aitelemetry.migration.MigrateGradleDependencies",
+                        "io.quarkiverse.aitelemetry.migration.MigrateConfigKeys",
+                        "io.quarkiverse.aitelemetry.migration.MigrateEnvVars",
+                        "io.quarkiverse.aitelemetry.migration.MigratePackages",
+                        "io.quarkiverse.aitelemetry.migration.MigrateConfigKeyLiterals");
+    }
+
     private static Recipe activateEntryPoint() {
         return Environment.builder()
                 .scanRuntimeClasspath()

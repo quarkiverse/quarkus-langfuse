@@ -8,4 +8,12 @@ description: >-
 tags:
   - quarkus
   - langfuse
-recipeList: []
+recipeList:
+  - io.quarkiverse.aitelemetry.migration.MigrateMavenDependencies
+  - io.quarkiverse.aitelemetry.migration.MigrateGradleDependencies
+  - io.quarkiverse.aitelemetry.migration.MigrateConfigKeys
+  - io.quarkiverse.aitelemetry.migration.MigrateEnvVars
+  - io.quarkiverse.aitelemetry.migration.MigratePackages
+  # Must stay last: it is a text replacement that turns Java and Kotlin files into plain text, so ChangePackage in
+  # MigratePackages would skip them if it ran afterwards.
+  - io.quarkiverse.aitelemetry.migration.MigrateConfigKeyLiterals
