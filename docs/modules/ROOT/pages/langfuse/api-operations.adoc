@@ -1,4 +1,5 @@
 = Higher-Level API Operations
+:page-aliases: dev@quarkus-langfuse:ROOT:api-operations.adoc
 include::../includes/attributes.adoc[]
 
 The generated `LangfuseApi` client mirrors the Langfuse REST API one endpoint at a time. For common tasks - looking things up by id or by name, checking whether they exist, ensuring resources are created idempotently at startup, restricting a collection to the items you care about, deleting them in batches, and walking paginated collections without hand-rolling page arithmetic - the extension provides a curated, higher-level layer in `io.quarkiverse.aitelemetry.langfuse.api`.
