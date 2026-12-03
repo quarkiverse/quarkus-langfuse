@@ -12,7 +12,7 @@ It is not a Quarkus extension, and it is not part of the BOM.
 
 ## Status
 
-In progress. The entry-point recipe `MigrateFromQuarkusLangfuse` is registered but its recipe list is still empty. The migration steps are added one at a time; so far `MigrateMavenDependencies` (Maven coordinates and the BOM import) exists, and the entry point composes it in a later step.
+In progress. The entry-point recipe `MigrateFromQuarkusLangfuse` is registered but its recipe list is still empty. The migration steps are added one at a time; so far `MigrateMavenDependencies` (Maven coordinates and the BOM import) and `MigrateGradleDependencies` (Gradle coordinates, the platform BOM and version catalogs) exist, and the entry point composes them in a later step.
 
 ## Versioning
 

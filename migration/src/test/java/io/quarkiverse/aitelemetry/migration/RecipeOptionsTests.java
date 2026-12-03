@@ -66,4 +66,22 @@ class RecipeOptionsTests implements RewriteTest {
                     return actual;
                 })));
     }
+
+    @Test
+    void gradleRecipesReceiveTheirOptionsFromYaml() {
+        var recipe = Environment.builder()
+                .scanRuntimeClasspath()
+                .build()
+                .activateRecipes("io.quarkiverse.aitelemetry.migration.MigrateGradleDependencies");
+        assertThat(recipe.getRecipeList())
+                .filteredOn(RemoveGradleDependencyVersions.class::isInstance)
+                .singleElement()
+                .isEqualTo(new RemoveGradleDependencyVersions("io.quarkiverse.langfuse", "quarkus-langfuse*"));
+        assertThat(recipe.getRecipeList())
+                .filteredOn(MigrateVersionCatalog.class::isInstance)
+                .singleElement()
+                .isEqualTo(
+                        new MigrateVersionCatalog("io.quarkiverse.langfuse", "quarkus-langfuse", "io.quarkiverse.aitelemetry",
+                                "quarkus-ai-telemetry-langfuse", System.getProperty("migration.project.version")));
+    }
 }

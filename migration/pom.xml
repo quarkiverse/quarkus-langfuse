@@ -19,6 +19,7 @@
 		-->
 		<rewrite-recipe-bom.version>3.37.0</rewrite-recipe-bom.version>
 		<!-- Only used by the Gradle tests; only published on repo.gradle.org -->
+		<kotlin.version>2.3.20</kotlin.version>
 		<gradle-tooling-api.version>8.14.3</gradle-tooling-api.version>
 	</properties>
 
@@ -37,6 +38,15 @@
 
 	<dependencyManagement>
 		<dependencies>
+			<!--
+				The parent manages the Kotlin compiler at 2.4.20, but rewrite-kotlin 8.89.0 (and so every Kotlin DSL test) is built
+				against 2.3.20. Pinning it here, before the BOM import, keeps the test classpath what OpenRewrite was built against.
+			-->
+			<dependency>
+				<groupId>org.jetbrains.kotlin</groupId>
+				<artifactId>kotlin-compiler-embeddable</artifactId>
+				<version>${kotlin.version}</version>
+			</dependency>
 			<dependency>
 				<groupId>org.openrewrite.recipe</groupId>
 				<artifactId>rewrite-recipe-bom</artifactId>
