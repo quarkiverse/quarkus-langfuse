@@ -1,4 +1,5 @@
 = All Configuration Options
+:page-aliases: dev@quarkus-langfuse:ROOT:all-config.adoc
 
 include::../includes/attributes.adoc[]
 

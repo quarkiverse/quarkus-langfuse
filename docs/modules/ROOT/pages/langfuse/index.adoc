@@ -1,4 +1,5 @@
 = Langfuse
+:page-aliases: dev@quarkus-langfuse:ROOT:index.adoc
 
 include::../includes/attributes.adoc[]
 
