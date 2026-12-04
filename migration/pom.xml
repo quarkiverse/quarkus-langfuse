@@ -28,7 +28,7 @@
 		<maven.compiler.testRelease>21</maven.compiler.testRelease>
 		<!-- Only used by the Gradle tests; only published on repo.gradle.org -->
 		<kotlin.version>2.3.20</kotlin.version>
-		<gradle-tooling-api.version>8.14.3</gradle-tooling-api.version>
+		<gradle-tooling-api.version>9.9.3</gradle-tooling-api.version>
 	</properties>
 
 	<repositories>
