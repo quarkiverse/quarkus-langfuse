@@ -27,7 +27,7 @@
 		<!-- rewrite-java-21 (the test parser) needs a Java 21 test classpath, and the tests use no Java 21 only API of ours, so compile them as the root does -->
 		<maven.compiler.testRelease>21</maven.compiler.testRelease>
 		<!-- Only used by the Gradle tests; only published on repo.gradle.org -->
-		<kotlin.version>2.3.20</kotlin.version>
+		<kotlin.version>2.4.21</kotlin.version>
 		<gradle-tooling-api.version>9.9.3</gradle-tooling-api.version>
 	</properties>
 
