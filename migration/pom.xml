@@ -17,7 +17,7 @@
 			to the authenticated Code Genome Project repository, and the 3.38.0 BOM on Central points at versions that were
 			never published there. It is the same set quarkusio/quarkus-updates uses.
 		-->
-		<rewrite-recipe-bom.version>3.37.0</rewrite-recipe-bom.version>
+		<rewrite-recipe-bom.version>3.38.0</rewrite-recipe-bom.version>
 		<!--
 			`quarkus update` runs OpenRewrite in the user's JVM, which may be JDK 17 (a Quarkus 3 project migrating from 0.9.x). Class files
 			newer than that fail with UnsupportedClassVersionError and the update still reports BUILD SUCCESS. The other recipe
